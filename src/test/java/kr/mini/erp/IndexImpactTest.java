@@ -16,7 +16,7 @@ class IndexImpactTest extends ErpTestBase {
         List<Object[]> rows = new ArrayList<>();
         long t0 = System.nanoTime();
         for (int i = 0; i < ROWS; i++) {
-            rows.add(new Object[]{(long) (i % ITEMS) + 1, 1L, 1L, "RECEIPT", "R-" + i, "2026-11-10", "2026-11-10 00:00:00", "seed"});
+            rows.add(new Object[]{(long) (i % ITEMS) + 1, 1L, 1L, "RECEIPT", "R-" + i, java.time.LocalDate.of(2026, 11, 10), java.time.LocalDateTime.of(2026, 11, 10, 0, 0), "seed"});
             if (rows.size() == 5000) { flush(table, rows); }
         }
         flush(table, rows);
@@ -56,7 +56,7 @@ class IndexImpactTest extends ErpTestBase {
                     | item_id 조회 %d회(품목당 약 %d행) | %d ms | %d ms |
                     """.formatted(ROWS, withIdx, noIdx, LOOKUPS, ROWS / ITEMS, qWith, qNo);
             Files.createDirectories(Path.of("target"));
-            Files.writeString(Path.of("target/index-report.md"), md);
+            Files.writeString(Path.of("target/index-report-" + dbName() + ".md"), md);
             System.out.println(md);
             assertThat(qWith).as("인덱스가 있으면 조회가 더 빨라야 한다").isLessThan(qNo);
         } finally {

@@ -62,7 +62,7 @@ class ConcurrencyComparisonTest extends ErpTestBase {
     @Test
     void compareFourStrategies() throws Exception {
         // 워밍업(JIT·커넥션 풀·H2 캐시). 결과는 버린다.
-        for (StockStrategy s : StockStrategy.values()) run("W", s, 300, 300, 16);
+        for (StockStrategy s : StockStrategy.values()) run("W", s, 1000, 1000, 16);
         List<Outcome> all = new ArrayList<>();
         for (StockStrategy s : StockStrategy.values()) {
             all.add(run("A 품절 경합(재고 10, 요청 100, 스레드 32)", s, 10, 100, 32));
@@ -77,7 +77,7 @@ class ConcurrencyComparisonTest extends ErpTestBase {
                     o.insufficient(), o.failedOther(), o.finalQty(), o.expectedQty(), o.consistent() ? "O" : "X", o.retries(), o.millis()));
         }
         Files.createDirectories(Path.of("target"));
-        Files.writeString(Path.of("target/concurrency-report.md"), md.toString());
+        Files.writeString(Path.of("target/concurrency-report-" + dbName() + ".md"), md.toString());
         System.out.println(md);
 
         for (Outcome o : all) {
