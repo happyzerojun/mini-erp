@@ -18,6 +18,9 @@ abstract class ErpTestBase {
     @Autowired protected JdbcTemplate jdbc;
     @Autowired protected ItemService itemService;
     @Autowired protected InventoryService inventory;
+    @Autowired org.springframework.core.env.Environment env;
+
+    protected String dbName() { return env.acceptsProfiles(org.springframework.core.env.Profiles.of("postgres")) ? "postgres" : "h2"; }
 
     @BeforeEach
     void clean() {
