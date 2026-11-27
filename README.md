@@ -272,6 +272,10 @@ curl localhost:18480/api/events/summary     # 이벤트로 만든 품목별 누�
 
 실험 중 Hibernate 벌크 UPDATE 쿼리를 여러 스레드가 첫 실행으로 동시에 부르면 `ConcurrentModificationException`이 한 번 났다. 시작 전에 순차 워밍업을 넣어 피했고, 원인은 더 파고들지 않았다.
 
+## MSA 분리
+
+재고와 회계를 서비스로 나누고 Kafka 이벤트·사가 보상·게이트웨이 타임아웃과 서킷브레이커로 연결한 구성은 [msa/README.md](msa/README.md)에 있다. 모놀리스와의 실측 비교는 [results/msa-experiments.md](results/msa-experiments.md).
+
 ## 한계
 
 - 인증·권한, 입력자와 승인자 분리는 구현하지 않았다. 행위자는 `X-Actor` 헤더 문자열이다.

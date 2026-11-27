@@ -1,0 +1,215 @@
+{
+ "mono": {
+  "ok": 3000.0,
+  "errors": 0.0,
+  "status_200": 3000.0,
+  "p50_ms": 46.3,
+  "p95_ms": 81.4,
+  "p99_ms": 114.6,
+  "max_ms": 227.4,
+  "total_ms": 9530.0,
+  "tps": 315.0
+ },
+ "msa_warm_drain_ms": 2766,
+ "msa": {
+  "ok": 3000.0,
+  "errors": 0.0,
+  "status_200": 3000.0,
+  "p50_ms": 42.6,
+  "p95_ms": 119.4,
+  "p99_ms": 165.2,
+  "max_ms": 333.3,
+  "total_ms": 9749.0,
+  "tps": 308.0
+ },
+ "msa_journal_lag_ms": 15424,
+ "msa_journals": 3420,
+ "msa_expected": 3420,
+ "msa_debit_eq_credit": true,
+ "acct_down_load": {
+  "ok": 500.0,
+  "errors": 0.0,
+  "status_200": 500.0,
+  "p50_ms": 18.7,
+  "p95_ms": 48.5,
+  "p99_ms": 90.2,
+  "max_ms": 91.0,
+  "total_ms": 1442.0,
+  "tps": 347.0
+ },
+ "acct_down_gateway_status": 503,
+ "acct_down_gateway_ms": 31,
+ "acct_down_inventory_outbox_pending": 0,
+ "acct_down_journals_missing": 500,
+ "acct_restart_boot_ms": 6239,
+ "acct_catchup_after_up_ms": 38058,
+ "acct_journals_after": 3920,
+ "acct_expected_after": 3920,
+ "msa_c3": {
+  "ok": 3000.0,
+  "errors": 0.0,
+  "status_200": 3000.0,
+  "p50_ms": 39.2,
+  "p95_ms": 120.4,
+  "p99_ms": 158.6,
+  "max_ms": 425.7,
+  "total_ms": 9142.0,
+  "tps": 328.0
+ },
+ "msa_c3_journal_lag_ms": 13350,
+ "acct_restart_boot_ms_s10": 6208,
+ "acct_catchup_after_up_ms_s10": 2559,
+ "comp_load": {
+  "ok": 200.0,
+  "errors": 0.0,
+  "status_200": 200.0,
+  "p50_ms": 31.3,
+  "p95_ms": 76.8,
+  "p99_ms": 97.9,
+  "max_ms": 99.0,
+  "total_ms": 869.0,
+  "tps": 230.0
+ },
+ "comp_time_ms": 750,
+ "comp_stock_before": 19992600,
+ "comp_stock_after": 19992600,
+ "comp_stock_right_after_ship": 19992453,
+ "comp_journals_unchanged": true,
+ "comp_ledger_matches_stock": true,
+ "slow_baseline_ship": {
+  "ok": 500.0,
+  "errors": 0.0,
+  "status_200": 500.0,
+  "p50_ms": 22.9,
+  "p95_ms": 40.2,
+  "p99_ms": 69.4,
+  "max_ms": 78.9,
+  "total_ms": 1562.0,
+  "tps": 320.0
+ },
+ "slow_calls": [
+  [
+   503,
+   1016
+  ],
+  [
+   503,
+   1006
+  ],
+  [
+   503,
+   1014
+  ],
+  [
+   503,
+   2
+  ],
+  [
+   503,
+   1
+  ],
+  [
+   503,
+   1
+  ],
+  [
+   503,
+   2
+  ],
+  [
+   503,
+   6
+  ],
+  [
+   503,
+   4
+  ],
+  [
+   503,
+   2
+  ],
+  [
+   503,
+   2
+  ],
+  [
+   503,
+   1
+  ]
+ ],
+ "slow_calls_during_ship_load": [
+  [
+   503,
+   6
+  ],
+  [
+   503,
+   3
+  ],
+  [
+   503,
+   3
+  ],
+  [
+   503,
+   4
+  ],
+  [
+   503,
+   3
+  ],
+  [
+   503,
+   4
+  ],
+  [
+   503,
+   5
+  ],
+  [
+   503,
+   3
+  ],
+  [
+   503,
+   4
+  ],
+  [
+   503,
+   3
+  ]
+ ],
+ "slow_ship_during": {
+  "ok": 500.0,
+  "errors": 0.0,
+  "status_200": 500.0,
+  "p50_ms": 25.5,
+  "p95_ms": 50.1,
+  "p99_ms": 103.7,
+  "max_ms": 106.9,
+  "total_ms": 1887.0,
+  "tps": 265.0
+ },
+ "slow_recovery_calls": [
+  [
+   200,
+   57
+  ],
+  [
+   200,
+   11
+  ],
+  [
+   200,
+   9
+  ],
+  [
+   200,
+   9
+  ],
+  [
+   200,
+   9
+  ]
+ ]
+}

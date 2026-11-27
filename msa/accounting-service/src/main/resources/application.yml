@@ -26,6 +26,11 @@ spring:
       group-id: accounting-service
       auto-offset-reset: earliest
       enable-auto-commit: false
+      properties:
+        session.timeout.ms: ${KAFKA_SESSION_TIMEOUT_MS:45000}
+        heartbeat.interval.ms: ${KAFKA_HEARTBEAT_MS:3000}
+    listener:
+      concurrency: ${KAFKA_CONCURRENCY:1}
 management:
   endpoints:
     web:
