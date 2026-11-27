@@ -64,7 +64,7 @@ class AccountingTest extends ErpTestBase {
 
     @Test
     void 서비스를_우회해_음수나_양쪽_금액을_넣어도_DB_CHECK가_막는다() {
-        jdbc.update("insert into journal_entry(entry_date, period_ym, source_type, created_at, created_by) values ('2026-11-10','2026-11','RAW', now(), 'x')");
+        jdbc.update("insert into journal_entry(entry_date, period_ym, source_type, created_at, created_by) values ('2026-11-10','2026-11','RAW', current_timestamp, 'x')");
         Long eid = jdbc.queryForObject("select max(id) from journal_entry", Long.class);
         Long aid = jdbc.queryForObject("select id from account where code = '1100'", Long.class);
         assertThatThrownBy(() -> jdbc.update("insert into journal_line(entry_id, account_id, debit, credit) values (?,?,?,?)", eid, aid, 100, 100))

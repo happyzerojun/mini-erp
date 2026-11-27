@@ -8,7 +8,7 @@ SELECT * FROM stock WHERE item_id = 1 FOR UPDATE;
 SELECT * FROM stock WHERE item_id = 1 FOR UPDATE;
 -- [세션 B-2] 즉시 실패해야 한다 (ORA-00054)
 SELECT * FROM stock WHERE item_id = 1 FOR UPDATE NOWAIT;
--- [세션 B-3] 3초만 기다린다 (ORA-30006)
+-- [세션 B-3] 3초 기다린 뒤 실패한다. 23ai 실측에서는 ORA-00054가 나왔다
 SELECT * FROM stock WHERE item_id = 1 FOR UPDATE WAIT 3;
 -- [세션 B-4] 잠긴 행을 건너뛰고 0건을 돌려받아야 한다
 SELECT * FROM stock WHERE item_id = 1 FOR UPDATE SKIP LOCKED;
