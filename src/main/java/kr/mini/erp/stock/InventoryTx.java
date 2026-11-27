@@ -11,6 +11,8 @@ import kr.mini.erp.accounting.PeriodService;
 import kr.mini.erp.audit.AuditService;
 import kr.mini.erp.common.ActorContext;
 import kr.mini.erp.common.ErpExceptions.*;
+import kr.mini.erp.event.OutboxService;
+import kr.mini.erp.event.StockMoved;
 import kr.mini.erp.master.AccountSeeder;
 import kr.mini.erp.master.Item;
 import kr.mini.erp.master.ItemRepository;
@@ -33,11 +35,14 @@ public class InventoryTx {
     private final JournalService journals;
     private final AuditService audit;
     private final JdbcTemplate jdbc;
+    private final OutboxService outbox;
 
     public InventoryTx(StockRepository stocks, StockLedgerRepository ledger, ItemRepository items,
-                       PeriodService periods, JournalService journals, AuditService audit, JdbcTemplate jdbc) {
+                       PeriodService periods, JournalService journals, AuditService audit, JdbcTemplate jdbc,
+                       OutboxService outbox) {
         this.stocks = stocks; this.ledger = ledger; this.items = items;
         this.periods = periods; this.journals = journals; this.audit = audit; this.jdbc = jdbc;
+        this.outbox = outbox;
     }
 
     @Transactional
@@ -53,6 +58,7 @@ public class InventoryTx {
         JournalEntry je = journals.post(new PostCmd(date, "RECEIPT", docNo,
                 List.of(LineCmd.dr(AccountSeeder.INVENTORY, amount), LineCmd.cr(AccountSeeder.PAYABLE, amount))));
         audit.record("STOCK_RECEIVE", "STOCK", itemId, String.valueOf(before), String.valueOf(after));
+        outbox.add(StockMoved.RECEIVED, itemId, docNo, qty, after, je.getId()); // 같은 트랜잭션: 롤백되면 이벤트도 없다
         return new Result(docNo, after, je.getId());
     }
 
@@ -71,6 +77,7 @@ public class InventoryTx {
                 : List.of(LineCmd.dr(AccountSeeder.RECEIVABLE, sales), LineCmd.cr(AccountSeeder.REVENUE, sales));
         JournalEntry je = journals.post(new PostCmd(date, "SHIPMENT", docNo, lines));
         audit.record("STOCK_SHIP", "STOCK", itemId, String.valueOf(after + qty), String.valueOf(after));
+        outbox.add(StockMoved.SHIPPED, itemId, docNo, qty, after, je.getId());
         return new Result(docNo, after, je.getId());
     }
 

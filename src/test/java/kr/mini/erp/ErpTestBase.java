@@ -24,7 +24,7 @@ abstract class ErpTestBase {
 
     @BeforeEach
     void clean() {
-        for (String t : new String[]{"audit_log", "journal_line", "journal_entry", "stock_ledger", "stock", "item", "accounting_period"}) {
+        for (String t : new String[]{"processed_event", "item_movement_summary", "outbox_event", "audit_log", "journal_line", "journal_entry", "stock_ledger", "stock", "item", "accounting_period"}) {
             jdbc.update("delete from " + t);
         }
         inventory.resetCounters();

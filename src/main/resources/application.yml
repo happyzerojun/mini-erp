@@ -7,6 +7,30 @@ spring:
     hibernate:
       ddl-auto: create
     open-in-view: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    producer:
+      acks: all
+      properties:
+        enable.idempotence: true
+        delivery.timeout.ms: 15000
+        request.timeout.ms: 5000
+        max.block.ms: 5000
+    consumer:
+      group-id: erp-projection
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+erp:
+  kafka:
+    # 켜면 outbox 릴레이와 소비자(읽기 모델)가 동작한다. 꺼 두면 outbox 행만 쌓인다.
+    enabled: ${ERP_KAFKA_ENABLED:false}
+    topic: erp.stock.events
+    partitions: 3
+    retry-interval-ms: 200
+    retry-max-attempts: 3
+  outbox:
+    poll-ms: ${OUTBOX_POLL_MS:100}
+    batch-size: ${OUTBOX_BATCH:200}
 server:
   port: 18480
 management:
