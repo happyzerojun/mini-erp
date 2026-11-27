@@ -1,0 +1,26 @@
+# Terraform 1.9와 LocalStack 3.8을 Docker로 실행한다. 실제 AWS에는 연결하지 않는다.
+#   docker compose -f infra/docker-compose.terraform.yml up -d localstack
+#   docker compose -f infra/docker-compose.terraform.yml run --rm -w /work/envs/local terraform init
+services:
+  localstack:
+    image: localstack/localstack:3.8.1
+    container_name: tf-localstack
+    environment:
+      SERVICES: s3,sqs,iam,ec2,dynamodb,sts
+      DEBUG: "0"
+    ports:
+      - "127.0.0.1:4566:4566"
+    mem_limit: 2g
+  terraform:
+    image: hashicorp/terraform:1.9.8
+    profiles: ["tools"]
+    entrypoint: ["terraform"]
+    working_dir: /work
+    environment:
+      TF_PLUGIN_CACHE_DIR: /plugin-cache
+      TF_IN_AUTOMATION: "1"
+    volumes:
+      - ./terraform:/work
+      - tf-plugin-cache:/plugin-cache
+volumes:
+  tf-plugin-cache:
