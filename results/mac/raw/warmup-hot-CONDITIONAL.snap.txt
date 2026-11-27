@@ -1,0 +1,4 @@
+2026-11-27T05:43:48Z
+mini-erp-5bf676c4f9-4rbbj     74m    461Mi   
+postgres-0                    534m   144Mi   
+prometheus-574d4b89b6-wfxrp   2m     24Mi    

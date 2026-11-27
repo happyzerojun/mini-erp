@@ -1,0 +1,1 @@
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"application":"mini-erp","instance":"10.244.0.11:18480","job":"mini-erp","pod":"mini-erp-6b9755668f-hdjh9","pool":"HikariPool-1"},"value":[1795759240.076,"20"]}]}}

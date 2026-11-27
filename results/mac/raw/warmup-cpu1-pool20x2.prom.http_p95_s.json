@@ -1,0 +1,1 @@
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"pod":"mini-erp-697f667b98-zbzff"},"value":[1795760390.975,"0.23134164414973413"]},{"metric":{"pod":"mini-erp-697f667b98-b7cgk"},"value":[1795760390.975,"0.28965667571147996"]}]}}

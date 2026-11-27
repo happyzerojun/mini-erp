@@ -1,0 +1,185 @@
+Waiting for deployment "mini-erp" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "mini-erp" rollout to finish: 1 old replicas are pending termination...
+deployment "mini-erp" successfully rolled out
+CFG cpu=1 pool=20 replicas=1 05:38:38
+base-cpu1-pool20x1-run1 done
+     http_req_duration..............: avg=38.84ms  med=13.41ms p(90)=94ms     p(95)=101.74ms p(99)=191.23ms max=857.84ms
+     http_req_failed................: 0.00%   0 out of 46173
+     http_reqs......................: 46173   765.780168/s
+base-cpu1-pool20x1-run2 done
+     http_req_duration..............: avg=19.58ms med=6.44ms  p(90)=63.54ms  p(95)=74.06ms  p(99)=93.3ms   max=580.16ms
+     http_req_failed................: 0.01%  11 out of 86775
+     http_reqs......................: 86775  1038.974869/s
+     unexpected_status..............: 11     0.131705/s
+base-cpu1-pool20x1-run3 done
+     http_req_duration..............: avg=10.9ms  med=3.48ms  p(90)=38.9ms   p(95)=56.53ms  p(99)=80.36ms  max=425.39ms
+     http_req_failed................: 0.04%  34 out of 71527
+     http_reqs......................: 71527  934.274657/s
+     unexpected_status..............: 34     0.444103/s
+hot-CONDITIONAL-run1 done
+     http_req_duration..............: avg=37.86ms med=30.3ms  p(90)=73.83ms p(95)=92.85ms p(99)=137.42ms max=338.76ms
+     http_req_failed................: 0.02%  10 out of 40242
+     http_reqs......................: 40242  613.360849/s
+     unexpected_status..............: 10     0.152418/s
+hot-CONDITIONAL-run2 done
+     http_req_duration..............: avg=39.02ms med=30.73ms p(90)=75.89ms p(95)=95.77ms p(99)=145.93ms max=505.6ms 
+     http_req_failed................: 0.02%  9 out of 39173
+     http_reqs......................: 39173  651.661247/s
+     unexpected_status..............: 9      0.149719/s
+hot-CONDITIONAL-run3 done
+     http_req_duration..............: avg=47.28ms med=38.09ms p(90)=84.87ms p(95)=104.54ms p(99)=158.09ms max=526.4ms 
+     http_req_failed................: 0.00%   0 out of 38022
+     http_reqs......................: 38022   632.770521/s
+hot-PESSIMISTIC-run1 done
+     http_req_duration..............: avg=48.16ms med=34.76ms p(90)=75.85ms p(95)=118.11ms p(99)=264.75ms max=874.58ms
+     http_req_failed................: 0.01%  5 out of 36962
+     http_reqs......................: 36962  417.519148/s
+     unexpected_status..............: 5      0.05648/s
+hot-PESSIMISTIC-run2 done
+     http_req_duration..............: avg=43.31ms med=32.67ms p(90)=62.06ms p(95)=93.15ms p(99)=239.86ms max=814.38ms
+     http_req_failed................: 0.00%   0 out of 41510
+     http_reqs......................: 41510   690.958515/s
+hot-PESSIMISTIC-run3 done
+     http_req_duration..............: avg=42.95ms  med=30.96ms p(90)=68.19ms p(95)=107.86ms p(99)=261.08ms max=861.72ms
+     http_req_failed................: 0.01%  6 out of 37451
+     http_reqs......................: 37451  623.424654/s
+     unexpected_status..............: 6      0.099878/s
+hot-OPTIMISTIC-run1 done
+     http_req_duration..............: avg=84.03ms med=59.69ms p(90)=197.56ms p(95)=260.73ms p(99)=327.07ms max=791.59ms
+     http_req_failed................: 2.86%   613 out of 21408
+     http_reqs......................: 21408   356.180532/s
+hot-OPTIMISTIC-run2 done
+     http_req_duration..............: avg=87.55ms  med=60.08ms p(90)=208.58ms p(95)=274.93ms p(99)=350.7ms  max=779.67ms
+     http_req_failed................: 2.88%   591 out of 20472
+     http_reqs......................: 20472   340.509645/s
+hot-OPTIMISTIC-run3 done
+     http_req_duration..............: avg=84.74ms med=58.82ms p(90)=203.67ms p(95)=266.83ms p(99)=330.32ms max=740.89ms
+     http_req_failed................: 3.06%   650 out of 21234
+     http_reqs......................: 21234   353.280632/s
+Waiting for deployment "mini-erp" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "mini-erp" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "mini-erp" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "mini-erp" rollout to finish: 1 old replicas are pending termination...
+deployment "mini-erp" successfully rolled out
+CFG cpu=2 pool=20 replicas=1 05:57:33
+cpu2-pool20x1-run1 done
+     http_req_duration..............: avg=14.81ms  med=5.31ms p(90)=42.31ms  p(95)=48.74ms  p(99)=84.04ms  max=480.24ms
+     http_req_failed................: 0.02%  17 out of 84050
+     http_reqs......................: 84050  1244.491447/s
+     unexpected_status..............: 17     0.251712/s
+cpu2-pool20x1-run2 done
+     http_req_duration..............: avg=15.53ms med=4.91ms p(90)=46.32ms  p(95)=59.72ms p(99)=93.72ms  max=492.99ms
+     http_req_failed................: 0.01%  13 out of 83140
+     http_reqs......................: 83140  1373.04049/s
+     unexpected_status..............: 13     0.214692/s
+cpu2-pool20x1-run3 done
+     http_req_duration..............: avg=11.45ms  med=3.52ms  p(90)=40.24ms p(95)=50.07ms  p(99)=85.96ms  max=515.41ms
+     http_req_failed................: 0.03%  30 out of 76899
+     http_reqs......................: 76899  1276.68455/s
+     unexpected_status..............: 30     0.498063/s
+Waiting for deployment "mini-erp" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "mini-erp" rollout to finish: 1 old replicas are pending termination...
+deployment "mini-erp" successfully rolled out
+CFG cpu=1 pool=10 replicas=1 06:02:47
+cpu1-pool10x1-run1 done
+     http_req_duration..............: avg=34.62ms  med=10.92ms p(90)=91.18ms  p(95)=97.53ms  p(99)=132.66ms max=292ms   
+     http_req_failed................: 0.01%  5 out of 47494
+     http_reqs......................: 47494  786.835167/s
+     unexpected_status..............: 5      0.082835/s
+cpu1-pool10x1-run2 done
+     http_req_duration..............: avg=18.22ms  med=7.28ms p(90)=50.27ms  p(95)=66.63ms  p(99)=80.98ms  max=675.57ms
+     http_req_failed................: 0.00%  7 out of 84537
+     http_reqs......................: 84537  948.964159/s
+     unexpected_status..............: 7      0.078578/s
+cpu1-pool10x1-run3 done
+     http_req_duration..............: avg=20.89ms  med=9.16ms p(90)=48.94ms  p(95)=58.12ms p(99)=84.79ms  max=365.28ms
+     http_req_failed................: 0.01%  10 out of 84951
+     http_reqs......................: 84951  941.874942/s
+     unexpected_status..............: 10     0.110873/s
+Waiting for deployment "mini-erp" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "mini-erp" rollout to finish: 1 old replicas are pending termination...
+deployment "mini-erp" successfully rolled out
+CFG cpu=1 pool=40 replicas=1 06:08:22
+cpu1-pool40x1-run1 done
+     http_req_duration..............: avg=57.1ms   med=41.7ms  p(90)=105.13ms p(95)=181.46ms p(99)=292.46ms max=1.33s   
+     http_req_failed................: 0.02%  6 out of 29447
+     http_reqs......................: 29447  347.721282/s
+     unexpected_status..............: 6      0.07085/s
+cpu1-pool40x1-run2 done
+     http_req_duration..............: avg=17.72ms  med=5.25ms  p(90)=51.79ms  p(95)=71.67ms  p(99)=95.37ms  max=484.89ms
+     http_req_failed................: 0.02%  15 out of 73157
+     http_reqs......................: 73157  1057.916231/s
+     unexpected_status..............: 15     0.216914/s
+cpu1-pool40x1-run3 done
+     http_req_duration..............: avg=16.27ms med=4.64ms  p(90)=47.96ms  p(95)=67.63ms  p(99)=95.48ms  max=623.38ms
+     http_req_failed................: 0.04%  30 out of 66821
+     http_reqs......................: 66821  914.995138/s
+     unexpected_status..............: 30     0.410797/s
+Waiting for deployment "mini-erp" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "mini-erp" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "mini-erp" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "mini-erp" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "mini-erp" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "mini-erp" rollout to finish: 1 old replicas are pending termination...
+deployment "mini-erp" successfully rolled out
+CFG cpu=1 pool=10 replicas=2 06:14:04
+cpu1-pool10x2-run1 done
+     http_req_duration..............: avg=28.31ms  med=8.04ms  p(90)=81.39ms  p(95)=97.54ms  p(99)=181.92ms max=622.26ms
+     http_req_failed................: 0.00%  2 out of 61206
+     http_reqs......................: 61206  1001.318864/s
+     unexpected_status..............: 2      0.03272/s
+cpu1-pool10x2-run2 done
+     http_req_duration..............: avg=14.79ms med=4.86ms  p(90)=42.32ms  p(95)=49.47ms p(99)=87.37ms  max=652.65ms
+     http_req_failed................: 0.01%  9 out of 67740
+     http_reqs......................: 67740  846.184456/s
+     unexpected_status..............: 9      0.112425/s
+cpu1-pool10x2-run3 done
+     http_req_duration..............: avg=18.17ms  med=6.53ms  p(90)=46.81ms  p(95)=57.17ms  p(99)=97.07ms  max=550.03ms
+     http_req_failed................: 0.02%  17 out of 79607
+     http_reqs......................: 79607  1060.009813/s
+     unexpected_status..............: 17     0.226364/s
+Waiting for deployment "mini-erp" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "mini-erp" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "mini-erp" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "mini-erp" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "mini-erp" rollout to finish: 1 old replicas are pending termination...
+deployment "mini-erp" successfully rolled out
+CFG cpu=1 pool=20 replicas=2 06:19:32
+cpu1-pool20x2-run1 done
+     http_req_duration..............: avg=21.97ms  med=5.87ms  p(90)=73.47ms p(95)=86.94ms  p(99)=123.33ms max=513.38ms
+     http_req_failed................: 0.01%  9 out of 69315
+     http_reqs......................: 69315  1147.688419/s
+     unexpected_status..............: 9      0.149018/s
+cpu1-pool20x2-run2 done
+     http_req_duration..............: avg=12.7ms  med=3.87ms p(90)=43.28ms  p(95)=53.6ms   p(99)=91.8ms   max=605.45ms
+     http_req_failed................: 0.02%  24 out of 83987
+     http_reqs......................: 83987  1389.99012/s
+     unexpected_status..............: 24     0.397202/s
+cpu1-pool20x2-run3 done
+     http_req_duration..............: avg=16.98ms  med=4.97ms p(90)=50.75ms  p(95)=72.7ms   p(99)=99.5ms   max=381.84ms
+     http_req_failed................: 0.02%  24 out of 81007
+     http_reqs......................: 81007  1021.676949/s
+     unexpected_status..............: 24     0.302693/s
+Waiting for deployment "mini-erp" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "mini-erp" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "mini-erp" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "mini-erp" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "mini-erp" rollout to finish: 1 old replicas are pending termination...
+deployment "mini-erp" successfully rolled out
+CFG cpu=1 pool=40 replicas=2 06:24:43
+cpu1-pool40x2-run1 done
+     http_req_duration..............: avg=19.81ms  med=5.45ms p(90)=62.44ms  p(95)=81.83ms  p(99)=107.3ms  max=861.01ms
+     http_req_failed................: 0.02%  17 out of 65169
+     http_reqs......................: 65169  753.83404/s
+     unexpected_status..............: 17     0.196645/s
+cpu1-pool40x2-run2 done
+     http_req_duration..............: avg=14.7ms   med=4.09ms  p(90)=43.49ms  p(95)=54.31ms p(99)=104.55ms max=793.4ms 
+     http_req_failed................: 0.02%  21 out of 75054
+     http_reqs......................: 75054  1242.617044/s
+     unexpected_status..............: 21     0.347682/s
+cpu1-pool40x2-run3 done
+     http_req_duration..............: avg=17.59ms  med=5.44ms p(90)=50.07ms p(95)=61.44ms  p(99)=95.78ms  max=507.87ms
+     http_req_failed................: 0.02%  16 out of 75659
+     http_reqs......................: 75659  1115.514856/s
+     unexpected_status..............: 16     0.235904/s
+ALLDONE
