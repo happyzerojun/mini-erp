@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" font-family="sans-serif" font-size="14">
+  <rect width="900" height="420" fill="#ffffff"/>
+  <text x="20" y="28" font-size="18" font-weight="bold">실험 두 가지: 인덱스 유무, 잘못된 이미지로 배포</text>
+  <text x="20" y="62" font-weight="bold">1. 수불 100만 건에서 한 품목(500건) 조회, 서버 실행 시간</text>
+  <text x="20" y="100">인덱스 없음</text>
+  <rect x="140" y="82" width="660" height="26" fill="#e55"/>
+  <text x="810" y="100">143.5ms (Parallel Seq Scan)</text>
+  <text x="20" y="140">인덱스 있음</text>
+  <rect x="140" y="122" width="29" height="26" fill="#2a2"/>
+  <text x="180" y="140">4.2 ~ 9.2ms (Bitmap Index Scan)</text>
+  <text x="20" y="175" font-size="12" fill="#555">API 20회 평균은 238ms 대 22ms. 막대 길이는 143.5ms 를 기준으로 비례</text>
+  <text x="20" y="225" font-weight="bold">2. 존재하지 않는 이미지 태그로 배포 (maxUnavailable 0)</text>
+  <rect x="20" y="245" width="190" height="70" rx="8" fill="#e6f7e6" stroke="#2a2"/>
+  <text x="115" y="272" text-anchor="middle">기존 파드 v1</text><text x="115" y="294" text-anchor="middle" font-size="12">Ready 유지 → 요청 200</text>
+  <rect x="300" y="245" width="220" height="70" rx="8" fill="#fde8e8" stroke="#c33"/>
+  <text x="410" y="272" text-anchor="middle">새 파드 v2</text><text x="410" y="294" text-anchor="middle" font-size="12">ImagePullBackOff (Ready 아님)</text>
+  <rect x="610" y="245" width="270" height="70" rx="8" fill="#e3f0ff" stroke="#27c"/>
+  <text x="745" y="272" text-anchor="middle">kubectl rollout undo</text><text x="745" y="294" text-anchor="middle" font-size="12">v1 으로 복구, 서비스는 끊기지 않음</text>
+  <g stroke="#333" stroke-width="2"><path d="M210 280 L300 280"/><path d="M520 280 L610 280"/></g>
+  <text x="20" y="360" font-weight="bold">참고: 레플리카 1개에서 파드를 지우면 새 파드가 Ready 가 될 때까지 약 16초 연결 거부</text>
+  <text x="20" y="384" font-size="12" fill="#555">(0.5초 간격 40회 중 연속 32회 실패). 윈도우 PC 한 대 측정.</text>
+</svg>

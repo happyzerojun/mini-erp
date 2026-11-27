@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" font-family="sans-serif" font-size="14">
+  <rect width="900" height="460" fill="#ffffff"/>
+  <text x="20" y="28" font-size="18" font-weight="bold">kind 단일 노드 안의 구성 (namespace erp)</text>
+  <rect x="150" y="50" width="730" height="390" rx="12" fill="#f4f6fb" stroke="#556" stroke-width="2"/>
+  <text x="165" y="74" fill="#556">kind 노드 (Docker 컨테이너 1개)</text>
+  <rect x="20" y="190" width="100" height="60" rx="8" fill="#fff4d6" stroke="#a80"/>
+  <text x="70" y="216" text-anchor="middle">k6</text><text x="70" y="236" text-anchor="middle">(Docker)</text>
+  <rect x="190" y="180" width="130" height="80" rx="8" fill="#e3f0ff" stroke="#27c"/>
+  <text x="255" y="210" text-anchor="middle">Service</text><text x="255" y="230" text-anchor="middle">mini-erp</text><text x="255" y="248" text-anchor="middle" font-size="12">NodePort 30080</text>
+  <rect x="380" y="95" width="160" height="90" rx="8" fill="#e6f7e6" stroke="#2a2"/>
+  <text x="460" y="122" text-anchor="middle">파드 mini-erp (1~2)</text><text x="460" y="142" text-anchor="middle" font-size="12">CPU 한도 1코어</text><text x="460" y="160" text-anchor="middle" font-size="12">Hikari 풀 20</text><text x="460" y="176" text-anchor="middle" font-size="12">Probe 3종</text>
+  <rect x="380" y="255" width="160" height="70" rx="8" fill="#e6f7e6" stroke="#2a2" stroke-dasharray="5 4"/>
+  <text x="460" y="285" text-anchor="middle">파드 mini-erp (HPA)</text><text x="460" y="304" text-anchor="middle" font-size="12">CPU 60% 초과 시 추가</text>
+  <rect x="640" y="150" width="200" height="90" rx="8" fill="#fde8e8" stroke="#c33"/>
+  <text x="740" y="180" text-anchor="middle">StatefulSet postgres-0</text><text x="740" y="200" text-anchor="middle" font-size="12">max_connections 100</text><text x="740" y="218" text-anchor="middle" font-size="12">PVC 1Gi</text>
+  <rect x="380" y="365" width="160" height="55" rx="8" fill="#f1e8ff" stroke="#85c"/>
+  <text x="460" y="390" text-anchor="middle">Prometheus</text><text x="460" y="408" text-anchor="middle" font-size="12">5초마다 /actuator/prometheus</text>
+  <rect x="640" y="365" width="200" height="55" rx="8" fill="#eee" stroke="#777"/>
+  <text x="740" y="390" text-anchor="middle">metrics-server</text><text x="740" y="408" text-anchor="middle" font-size="12">HPA가 CPU 사용률을 읽음</text>
+  <g stroke="#333" stroke-width="2" fill="none">
+    <path d="M120 220 L190 220"/><path d="M320 205 L380 150"/><path d="M320 235 L380 285"/>
+    <path d="M540 140 L640 185"/><path d="M540 290 L640 215"/>
+    <path d="M460 365 L460 185" stroke-dasharray="4 4"/><path d="M460 365 L460 325" stroke-dasharray="4 4"/>
+  </g>
+  <text x="130" y="212" font-size="12">요청</text>
+  <text x="560" y="150" font-size="12">JDBC</text>
+  <text x="470" y="345" font-size="12" fill="#85c">지표 수집</text>
+  <text x="165" y="430" fill="#556" font-size="12">호스트에는 127.0.0.1 의 18081(앱), 19090(Prometheus)만 열었다</text>
+</svg>
