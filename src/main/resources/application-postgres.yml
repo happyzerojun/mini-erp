@@ -4,7 +4,7 @@ spring:
     username: ${DB_USER:erp}
     password: ${DB_PASSWORD:erp}
     hikari:
-      maximum-pool-size: 40
+      maximum-pool-size: ${DB_POOL:40}
   jpa:
     hibernate:
       # 스키마 마이그레이션 도구(Flyway 등)는 넣지 않았다. 테스트는 create, compose 기본값은 update.

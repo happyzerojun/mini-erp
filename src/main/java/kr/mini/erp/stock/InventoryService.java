@@ -1,5 +1,7 @@
 package kr.mini.erp.stock;
 
+import io.micrometer.core.instrument.MeterRegistry;
+import io.micrometer.core.instrument.Timer;
 import java.time.LocalDate;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.atomic.AtomicLong;
@@ -19,13 +21,30 @@ public class InventoryService {
     private final InventoryTx tx;
     private final AtomicLong optimisticRetries = new AtomicLong();
 
-    public InventoryService(InventoryTx tx) { this.tx = tx; }
+    private final MeterRegistry meters;
+
+    public InventoryService(InventoryTx tx, MeterRegistry meters) { this.tx = tx; this.meters = meters; }
 
     public Result receive(Long itemId, long qty, long unitCost, LocalDate date) {
         return tx.receive(itemId, qty, unitCost, date);
     }
 
+    /** 출고 한 건의 소요 시간을 전략·결과별로 기록한다(erp_ship_seconds). 결과는 ok / conflict / error. */
     public Result ship(Long itemId, long qty, long unitPrice, LocalDate date, StockStrategy strategy) {
+        Timer.Sample sample = Timer.start(meters);
+        String result = "ok";
+        try {
+            return doShip(itemId, qty, unitPrice, date, strategy);
+        } catch (ConflictException e) {
+            result = "conflict"; throw e;
+        } catch (RuntimeException e) {
+            result = "error"; throw e;
+        } finally {
+            sample.stop(Timer.builder("erp.ship").tag("strategy", strategy.name()).tag("result", result).register(meters));
+        }
+    }
+
+    private Result doShip(Long itemId, long qty, long unitPrice, LocalDate date, StockStrategy strategy) {
         if (strategy != StockStrategy.OPTIMISTIC) return tx.ship(itemId, qty, unitPrice, date, strategy);
         for (int attempt = 1; attempt <= MAX_RETRY; attempt++) {
             try {

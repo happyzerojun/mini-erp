@@ -1,0 +1,9 @@
+# 로컬에서 mvn package 로 만든 jar 를 그대로 담는다(멀티스테이지 빌드의 maven 이미지 약 400MB 를 받지 않으려는 선택).
+FROM eclipse-temurin:21-jre
+RUN useradd --system --uid 1001 erp
+USER erp
+WORKDIR /app
+COPY target/mini-erp-0.1.0.jar app.jar
+EXPOSE 18480
+# 컨테이너 메모리 한도의 70% 를 힙으로 쓴다. 기본값(25%)이면 한도 512Mi 에서 힙이 128Mi 밖에 안 된다.
+ENTRYPOINT ["java", "-XX:MaxRAMPercentage=70", "-jar", "app.jar"]

@@ -1,0 +1,10 @@
+# 단일 노드 kind 클러스터. 포트는 127.0.0.1 에만 연다. 다른 컨테이너와 겹치지 않도록 18081/19090/13030 을 골랐다.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: erp-lab
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      - { containerPort: 30080, hostPort: 18081, listenAddress: "127.0.0.1" }   # 앱
+      - { containerPort: 30090, hostPort: 19090, listenAddress: "127.0.0.1" }   # Prometheus
+      - { containerPort: 30030, hostPort: 13030, listenAddress: "127.0.0.1" }   # Grafana

@@ -1,0 +1,1 @@
+# kind 의 kubelet 인증서는 자체 서명이라 --kubelet-insecure-tls 를 붙였다. 운영에서는 쓰지 않는다.
