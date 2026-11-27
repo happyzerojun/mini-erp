@@ -1,0 +1,50 @@
+# 로컬 실습용 비밀번호다. 운영에 그대로 쓰지 않는다. Secret 은 base64 일 뿐 암호화가 아니다(README 한계 참고).
+apiVersion: v1
+kind: Secret
+metadata: { name: erp-db, namespace: erp }
+type: Opaque
+stringData:
+  POSTGRES_DB: erp
+  POSTGRES_USER: erp
+  POSTGRES_PASSWORD: erp
+---
+apiVersion: v1
+kind: Service
+metadata: { name: postgres, namespace: erp }
+spec:
+  clusterIP: None            # StatefulSet 용 headless Service
+  selector: { app: postgres }
+  ports: [{ port: 5432 }]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: { name: postgres, namespace: erp }
+spec:
+  serviceName: postgres
+  replicas: 1
+  selector: { matchLabels: { app: postgres } }
+  template:
+    metadata: { labels: { app: postgres } }
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          args: ["-c", "max_connections=100", "-c", "shared_buffers=64MB"]
+          envFrom: [{ secretRef: { name: erp-db } }]
+          ports: [{ containerPort: 5432 }]
+          resources:
+            requests: { cpu: 250m, memory: 192Mi }
+            limits: { cpu: "1", memory: 384Mi }
+          readinessProbe:
+            exec: { command: ["pg_isready", "-U", "erp", "-d", "erp"] }
+            periodSeconds: 5
+          livenessProbe:
+            exec: { command: ["pg_isready", "-U", "erp", "-d", "erp"] }
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          volumeMounts: [{ name: data, mountPath: /var/lib/postgresql/data, subPath: pgdata }]
+  volumeClaimTemplates:
+    - metadata: { name: data }
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources: { requests: { storage: 1Gi } }

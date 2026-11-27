@@ -1,0 +1,10 @@
+# 이 파일의 newTag 한 줄이 배포 버전이다. 태그를 바꾸는 Git 커밋이 곧 배포다.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - 00-namespace.yaml
+  - 10-postgres.yaml
+  - 20-app.yaml
+images:
+  - name: mini-erp
+    newTag: v1

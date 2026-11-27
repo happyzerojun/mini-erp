@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: mini-erp
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://gitlab.com/nayoungjun0327/mini-erp.git
+    targetRevision: feat/gitops
+    path: gitops/apps/mini-erp
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: erp
+  syncPolicy:
+    automated:
+      prune: true      # Git 에서 지운 리소스는 클러스터에서도 지운다
+      selfHeal: true   # 클러스터에서 손으로 바꾼 것은 Git 상태로 되돌린다
+    syncOptions:
+      - CreateNamespace=true
