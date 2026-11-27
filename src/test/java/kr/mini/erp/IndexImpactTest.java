@@ -44,7 +44,7 @@ class IndexImpactTest extends ErpTestBase {
                 + "move_date date not null, created_at timestamp not null, created_by varchar(50) not null)");
         try {
             insert("stock_ledger"); insert("ledger_plain"); // 워밍업 후 비우고 다시 잰다
-            jdbc.update("delete from stock_ledger"); jdbc.update("delete from ledger_plain");
+            withoutAppendOnlyTriggers(() -> jdbc.update("delete from stock_ledger")); jdbc.update("delete from ledger_plain");
             long withIdx = insert("stock_ledger");
             long noIdx = insert("ledger_plain");
             long qWith = lookups("stock_ledger");

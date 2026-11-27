@@ -19,7 +19,8 @@ class IntegrityTest extends ErpTestBase {
         assertThat(integrity.unbalancedEntries()).isEmpty();
 
         jdbc.update("update stock set qty = qty + 5 where item_id = ?", item.getId());           // 재고만 바뀜(수불 없음)
-        jdbc.update("update journal_line set debit = debit + 1 where id = (select min(id) from journal_line where debit > 0)");
+        // 트리거가 막는 손상을 점검 로직이 잡는지 보려는 테스트라 이 UPDATE만 트리거를 끄고 실행한다
+        withoutAppendOnlyTriggers(() -> jdbc.update("update journal_line set debit = debit + 1 where id = (select min(id) from journal_line where debit > 0)"));
         assertThat(integrity.stockMismatches()).hasSize(1);
         assertThat(integrity.unbalancedEntries()).hasSize(1);
     }

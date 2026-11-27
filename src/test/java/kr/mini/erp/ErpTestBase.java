@@ -24,11 +24,29 @@ abstract class ErpTestBase {
 
     @BeforeEach
     void clean() {
-        for (String t : new String[]{"audit_log", "journal_line", "journal_entry", "stock_ledger", "stock", "item", "accounting_period"}) {
-            jdbc.update("delete from " + t);
-        }
+        withoutAppendOnlyTriggers(() -> {
+            for (String t : new String[]{"audit_log", "journal_line", "journal_entry", "stock_ledger", "stock", "item", "accounting_period"}) {
+                jdbc.update("delete from " + t);
+            }
+        });
         inventory.resetCounters();
         ActorContext.set("tester");
+    }
+
+    /**
+     * Oracle에 INSERT 전용 트리거(db/oracle/02_triggers.sql)가 설치돼 있으면 테스트 정리용 DELETE가 막힌다.
+     * 이 구간에서만 트리거를 끄고 끝나면 다시 켠다. 트리거가 없는 DB에서는 그냥 실행한다.
+     */
+    protected void withoutAppendOnlyTriggers(Runnable work) {
+        java.util.List<String> triggers = "oracle".equals(dbName())
+                ? jdbc.queryForList("select trigger_name from user_triggers where trigger_name like '%\\_APPEND\\_ONLY' escape '\\'", String.class)
+                : java.util.List.of();
+        triggers.forEach(t -> jdbc.execute("alter trigger " + t + " disable"));
+        try {
+            work.run();
+        } finally {
+            triggers.forEach(t -> jdbc.execute("alter trigger " + t + " enable"));
+        }
     }
 
     /** 품목을 만들고 initialQty만큼 입고한다(입고 전표 1건 생김). */
