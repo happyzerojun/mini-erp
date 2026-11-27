@@ -209,3 +209,20 @@ B의 소요 시간은 방식과 무관하게 약 80~87초였다. 같은 시나�
 ## 고지
 
 학습용 가상 프로젝트. 코드 상당 부분은 AI 코딩 도구와 함께 작성했고, 설계 판단과 테스트 시나리오 선택·검증은 작성자가 했다.
+
+## 월 마감 배치 (Spring Batch, feat/batch-ci)
+
+월 마감을 "스냅샷(청크) → 검증 → 기간 마감" 3단계 Job으로 나눴다. 설계 선택마다 대안과 그 문제를 [docs/BATCH_DESIGN.md](docs/BATCH_DESIGN.md)에 적었다.
+
+```bash
+mvn test                                                                  # 배치 테스트 7개 포함
+mvn test -Dtest=BatchBenchmark -Dbench=true -Dbench.items=10000 -Dbench.ledger=10   # 청크·인덱스 실측, results/ 아래에 결과 생성
+curl -X POST localhost:18480/api/batch/month-close -H 'Content-Type: application/json' -d '{"ym":"2026-11","mode":"AGGREGATE","chunkSize":1000}'
+```
+
+한계와 아직 못 한 것
+- 실측 수치는 `results/batch-benchmark-*.md`에 있는 값만 유효하다. 없는 조합은 재지 않았다.
+- 조합당 1회 측정이라 편차를 모른다. H2 인메모리 기준이라 운영 DB 성능이 아니다.
+- 동시 실행 잠금(close_run_lock)은 30분 만료 방식이라 하트비트가 없다.
+- 파티셔닝·멀티스레드 스텝, 스케줄러 연동, PostgreSQL 배치 통합 테스트는 하지 않았다.
+- GitLab 파이프라인은 계정 인증 문제로 아직 통과를 확인하지 못했다(확인되면 이 줄을 갱신한다).
