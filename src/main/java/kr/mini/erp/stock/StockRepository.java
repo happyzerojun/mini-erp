@@ -1,6 +1,7 @@
 package kr.mini.erp.stock;
 
 import jakarta.persistence.LockModeType;
+import jakarta.persistence.QueryHint;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.*;
 import org.springframework.data.repository.query.Param;
@@ -24,4 +25,10 @@ public interface StockRepository extends JpaRepository<Stock, Long> {
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select s from Stock s where s.itemId = :itemId")
     Optional<Stock> findForUpdate(@Param("itemId") Long itemId);
+
+    /** Oracle 비교용. lock.timeout=0 이면 Hibernate가 FOR UPDATE NOWAIT 를 붙인다(대기하지 않고 바로 실패). */
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @QueryHints(@QueryHint(name = "jakarta.persistence.lock.timeout", value = "0"))
+    @Query("select s from Stock s where s.itemId = :itemId")
+    Optional<Stock> findForUpdateNoWait(@Param("itemId") Long itemId);
 }

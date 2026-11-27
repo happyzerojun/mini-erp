@@ -20,7 +20,7 @@ abstract class ErpTestBase {
     @Autowired protected InventoryService inventory;
     @Autowired org.springframework.core.env.Environment env;
 
-    protected String dbName() { return env.acceptsProfiles(org.springframework.core.env.Profiles.of("postgres")) ? "postgres" : "h2"; }
+    protected String dbName() { return env.acceptsProfiles(org.springframework.core.env.Profiles.of("oracle")) ? "oracle" : env.acceptsProfiles(org.springframework.core.env.Profiles.of("postgres")) ? "postgres" : "h2"; }
 
     @BeforeEach
     void clean() {

@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    # gvenzl/oracle-free 기본 서비스명 FREEPDB1. 비밀번호는 환경변수로 받는다.
+    url: ${DB_URL:jdbc:oracle:thin:@//localhost:1521/FREEPDB1}
+    username: ${DB_USER:erp}
+    password: ${DB_PASSWORD:erp}
+    hikari:
+      maximum-pool-size: 40
+  jpa:
+    hibernate:
+      ddl-auto: ${DDL_AUTO:update}

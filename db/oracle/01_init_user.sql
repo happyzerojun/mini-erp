@@ -1,0 +1,7 @@
+-- gvenzl/oracle-free 컨테이너의 /container-entrypoint-initdb.d 에 넣으면 최초 기동 때 실행된다.
+-- 접속: FREEPDB1 (플러거블 DB). 학습용 계정이라 비밀번호는 로컬 전용 값이다.
+ALTER SESSION SET CONTAINER = FREEPDB1;
+CREATE USER erp IDENTIFIED BY erp QUOTA UNLIMITED ON USERS;
+GRANT CREATE SESSION, CREATE TABLE, CREATE SEQUENCE, CREATE TRIGGER, CREATE PROCEDURE, CREATE VIEW TO erp;
+GRANT SELECT ON v_$session TO erp;
+GRANT SELECT_CATALOG_ROLE TO erp;
