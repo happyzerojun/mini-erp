@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://gitlab.com/nayoungjun0327/mini-erp.git
+    repoURL: https://gitlab.com/happyzerojun/mini-erp.git
     targetRevision: feat/gitops
     path: gitops/apps/mini-erp
   destination:
