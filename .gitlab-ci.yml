@@ -32,5 +32,6 @@ coverage:
   stage: coverage
   needs: [test]
   script:
-    - awk -F, 'NR>1 {m+=$4; c+=$5} END {printf "Total coverage: %.1f%%\n", 100*c/(m+c)}' target/site/jacoco/jacoco.csv
+    - |
+      awk -F, 'NR>1 {m+=$4; c+=$5} END {printf "Total coverage: %.1f%%\n", 100*c/(m+c)}' target/site/jacoco/jacoco.csv
   coverage: '/Total coverage: (\d+\.\d+)%/'
