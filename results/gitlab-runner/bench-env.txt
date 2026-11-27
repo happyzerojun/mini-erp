@@ -1,0 +1,5 @@
+runner: k8s.saas-linux-small-amd64.runners-manager.gitlab.com/default 
+cpu cores: 2
+model name	: INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.10GHz
+MemTotal:        8135324 kB
+openjdk version "21.0.12.1" 2026-08-18 LTS
