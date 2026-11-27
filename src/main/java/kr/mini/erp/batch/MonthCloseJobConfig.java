@@ -74,13 +74,19 @@ public class MonthCloseJobConfig {
         };
     }
 
+    /** 청크 크기를 Job 파라미터로 받기 위한 step 스코프 완료 정책. Step 빈 자체는 싱글톤이어야 Job 조립 시점에 만들어진다. */
     @Bean
     @StepScope
+    org.springframework.batch.repeat.policy.SimpleCompletionPolicy chunkPolicy(@Value("#{jobParameters['chunk']}") Long chunk) {
+        return new org.springframework.batch.repeat.policy.SimpleCompletionPolicy(chunk == null ? 1000 : chunk.intValue());
+    }
+
+    @Bean
     Step snapshotStep(JobRepository repo, PlatformTransactionManager tx, JdbcCursorItemReader<SnapshotRow> snapshotReader,
                       ItemProcessor<SnapshotRow, SnapshotRow> snapshotProcessor, JdbcTemplate jdbc,
-                      @Value("#{jobParameters['chunk']}") Long chunk) {
+                      org.springframework.batch.repeat.policy.SimpleCompletionPolicy chunkPolicy) {
         return new StepBuilder("snapshotStep", repo)
-                .<SnapshotRow, SnapshotRow>chunk(chunk == null ? 1000 : chunk.intValue(), tx)
+                .<SnapshotRow, SnapshotRow>chunk(chunkPolicy, tx)
                 .reader(snapshotReader).processor(snapshotProcessor).writer(new SnapshotWriter(jdbc))
                 .faultTolerant()
                 .skip(IllegalArgumentException.class).skipLimit(100)
