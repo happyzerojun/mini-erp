@@ -1,0 +1,42 @@
+server:
+  port: ${SERVER_PORT:18480}
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      httpclient:
+        connect-timeout: 1000
+        response-timeout: 3s
+      routes:
+        - id: inventory
+          uri: ${INVENTORY_URL:http://localhost:18481}
+          predicates:
+            - Path=/api/items/**,/api/stock/**,/api/stocks/**,/api/stock-ledger/**
+        - id: accounting
+          uri: ${ACCOUNTING_URL:http://localhost:18482}
+          predicates:
+            - Path=/api/accounting/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: accounting
+                fallbackUri: forward:/fallback/accounting
+resilience4j:
+  circuitbreaker:
+    instances:
+      accounting:
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 2
+  timelimiter:
+    instances:
+      accounting:
+        timeout-duration: 1s
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,circuitbreakers

@@ -1,0 +1,33 @@
+server:
+  port: ${SERVER_PORT:18482}
+spring:
+  application:
+    name: accounting-service
+  datasource:
+    url: ${DB_URL:jdbc:h2:mem:accounting;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=30000}
+    username: ${DB_USER:erp}
+    password: ${DB_PASSWORD:erp}
+    hikari:
+      maximum-pool-size: ${DB_POOL:30}
+  jpa:
+    hibernate:
+      ddl-auto: ${DDL_AUTO:update}
+    open-in-view: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    producer:
+      acks: all
+      properties:
+        enable.idempotence: true
+        delivery.timeout.ms: 15000
+        request.timeout.ms: 5000
+        max.block.ms: 5000
+    consumer:
+      group-id: accounting-service
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus,metrics
