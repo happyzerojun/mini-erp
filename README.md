@@ -197,6 +197,81 @@ B의 소요 시간은 방식과 무관하게 약 80~87초였다. 같은 시나�
 
 위 PostgreSQL·H2 수치는 앞 절에서 잰 값을 그대로 가져온 것이다. Oracle은 컨테이너에서 돌렸으므로 절대 시간은 비교하지 않고, 정합성(성공 건수, 최종재고)과 락 동작만 비교했다.
 
+## Kafka 이벤트: outbox 발행, 멱등 소비, 재시도·DLT
+
+**문제**: 입출고가 확정되면 다른 쪽(읽기 모델, 알림, 정산)이 알아야 한다. 트랜잭션 안에서 Kafka로 바로 보내면 둘 중 하나만 성공할 수 있다. DB는 커밋됐는데 발행이 실패하면 이벤트가 사라지고, 발행은 됐는데 DB가 롤백되면 없는 입출고가 알려진다.
+
+**해결**: 이벤트를 같은 DB의 `outbox_event` 테이블에 업무와 한 트랜잭션으로 INSERT한다. 별도 릴레이가 이 테이블을 읽어 Kafka로 보내고 `published_at`을 채운다. 소비자는 `event_id`로 처리 기록을 남겨 중복을 거르고, 반영과 기록을 한 트랜잭션으로 묶는다. 소비가 실패하면 재시도 3회 뒤 `erp.stock.events.DLT`로 보낸다.
+
+```
+InventoryTx (한 트랜잭션)
+  재고 변경 → 수불 → 전표 → 감사 로그 → outbox_event INSERT     ← 롤백되면 outbox 행도 사라진다
+        │
+OutboxRelay (폴링 100ms)   SELECT ... FOR UPDATE SKIP LOCKED → Kafka send(key=itemId, acks=all) → published_at
+        │                  ack 후 커밋 전에 죽으면 같은 이벤트가 다시 나간다 (at-least-once)
+        ▼
+토픽 erp.stock.events (파티션 3)
+        │
+StockEventConsumer → ProjectionService (한 트랜잭션)
+        │              processed_event(event_id PK) 확인·INSERT + item_movement_summary 갱신
+        ├─ 일시 오류: 200ms 간격 재시도 3회
+        └─ 계속 실패, 파싱 불가: erp.stock.events.DLT
+```
+
+**선택과 이유**
+
+| 결정 | 대안 | 이유 |
+|---|---|---|
+| 트랜잭셔널 outbox + 폴링 릴레이 | 트랜잭션 안에서 직접 send / CDC(Debezium) | 직접 send는 위 이중 쓰기 문제를 못 푼다. CDC는 지연이 짧지만 커넥터 운영이 늘어난다. 이 규모에서는 DB 테이블과 스케줄러만으로 같은 보장을 얻는다. |
+| at-least-once + 멱등 소비 | Kafka 트랜잭션 exactly-once | 소비 결과가 Kafka가 아니라 DB에 쓰여서 Kafka 트랜잭션으로는 반영과 오프셋을 묶지 못한다. `event_id` PK로 중복을 막는 편이 단순하다. |
+| 메시지 키 = itemId | 키 없음 | 같은 품목의 이벤트는 같은 파티션에서 순서대로 처리된다. 읽기 모델의 마지막 잔량이 순서에 의존한다. |
+| 소비자 처리 기록과 반영을 한 트랜잭션 | 기록 먼저 / 반영 먼저 | 어느 한쪽만 남는 경우를 없앤다. PK 충돌이면 커밋에서 실패하고 재시도 때 "이미 처리"로 건너뛴다. |
+
+**기본값은 꺼짐**이다. `ERP_KAFKA_ENABLED=true`일 때만 릴레이와 소비자가 뜬다. 꺼져 있어도 outbox 행은 쌓이고, 켜면 쌓인 것부터 나간다.
+
+### 테스트 (인메모리 Kafka)
+
+| 시나리오 | 확인한 것 | 테스트 |
+|---|---|---|
+| 입고 → 출고 → 입고 | 읽기 모델의 입고합 105·출고합 50·마지막 잔량 55가 현재고와 같다. 순서 유지. | `KafkaEventFlowTest` |
+| 전표 단계 실패, 재고 부족 | 재고·수불·감사 로그와 함께 outbox 행도 롤백, 토픽에 이벤트 없음 | `KafkaEventFlowTest` |
+| 같은 이벤트가 3번 더 도착 | 읽기 모델 반영 1회, 처리 기록 1건 | `KafkaEventFlowTest` |
+| 릴레이가 ack를 받고 커밋 전에 죽음 | 같은 이벤트가 다시 발행되지만 반영은 1회 | `OutboxCrashTest` |
+| 일시 오류 2번 뒤 성공 | 재시도로 복구, DLT 기록 없음 | `KafkaFailureTest` |
+| 계속 실패 | 4번 시도(최초 1 + 재시도 3) 뒤 DLT. 뒤따르는 같은 키 이벤트는 정상 소비 | `KafkaFailureTest` |
+| JSON 파싱 불가 | 재시도 없이 바로 DLT | `KafkaFailureTest` |
+
+`mvn test`는 이 7개를 포함해 전부 통과한다(기존 14개 + 7개 + 실험 1개는 환경변수가 없어 건너뜀).
+
+### 실측
+
+실제 Kafka(Docker, KRaft 단일 브로커)와 PostgreSQL 16에 붙여 쟀다. 전체 표와 조건은 [results/kafka-experiments.md](results/kafka-experiments.md), 실행 원본은 `results/kafka-runs/`.
+
+측정 조건: MacBook Air M2 16GB(Docker VM 8GB·CPU 8개), 앱·부하 생성·소비자가 한 머신, Kafka `apache/kafka:3.9.0` 파티션 3, 릴레이 100ms·배치 200. 소비자 스레드 1개로 4회, 3개로 3회 돌렸다.
+
+- 출고 3000건(업무 스레드 16): 소비자 1개는 1205~1416건/초, 이벤트 지연 p50 173~916ms로 실행마다 크게 흔들렸다. 소비자 3개는 947~1033건/초, p50 149~247ms로 지연이 안정됐다. 같은 CPU를 나눠 써서 업무 처리량은 내려갔다.
+- 브로커를 멈추고 출고 500건: 업무 실패 0건, outbox에 500건 적체, 브로커를 켜자 유실 없이 전부 소비(2.0~3.8초, 컨테이너 기동 시간 포함).
+- 부하 도중 브로커 재시작: 업무 9000건 성공, 최종 정합성 일치. 중복 이벤트는 한 건도 생기지 않았다. 중복 경로는 `OutboxCrashTest`로 따로 만들어 확인했다.
+- 소비자만 멈추고 출고 2000건: 업무는 영향 없고 재개 후 145~285ms에 따라잡았다.
+- 정합성은 매 실행 일치했다: 품목별 입고합-출고합 == 현재고, 처리 이벤트 수 == outbox 행 수.
+
+재지 않은 것: outbox INSERT가 업무 트랜잭션에 더하는 비용, 릴레이를 여러 개 띄웠을 때의 순서.
+
+```bash
+# Kafka 이벤트 실험 (Docker가 켜져 있어야 한다. 실험이 브로커 컨테이너를 stop/restart한다)
+docker compose -f docker-compose.kafka.yml up -d
+export DB_URL=jdbc:postgresql://localhost:15433/erp DB_USER=erp DB_PASSWORD=erp KAFKA_BOOTSTRAP=127.0.0.1:19092 ERP_EXPERIMENT=1
+mvn test -Dtest=KafkaExperimentTest -DargLine="-Dspring.profiles.active=postgres"   # 주의: 테이블을 지우고 다시 만든다
+docker compose -f docker-compose.kafka.yml down -v
+
+# 앱을 Kafka에 붙여 실행
+ERP_KAFKA_ENABLED=true KAFKA_BOOTSTRAP=127.0.0.1:19092 mvn spring-boot:run -Dspring-boot.run.profiles=postgres
+curl localhost:18480/api/events/status      # outbox 적체·처리 건수
+curl localhost:18480/api/events/summary     # 이벤트로 만든 품목별 누적
+```
+
+실험 중 Hibernate 벌크 UPDATE 쿼리를 여러 스레드가 첫 실행으로 동시에 부르면 `ConcurrentModificationException`이 한 번 났다. 시작 전에 순차 워밍업을 넣어 피했고, 원인은 더 파고들지 않았다.
+
 ## 한계
 
 - 인증·권한, 입력자와 승인자 분리는 구현하지 않았다. 행위자는 `X-Actor` 헤더 문자열이다.
@@ -205,6 +280,7 @@ B의 소요 시간은 방식과 무관하게 약 80~87초였다. 같은 시나�
 - 감사 로그·전표의 INSERT 전용은 앱에서는 JPA 계층에서 막는다. Oracle용 트리거는 `db/oracle/`에 스크립트로만 두었고 앱이 자동 적용하지 않는다. PostgreSQL용 트리거는 만들지 않았다.
 - 스키마 마이그레이션 도구(Flyway)가 없고 Compose 기본값은 `ddl-auto=update`다.
 - 동시성 수치는 단일 머신, 시나리오당 1회 측정이고 PostgreSQL도 같은 머신의 로컬 인스턴스다. 네트워크가 있는 운영 구성에서는 달라진다. Docker Compose 파일(앱+PostgreSQL)은 기동해 보지 못했다. Oracle은 `docker run`으로 따로 띄워 실행했다.
+- Kafka 구간: 릴레이는 1개일 때만 같은 품목의 순서가 보장된다고 가정한다. SKIP LOCKED로 여러 개 띄우면 배치가 엇갈려 순서가 바뀔 수 있고, 이는 재지 않았다. 읽기 모델의 마지막 잔량은 순서에 의존해서, DLT로 간 이벤트를 나중에 다시 넣으면 잔량이 옛 값으로 돌아갈 수 있다. DLT 재처리 도구, 이벤트 스키마 버전, `processed_event` 보존 기간 정리는 없다. PostgreSQL과 H2에서만 돌렸고 Oracle에서는 릴레이를 돌려 보지 못했다.
 
 ## 고지
 

@@ -20,6 +20,8 @@ spring:
       group-id: erp-projection
       auto-offset-reset: earliest
       enable-auto-commit: false
+    listener:
+      concurrency: ${KAFKA_CONCURRENCY:1}
 erp:
   kafka:
     # 켜면 outbox 릴레이와 소비자(읽기 모델)가 동작한다. 꺼 두면 outbox 행만 쌓인다.

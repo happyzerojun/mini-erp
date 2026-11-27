@@ -75,6 +75,22 @@ docker compose exec -T db pg_restore -U erp -d erp_restore < backup_YYYYMMDD_HHM
 
 복구 리허설은 아직 하지 않았다. 리허설 후 소요 시간과 정합성 점검 결과를 이 문서에 추가해야 한다.
 
+## 7. Kafka 이벤트 점검 (`ERP_KAFKA_ENABLED=true`일 때)
+
+```bash
+curl -s localhost:18480/api/events/status      # {"outboxPending":0,"outboxTotal":N,"processed":N} 가 정상
+curl -s localhost:18480/actuator/prometheus | grep -E 'erp_outbox|erp_event'
+```
+
+| 증상 | 확인 | 조치 |
+|---|---|---|
+| `outboxPending`이 계속 늘어남 | 로그의 `outbox send 실패`·`ack 실패`, 브로커 상태 | 브로커가 복구되면 릴레이가 쌓인 것부터 순서대로 보낸다. 업무 처리는 막히지 않는다. |
+| `outboxPending`은 0인데 `processed`가 모자람 | 소비자 로그, DLT 토픽(`erp.stock.events.DLT`) | DLT 메시지의 사유를 확인하고 원인을 고친 뒤 수동으로 다시 넣는다. 재처리 도구는 없다. |
+| 같은 이벤트가 여러 번 보임 | `erp_event_duplicates_total` | 정상 동작이다(at-least-once). 소비자가 `processed_event`로 걸러낸 횟수다. |
+| 소비 지연이 커짐 | `erp_event_e2e_seconds` 분위수 | 소비자 스레드를 늘린다(`KAFKA_CONCURRENCY`, 파티션 수 이하). CPU를 같이 쓰면 업무 처리량이 줄 수 있다(results/kafka-experiments.md). |
+
+주의: 릴레이는 1개 인스턴스에서만 돌린다는 가정이다. 여러 개를 띄우면 같은 품목의 순서가 바뀔 수 있다(README 한계).
+
 ## 6. 알려진 운영 한계
 
 - 스키마 마이그레이션 도구(Flyway 등)가 없다. 운영에서는 `ddl-auto=update`에 의존하면 안 된다.

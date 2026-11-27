@@ -103,6 +103,9 @@ class KafkaExperimentTest extends ErpTestBase {
         // ---- 실험 1: 정상 부하에서 처리량과 이벤트 지연
         List<Item> items = seedItems(20);
         assertThat(awaitProcessed(20, 30_000)).isGreaterThanOrEqualTo(0);
+        // 워밍업: Hibernate 벌크 UPDATE 쿼리는 첫 실행을 여러 스레드가 동시에 하면 ConcurrentModificationException이 난 적이 있어 한 번씩 순차 실행한다
+        for (int i = 0; i < 20; i++) inventory.ship(items.get(i % items.size()).getId(), 1, 150, NOV, StockStrategy.CONDITIONAL);
+        assertThat(awaitProcessed(40, 30_000)).isGreaterThanOrEqualTo(0);
         long base = count("processed_event");
         int ops = 3000, threads = 16;
         AtomicBoolean sampling = new AtomicBoolean(true);
@@ -150,12 +153,12 @@ class KafkaExperimentTest extends ErpTestBase {
         // ---- 실험 3: 부하 한가운데 브로커를 재시작(중복 발행 유도)
         long dupBefore = (long) meters.counter("erp.event.duplicates").count();
         long before3 = count("outbox_event");
-        int ops3 = 3000;
+        int ops3 = 9000;
         Thread chaos = new Thread(() -> {
-            try { Thread.sleep(700); docker("restart", "erp-kafka"); } catch (Exception e) { throw new RuntimeException(e); }
+            try { Thread.sleep(1500); docker("restart", "erp-kafka"); } catch (Exception e) { throw new RuntimeException(e); }
         });
         chaos.start();
-        long ms3 = load(items, ops3, 16);
+        long ms3 = load(items, ops3, 6);
         chaos.join();
         long drain3 = awaitProcessed(before3 + ops3, 120_000);
         assertThat(drain3).isGreaterThanOrEqualTo(0);
