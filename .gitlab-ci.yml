@@ -35,3 +35,21 @@ coverage:
     - |
       awk -F, 'NR>1 {m+=$4; c+=$5} END {printf "Total coverage: %.1f%%\n", 100*c/(m+c)}' target/site/jacoco/jacoco.csv
   coverage: '/Total coverage: (\d+\.\d+)%/'
+
+# 수동 실행 전용: 청크·읽기 방식·인덱스 실측. GitLab 공유 러너에서 돌린다(맥 측정과 무관).
+bench:
+  stage: coverage
+  needs: [build]
+  when: manual
+  allow_failure: true
+  timeout: 50m
+  script:
+    - mkdir -p results
+    - |
+      { echo "runner: $CI_RUNNER_DESCRIPTION"; echo "cpu cores: $(nproc)"; grep -m1 'model name' /proc/cpuinfo; grep MemTotal /proc/meminfo; java -version 2>&1 | head -1; } > results/bench-env.txt
+    - mvn -B -ntp test -Dtest=BatchBenchmark -Dbench=true -Dbench.items=10000 -Dbench.ledger=10 -DargLine="-Xmx4g"
+    - mvn -B -ntp test -Dtest=BatchBenchmark -Dbench=true -Dbench.items=10000 -Dbench.ledger=100 -DargLine="-Xmx4g"
+  artifacts:
+    when: always
+    paths: [results/batch-benchmark-*.md, results/bench-env.txt]
+    expire_in: 4 weeks
