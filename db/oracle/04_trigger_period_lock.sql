@@ -1,6 +1,6 @@
 -- 02번 트리거의 마감 경합 구멍을 막는 버전. 기간 행을 FOR UPDATE로 읽는다.
 -- 마감 트랜잭션이 아직 커밋 전이면 전표 입력이 그 커밋까지 기다리고, 깨어난 뒤 CLOSED를 보고 거부한다.
--- 대가: 같은 달 전표 입력이 모두 기간 행 하나에서 직렬화된다(전표 처리량에 미치는 영향은 측정하지 않았다).
+-- 대가: 같은 달 전표 입력이 모두 기간 행 하나에서 직렬화된다(8세션 x 2,000건 입력에서 조회만 하는 버전 5.5초 대비 12.9~15.0초, README 참고).
 CREATE OR REPLACE TRIGGER trg_journal_entry_period_open
 BEFORE INSERT ON journal_entry
 FOR EACH ROW
