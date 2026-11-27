@@ -1,0 +1,33 @@
+
+         /\      Grafana   /?얄?  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ?얄? 
+  /          \   |   (  |  (??  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /s/erp.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 30 max VUs, 1m30s max duration (incl. graceful stop):
+              * main: 30 looping VUs for 1m0s (gracefulStop: 30s)
+
+time="2026-11-27T05:31:31Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:18081/api/items\": EOF"
+
+     data_received..............: 0 B     0 B/s
+     data_sent..................: 0 B     0 B/s
+     http_req_blocked...........: avg=48.52ms  med=48.52ms  p(90)=48.52ms  p(95)=48.52ms  p(99)=48.52ms  max=48.52ms 
+     http_req_connecting........: avg=27.35ms  med=27.35ms  p(90)=27.35ms  p(95)=27.35ms  p(99)=27.35ms  max=27.35ms 
+     http_req_duration..........: avg=6.15ms   med=6.15ms   p(90)=6.15ms   p(95)=6.15ms   p(99)=6.15ms   max=6.15ms  
+     http_req_failed............: 100.00% 1 out of 1
+     http_req_receiving.........: avg=0s       med=0s       p(90)=0s       p(95)=0s       p(99)=0s       max=0s      
+     http_req_sending...........: avg=5.94ms   med=5.94ms   p(90)=5.94ms   p(95)=5.94ms   p(99)=5.94ms   max=5.94ms  
+     http_req_tls_handshaking...: avg=0s       med=0s       p(90)=0s       p(95)=0s       p(99)=0s       max=0s      
+     http_req_waiting...........: avg=214.38쨉s med=214.38쨉s p(90)=214.38쨉s p(95)=214.38쨉s p(99)=214.38쨉s max=214.38쨉s
+     http_reqs..................: 1       9.735688/s
+
+
+Run    [ 100% ] setup()
+main   [   0% ]
+time="2026-11-27T05:31:31Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat setup (file:///s/erp.js:36:20(60))\n" hint="script exception"
+

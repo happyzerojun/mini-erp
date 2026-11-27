@@ -1,0 +1,371 @@
+
+         /\      Grafana   /?얄?  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ?얄? 
+  /          \   |   (  |  (??  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /s/erp.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 30 max VUs, 1m30s max duration (incl. graceful stop):
+              * main: 30 looping VUs for 1m0s (gracefulStop: 30s)
+
+
+Run    [ 100% ] setup()
+main   [   0% ]
+
+Run    [ 100% ] setup()
+main   [   0% ]
+
+Run    [ 100% ] setup()
+main   [   0% ]
+
+Run    [ 100% ] setup()
+main   [   0% ]
+
+Run    [ 100% ] setup()
+main   [   0% ]
+
+Run    [ 100% ] setup()
+main   [   0% ]
+
+Run    [ 100% ] setup()
+main   [   0% ]
+
+Run    [ 100% ] setup()
+main   [   0% ]
+
+Run    [ 100% ] setup()
+main   [   0% ]
+
+running (0m09.9s), 30/30 VUs, 0 complete and 0 interrupted iterations
+main   [   0% ] 30 VUs  0m00.1s/1m0s
+
+running (0m10.9s), 30/30 VUs, 7 complete and 0 interrupted iterations
+main   [   2% ] 30 VUs  0m01.1s/1m0s
+
+running (0m11.9s), 30/30 VUs, 32 complete and 0 interrupted iterations
+main   [   4% ] 30 VUs  0m02.1s/1m0s
+
+running (0m12.9s), 30/30 VUs, 47 complete and 0 interrupted iterations
+main   [   5% ] 30 VUs  0m03.1s/1m0s
+
+running (0m14.0s), 30/30 VUs, 52 complete and 0 interrupted iterations
+main   [   7% ] 30 VUs  0m04.3s/1m0s
+
+running (0m14.9s), 30/30 VUs, 63 complete and 0 interrupted iterations
+main   [   9% ] 30 VUs  0m05.2s/1m0s
+
+running (0m16.0s), 30/30 VUs, 63 complete and 0 interrupted iterations
+main   [  10% ] 30 VUs  0m06.2s/1m0s
+
+running (0m16.9s), 30/30 VUs, 65 complete and 0 interrupted iterations
+main   [  12% ] 30 VUs  0m07.2s/1m0s
+
+running (0m17.9s), 30/30 VUs, 67 complete and 0 interrupted iterations
+main   [  14% ] 30 VUs  0m08.2s/1m0s
+
+running (0m18.9s), 30/30 VUs, 68 complete and 0 interrupted iterations
+main   [  15% ] 30 VUs  0m09.1s/1m0s
+
+running (0m19.9s), 30/30 VUs, 69 complete and 0 interrupted iterations
+main   [  17% ] 30 VUs  0m10.1s/1m0s
+
+running (0m20.9s), 30/30 VUs, 74 complete and 0 interrupted iterations
+main   [  19% ] 30 VUs  0m11.1s/1m0s
+
+running (0m21.9s), 30/30 VUs, 83 complete and 0 interrupted iterations
+main   [  20% ] 30 VUs  0m12.1s/1m0s
+
+running (0m22.9s), 30/30 VUs, 90 complete and 0 interrupted iterations
+main   [  22% ] 30 VUs  0m13.1s/1m0s
+
+running (0m23.9s), 30/30 VUs, 130 complete and 0 interrupted iterations
+main   [  24% ] 30 VUs  0m14.1s/1m0s
+
+running (0m24.9s), 30/30 VUs, 143 complete and 0 interrupted iterations
+main   [  25% ] 30 VUs  0m15.1s/1m0s
+
+running (0m25.9s), 30/30 VUs, 157 complete and 0 interrupted iterations
+main   [  27% ] 30 VUs  0m16.1s/1m0s
+
+running (0m26.9s), 30/30 VUs, 180 complete and 0 interrupted iterations
+main   [  29% ] 30 VUs  0m17.1s/1m0s
+
+running (0m27.9s), 30/30 VUs, 207 complete and 0 interrupted iterations
+main   [  30% ] 30 VUs  0m18.1s/1m0s
+
+running (0m28.9s), 30/30 VUs, 230 complete and 0 interrupted iterations
+main   [  32% ] 30 VUs  0m19.1s/1m0s
+
+running (0m29.9s), 30/30 VUs, 253 complete and 0 interrupted iterations
+main   [  34% ] 30 VUs  0m20.1s/1m0s
+
+running (0m31.5s), 30/30 VUs, 256 complete and 0 interrupted iterations
+main   [  36% ] 30 VUs  0m21.7s/1m0s
+
+running (0m32.1s), 30/30 VUs, 257 complete and 0 interrupted iterations
+main   [  37% ] 30 VUs  0m22.4s/1m0s
+
+running (0m32.9s), 30/30 VUs, 258 complete and 0 interrupted iterations
+main   [  39% ] 30 VUs  0m23.2s/1m0s
+
+running (0m33.9s), 30/30 VUs, 258 complete and 0 interrupted iterations
+main   [  40% ] 30 VUs  0m24.1s/1m0s
+
+running (0m34.9s), 30/30 VUs, 258 complete and 0 interrupted iterations
+main   [  42% ] 30 VUs  0m25.1s/1m0s
+
+running (0m35.9s), 30/30 VUs, 258 complete and 0 interrupted iterations
+main   [  44% ] 30 VUs  0m26.2s/1m0s
+
+running (0m36.8s), 30/30 VUs, 258 complete and 0 interrupted iterations
+main   [  45% ] 30 VUs  0m27.1s/1m0s
+
+running (0m37.8s), 30/30 VUs, 258 complete and 0 interrupted iterations
+main   [  47% ] 30 VUs  0m28.1s/1m0s
+
+running (0m39.0s), 30/30 VUs, 259 complete and 0 interrupted iterations
+main   [  49% ] 30 VUs  0m29.3s/1m0s
+
+running (0m40.4s), 30/30 VUs, 259 complete and 0 interrupted iterations
+main   [  51% ] 30 VUs  0m30.7s/1m0s
+
+running (0m40.8s), 30/30 VUs, 260 complete and 0 interrupted iterations
+main   [  52% ] 30 VUs  0m31.1s/1m0s
+
+running (0m42.0s), 30/30 VUs, 262 complete and 0 interrupted iterations
+main   [  54% ] 30 VUs  0m32.3s/1m0s
+
+running (0m42.9s), 30/30 VUs, 264 complete and 0 interrupted iterations
+main   [  55% ] 30 VUs  0m33.2s/1m0s
+
+running (0m43.8s), 30/30 VUs, 266 complete and 0 interrupted iterations
+main   [  57% ] 30 VUs  0m34.1s/1m0s
+
+running (0m44.8s), 30/30 VUs, 269 complete and 0 interrupted iterations
+main   [  59% ] 30 VUs  0m35.1s/1m0s
+
+running (0m45.8s), 30/30 VUs, 269 complete and 0 interrupted iterations
+main   [  60% ] 30 VUs  0m36.1s/1m0s
+
+running (0m46.8s), 30/30 VUs, 270 complete and 0 interrupted iterations
+main   [  62% ] 30 VUs  0m37.1s/1m0s
+
+running (0m47.9s), 30/30 VUs, 274 complete and 0 interrupted iterations
+main   [  64% ] 30 VUs  0m38.2s/1m0s
+
+running (0m48.8s), 30/30 VUs, 275 complete and 0 interrupted iterations
+main   [  65% ] 30 VUs  0m39.1s/1m0s
+
+running (0m49.9s), 30/30 VUs, 277 complete and 0 interrupted iterations
+main   [  67% ] 30 VUs  0m40.2s/1m0s
+
+running (0m50.8s), 30/30 VUs, 284 complete and 0 interrupted iterations
+main   [  69% ] 30 VUs  0m41.1s/1m0s
+
+running (0m52.0s), 30/30 VUs, 288 complete and 0 interrupted iterations
+main   [  70% ] 30 VUs  0m42.3s/1m0s
+
+running (0m52.9s), 30/30 VUs, 288 complete and 0 interrupted iterations
+main   [  72% ] 30 VUs  0m43.2s/1m0s
+
+running (0m53.9s), 30/30 VUs, 289 complete and 0 interrupted iterations
+main   [  74% ] 30 VUs  0m44.2s/1m0s
+
+running (0m54.8s), 30/30 VUs, 289 complete and 0 interrupted iterations
+main   [  75% ] 30 VUs  0m45.1s/1m0s
+
+running (0m55.9s), 30/30 VUs, 290 complete and 0 interrupted iterations
+main   [  77% ] 30 VUs  0m46.1s/1m0s
+
+running (0m56.9s), 30/30 VUs, 290 complete and 0 interrupted iterations
+main   [  79% ] 30 VUs  0m47.2s/1m0s
+
+running (0m57.8s), 30/30 VUs, 295 complete and 0 interrupted iterations
+main   [  81% ] 30 VUs  0m48.4s/1m0s
+
+running (0m58.8s), 30/30 VUs, 296 complete and 0 interrupted iterations
+main   [  82% ] 30 VUs  0m49.1s/1m0s
+
+running (0m59.8s), 30/30 VUs, 298 complete and 0 interrupted iterations
+main   [  84% ] 30 VUs  0m50.1s/1m0s
+
+running (1m00.8s), 30/30 VUs, 300 complete and 0 interrupted iterations
+main   [  85% ] 30 VUs  0m51.1s/1m0s
+
+running (1m01.8s), 30/30 VUs, 305 complete and 0 interrupted iterations
+main   [  87% ] 30 VUs  0m52.1s/1m0s
+
+running (1m02.8s), 30/30 VUs, 307 complete and 0 interrupted iterations
+main   [  89% ] 30 VUs  0m53.1s/1m0s
+
+running (1m03.8s), 30/30 VUs, 307 complete and 0 interrupted iterations
+main   [  90% ] 30 VUs  0m54.1s/1m0s
+
+running (1m04.9s), 30/30 VUs, 307 complete and 0 interrupted iterations
+main   [  92% ] 30 VUs  0m55.2s/1m0s
+
+running (1m05.6s), 30/30 VUs, 307 complete and 0 interrupted iterations
+main   [  94% ] 30 VUs  0m56.1s/1m0s
+
+running (1m06.7s), 30/30 VUs, 307 complete and 0 interrupted iterations
+main   [  95% ] 30 VUs  0m57.2s/1m0s
+
+running (1m07.7s), 30/30 VUs, 307 complete and 0 interrupted iterations
+main   [  97% ] 30 VUs  0m58.2s/1m0s
+
+running (1m08.6s), 30/30 VUs, 307 complete and 0 interrupted iterations
+main   [  99% ] 30 VUs  0m59.1s/1m0s
+
+running (1m09.6s), 30/30 VUs, 307 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m10.7s), 30/30 VUs, 307 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m11.6s), 30/30 VUs, 307 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m12.6s), 30/30 VUs, 307 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m13.7s), 30/30 VUs, 307 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m14.6s), 30/30 VUs, 307 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m15.9s), 30/30 VUs, 307 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m16.7s), 30/30 VUs, 307 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m17.6s), 30/30 VUs, 307 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m18.6s), 30/30 VUs, 307 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m19.6s), 30/30 VUs, 307 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m20.7s), 30/30 VUs, 307 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m21.6s), 30/30 VUs, 307 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m22.6s), 30/30 VUs, 307 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m23.6s), 30/30 VUs, 307 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m24.6s), 30/30 VUs, 307 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m25.6s), 30/30 VUs, 307 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+time="2026-11-27T05:23:06Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:18081/api/stock/shipments\": request timeout"
+
+running (1m26.6s), 29/30 VUs, 308 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m27.6s), 29/30 VUs, 308 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m28.6s), 29/30 VUs, 308 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+time="2026-11-27T05:23:09Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:18081/api/stocks/203\": request timeout"
+time="2026-11-27T05:23:09Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:18081/api/stock/shipments\": request timeout"
+time="2026-11-27T05:23:09Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:18081/api/stock/shipments\": request timeout"
+
+running (1m29.6s), 25/30 VUs, 312 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+time="2026-11-27T05:23:09Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:18081/api/stock/receipts\": request timeout"
+time="2026-11-27T05:23:09Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:18081/api/stock/shipments\": request timeout"
+
+running (1m30.6s), 24/30 VUs, 313 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m31.6s), 24/30 VUs, 313 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m32.6s), 24/30 VUs, 313 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m33.6s), 23/30 VUs, 314 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m34.6s), 23/30 VUs, 314 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m35.6s), 23/30 VUs, 314 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m36.7s), 23/30 VUs, 314 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m37.7s), 23/30 VUs, 314 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+time="2026-11-27T05:23:17Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:18081/api/stock/shipments\": EOF"
+time="2026-11-27T05:23:17Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:18081/api/stock/shipments\": EOF"
+time="2026-11-27T05:23:18Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:18081/api/stock/receipts\": EOF"
+time="2026-11-27T05:23:18Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:18081/api/stock/shipments\": EOF"
+time="2026-11-27T05:23:18Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:18081/api/stock/receipts\": EOF"
+time="2026-11-27T05:23:18Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:18081/api/stock/shipments\": EOF"
+time="2026-11-27T05:23:18Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:18081/api/stock/shipments\": EOF"
+time="2026-11-27T05:23:18Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:18081/api/stock/shipments\": EOF"
+time="2026-11-27T05:23:18Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:18081/api/stock/shipments\": EOF"
+time="2026-11-27T05:23:18Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:18081/api/stock/receipts\": EOF"
+time="2026-11-27T05:23:18Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:18081/api/stock/shipments\": EOF"
+
+running (1m38.7s), 12/30 VUs, 325 complete and 0 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m39.6s), 00/30 VUs, 325 complete and 12 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m39.6s), 00/30 VUs, 325 complete and 12 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m39.6s), 00/30 VUs, 325 complete and 12 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+     ??receipt 200
+      ?? 84% ????21 / ??4
+     ??get stock 200
+      ?? 99% ????235 / ??1
+     ??ship 200
+      ?? 81% ????52 / ??12
+
+     checks.........................: 94.76% 308 out of 325
+     data_received..................: 67 kB  671 B/s
+     data_sent......................: 55 kB  547 B/s
+     http_req_blocked...............: avg=5.97ms   med=8.63쨉s   p(90)=136.05쨉s p(95)=75.89ms  p(99)=85.28ms max=93.79ms 
+     http_req_connecting............: avg=5.81ms   med=0s       p(90)=0s       p(95)=75.78ms  p(99)=84.17ms max=86.55ms 
+     http_req_duration..............: avg=5.83s    med=1.53s    p(90)=13.73s   p(95)=32.04s   p(99)=59.77s  max=59.85s  
+       { expected_response:true }...: avg=3.62s    med=1.41s    p(90)=10.78s   p(95)=14.78s   p(99)=26.29s  max=42.59s  
+     http_req_failed................: 4.65%  17 out of 365
+     http_req_receiving.............: avg=176.65ms med=192.92쨉s p(90)=89.99ms  p(95)=284.42ms p(99)=2.38s   max=31.71s  
+     http_req_sending...............: avg=1.27ms   med=40.55쨉s  p(90)=426.49쨉s p(95)=3.28ms   p(99)=10.93ms max=204.29ms
+     http_req_tls_handshaking.......: avg=0s       med=0s       p(90)=0s       p(95)=0s       p(99)=0s      max=0s      
+     http_req_waiting...............: avg=5.65s    med=1.49s    p(90)=12.22s   p(95)=28.32s   p(99)=59.77s  max=59.85s  
+     http_reqs......................: 365    3.663268/s
+     iteration_duration.............: avg=6.55s    med=1.82s    p(90)=16.11s   p(95)=37.01s   p(99)=1m0s    max=1m0s    
+     iterations.....................: 325    3.261814/s
+     unexpected_status..............: 17     0.170618/s
+     vus............................: 12     min=0          max=30
+     vus_max........................: 30     min=30         max=30
+
+
+running (1m39.6s), 00/30 VUs, 325 complete and 12 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+
+running (1m39.6s), 00/30 VUs, 325 complete and 12 interrupted iterations
+main ??[ 100% ] 30 VUs  1m0s
+

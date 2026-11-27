@@ -43,7 +43,7 @@ spec:
             - secretRef: { name: erp-app-secret }
           resources:
             requests: { cpu: 250m, memory: 256Mi }
-            limits: { cpu: "1", memory: 512Mi }
+            limits: { cpu: "2", memory: 512Mi }
           startupProbe:
             httpGet: { path: /actuator/health/liveness, port: http }
             periodSeconds: 5
@@ -64,5 +64,6 @@ spec:
   type: NodePort
   selector: { app: mini-erp }
   ports: [{ name: http, port: 18480, targetPort: http, nodePort: 30080 }]
+
 
 

@@ -1,0 +1,11 @@
+{
+  "time": "2026-11-27T14:14:54",
+  "top": "mini-erp-7b549f7f8b-k69m4    65m    301Mi   \r\nmini-erp-7b549f7f8b-svbvf    90m    310Mi   \r\npostgres-0                   259m   260Mi   \r\nprometheus-7f7c7f57d-8m6t7   4m     37Mi",
+  "hikari_active": "mini-erp-7b549f7f8b-k69m4=25.0000 mini-erp-7b549f7f8b-svbvf=13.0000",
+  "hikari_pending": "mini-erp-7b549f7f8b-k69m4=0.0000 mini-erp-7b549f7f8b-svbvf=0.0000",
+  "hikari_acquire_ms": "mini-erp-7b549f7f8b-k69m4=2.8235 mini-erp-7b549f7f8b-svbvf=4.2634",
+  "app_cpu_usage": "mini-erp-7b549f7f8b-k69m4=1.0000 mini-erp-7b549f7f8b-svbvf=1.0000",
+  "http_p95_s": "mini-erp-7b549f7f8b-k69m4=2.2002 mini-erp-7b549f7f8b-svbvf=2.1355",
+  "http_rps": "mini-erp-7b549f7f8b-k69m4=19.3403 mini-erp-7b549f7f8b-svbvf=12.8216",
+  "heap_used_mb": "mini-erp-7b549f7f8b-k69m4=14.0218 mini-erp-7b549f7f8b-k69m4=0.9619 mini-erp-7b549f7f8b-k69m4=43.8033 mini-erp-7b549f7f8b-svbvf=1.3231 mini-erp-7b549f7f8b-svbvf=0.8712 mini-erp-7b549f7f8b-svbvf=41.1772"
+}

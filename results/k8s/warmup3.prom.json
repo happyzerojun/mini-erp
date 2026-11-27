@@ -1,0 +1,11 @@
+{
+  "time": "2026-11-27T14:28:18",
+  "top": "mini-erp-65fb7dc687-9gh2d    29m   297Mi   \r\npostgres-0                   26m   118Mi   \r\nprometheus-7f7c7f57d-8m6t7   77m   41Mi",
+  "hikari_active": "mini-erp-65fb7dc687-9gh2d=6.0000",
+  "hikari_pending": "mini-erp-65fb7dc687-9gh2d=0.0000",
+  "hikari_acquire_ms": "mini-erp-65fb7dc687-9gh2d=4.8120",
+  "app_cpu_usage": "mini-erp-65fb7dc687-9gh2d=0.6370",
+  "http_p95_s": "mini-erp-65fb7dc687-9gh2d=NaN",
+  "http_rps": "mini-erp-65fb7dc687-9gh2d=0.0000",
+  "heap_used_mb": "mini-erp-65fb7dc687-9gh2d=24.4316 mini-erp-65fb7dc687-9gh2d=1.0479 mini-erp-65fb7dc687-9gh2d=37.3557"
+}

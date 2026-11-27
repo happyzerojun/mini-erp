@@ -1,0 +1,11 @@
+{
+  "time": "2026-11-27T14:22:10",
+  "top": "Unable to connect to the server: net/http: TLS handshake timeout",
+  "hikari_active": "n/a",
+  "hikari_pending": "n/a",
+  "hikari_acquire_ms": "n/a",
+  "app_cpu_usage": "n/a",
+  "http_p95_s": "n/a",
+  "http_rps": "n/a",
+  "heap_used_mb": "n/a"
+}
