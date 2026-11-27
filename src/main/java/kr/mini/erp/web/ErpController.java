@@ -16,6 +16,7 @@ import kr.mini.erp.audit.AuditLogRepository;
 import kr.mini.erp.common.ErpExceptions.NotFoundException;
 import kr.mini.erp.master.Item;
 import kr.mini.erp.master.ItemService;
+import kr.mini.erp.batch.MonthCloseService;
 import kr.mini.erp.stock.*;
 import kr.mini.erp.stock.InventoryTx.Result;
 import io.swagger.v3.oas.annotations.Operation;
@@ -39,11 +40,13 @@ public class ErpController {
     private final PeriodService periods;
     private final AuditLogRepository audits;
     private final IntegrityService integrity;
+    private final MonthCloseService monthClose;
+    private final org.springframework.jdbc.core.JdbcTemplate jdbc;
 
     public ErpController(ItemService itemService, InventoryService inventory, StockRepository stocks,
                          StockLedgerRepository ledger, JournalService journals, PeriodService periods, AuditLogRepository audits,
-                         IntegrityService integrity) {
-        this.integrity = integrity;
+                         IntegrityService integrity, MonthCloseService monthClose, org.springframework.jdbc.core.JdbcTemplate jdbc) {
+        this.integrity = integrity; this.monthClose = monthClose; this.jdbc = jdbc;
         this.itemService = itemService; this.inventory = inventory; this.stocks = stocks;
         this.ledger = ledger; this.journals = journals; this.periods = periods; this.audits = audits;
     }
@@ -91,6 +94,21 @@ public class ErpController {
     public Map<String, String> close(@PathVariable String ym) {
         periods.close(ym);
         return Map.of("ym", ym, "status", "CLOSED");
+    }
+
+    public record MonthCloseReq(@NotBlank String ym, String mode, @Positive Integer chunkSize, Integer attempt) {}
+
+    @Operation(summary = "월 마감 배치 실행(스냅샷 → 검증 → 기간 마감). 같은 ym·attempt를 다시 보내면 409")
+    @PostMapping("/batch/month-close")
+    public MonthCloseService.Outcome monthClose(@Valid @RequestBody MonthCloseReq r) {
+        return monthClose.run(r.ym(), r.mode() == null ? "AGGREGATE" : r.mode(),
+                r.chunkSize() == null ? 1000 : r.chunkSize(), r.attempt() == null ? 0 : r.attempt());
+    }
+
+    @Operation(summary = "월말 재고 스냅샷 요약(행 수, 합)")
+    @GetMapping("/batch/snapshots/{ym}")
+    public Map<String, Object> snapshots(@PathVariable String ym) {
+        return jdbc.queryForMap("select count(*) as rows_count, coalesce(sum(closing_qty), 0) as total_qty from stock_snapshot where ym = ?", ym);
     }
 
     @Operation(summary = "시산표(계정별 차변·대변 합)")

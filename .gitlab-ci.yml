@@ -1,0 +1,36 @@
+# build → test → coverage. GitLab 공유 러너(docker executor) 기준.
+image: maven:3.9-eclipse-temurin-21
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+
+cache:
+  key: maven-$CI_COMMIT_REF_SLUG
+  paths: [.m2/repository]
+
+stages: [build, test, coverage]
+
+build:
+  stage: build
+  script: [mvn -B -ntp -DskipTests package]
+  artifacts:
+    paths: [target/*.jar]
+    expire_in: 1 day
+
+# 테스트는 전부 @SpringBootTest + H2 인메모리 통합 테스트다. 순수 단위 테스트는 아직 없다.
+test:
+  stage: test
+  script: [mvn -B -ntp verify]
+  artifacts:
+    when: always
+    reports:
+      junit: target/surefire-reports/TEST-*.xml
+    paths: [target/site/jacoco/]
+    expire_in: 1 week
+
+coverage:
+  stage: coverage
+  needs: [test]
+  script:
+    - awk -F, 'NR>1 {m+=$4; c+=$5} END {printf "Total coverage: %.1f%%\n", 100*c/(m+c)}' target/site/jacoco/jacoco.csv
+  coverage: '/Total coverage: (\d+\.\d+)%/'
