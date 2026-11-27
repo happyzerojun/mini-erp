@@ -7,4 +7,4 @@ resources:
   - 20-app.yaml
 images:
   - name: mini-erp
-    newTag: v2
+    newTag: v3-bad
