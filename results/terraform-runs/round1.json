@@ -1,0 +1,107 @@
+{
+ "localstack_boot_ms": 3574,
+ "bootstrap_apply_ms": 7561,
+ "bootstrap_added": 3,
+ "local_init_ms": 5688,
+ "local_plan_ms": 4444,
+ "local_plan_add": 25,
+ "local_apply_ms": 56697,
+ "local_added": 25,
+ "replan_exit": 0,
+ "replan_ms": 5716,
+ "s3_versioning": "Enabled",
+ "sqs_queues": [
+  "mini-erp-local-events",
+  "mini-erp-local-events-dlq"
+ ],
+ "subnets": 4,
+ "db_sg_ingress_cidr_open": false,
+ "state_versions": 3,
+ "drift1_detected": true,
+ "drift1_plan": [
+  0,
+  1,
+  0
+ ],
+ "drift1_fix_ms": 8443,
+ "drift1_restored": true,
+ "drift2_detected": true,
+ "drift2_plan": [
+  1,
+  1,
+  0
+ ],
+ "drift2_fix_ms": 51053,
+ "drift2_restored": true,
+ "lock_blocked": true,
+ "lock_error_ms": 704,
+ "lock_released_plan_exit": 0,
+ "destroy_ms": 11870,
+ "destroyed": 25,
+ "after_destroy_queues": 0,
+ "after_destroy_vpcs": 0,
+ "prod_plan_offline_exit": 0,
+ "prod_plan_ms": 2148,
+ "prod_plan_summary": [
+  38,
+  0,
+  0
+ ],
+ "prod_plan_types": {
+  "aws_cloudwatch_log_group": 1,
+  "aws_db_instance": 1,
+  "aws_db_subnet_group": 1,
+  "aws_ecr_repository": 1,
+  "aws_ecs_cluster": 1,
+  "aws_ecs_service": 1,
+  "aws_ecs_task_definition": 1,
+  "aws_iam_policy": 1,
+  "aws_iam_policy_document": 1,
+  "aws_iam_role": 2,
+  "aws_iam_role_policy_attachment": 2,
+  "aws_internet_gateway": 1,
+  "aws_lb": 1,
+  "aws_lb_listener": 1,
+  "aws_lb_target_group": 1,
+  "aws_route": 1,
+  "aws_route_table": 2,
+  "aws_route_table_association": 4,
+  "aws_s3_bucket": 1,
+  "aws_s3_bucket_lifecycle_configuration": 1,
+  "aws_s3_bucket_public_access_block": 1,
+  "aws_s3_bucket_server_side_encryption_configuration": 1,
+  "aws_s3_bucket_versioning": 1,
+  "aws_security_group": 3,
+  "aws_sqs_queue": 2,
+  "aws_subnet": 4,
+  "aws_vpc": 1
+ },
+ "prod_plan_actions": [
+  "create",
+  "read"
+ ],
+ "prod_plan_billable": {
+  "aws_db_instance": 1,
+  "aws_lb": 1,
+  "aws_ecs_service": 1,
+  "aws_ecs_cluster": 1,
+  "aws_cloudwatch_log_group": 1,
+  "aws_ecr_repository": 1
+ },
+ "plan_internet_routes": 1,
+ "plan_db_public": [
+  false
+ ],
+ "test_network_ms": 2576,
+ "test_network_passed": 5,
+ "test_storage_ms": 2164,
+ "test_storage_passed": 3,
+ "test_app_ms": 2923,
+ "test_app_passed": 9,
+ "tests_total": 17,
+ "mutation_db_open_caught": true,
+ "mutation_db_open_result": [
+  4,
+  1
+ ]
+}

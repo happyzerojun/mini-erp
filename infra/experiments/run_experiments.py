@@ -132,7 +132,7 @@ def round_run(n):
     R["after_destroy_vpcs"] = len(json.loads(out)["Vpcs"])
 
     # 7. prod-plan: 네트워크 없이 plan
-    tf("envs/prod-plan", "init", "-input=false")
+    run(["docker", "run", "--rm", "-v", f"{TF}:/work", "-w", "/work/envs/prod-plan", "hashicorp/terraform:1.9.8", "init", "-input=false"])  # 캐시 심볼릭 링크 없이 내려받는다
     rc, out, ms = run(["docker", "run", "--rm", "--network", "none", "-v", f"{TF}:/work", "-w", "/work/envs/prod-plan",
                        "hashicorp/terraform:1.9.8", "plan", "-input=false", "-out=plan.tfplan"], check=False)
     R["prod_plan_offline_exit"], R["prod_plan_ms"], R["prod_plan_summary"] = rc, ms, summary(out)

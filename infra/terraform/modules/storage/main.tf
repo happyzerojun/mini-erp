@@ -10,6 +10,11 @@ variable "max_receive_count" {
   type    = number
   default = 3
 }
+variable "enable_lifecycle" {
+  type        = bool
+  default     = true
+  description = "LocalStack에서는 provider가 규칙 읽기 확인을 3분 기다리다 실패해서 local 환경에서만 끈다."
+}
 variable "force_destroy" {
   type    = bool
   default = false
@@ -46,12 +51,15 @@ resource "aws_s3_bucket_public_access_block" "artifacts" {
 }
 
 resource "aws_s3_bucket_lifecycle_configuration" "artifacts" {
+  count      = var.enable_lifecycle ? 1 : 0
   bucket     = aws_s3_bucket.artifacts.id
   depends_on = [aws_s3_bucket_versioning.artifacts]
   rule {
     id     = "expire-old-versions"
     status = "Enabled"
-    filter {}
+    filter {
+      prefix = ""
+    }
     noncurrent_version_expiration { noncurrent_days = 30 }
   }
 }

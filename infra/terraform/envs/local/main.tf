@@ -62,6 +62,8 @@ module "storage" {
   source        = "../../modules/storage"
   name          = local.name
   force_destroy = true
+  # LocalStack 3.8에서 수명주기 규칙은 만들어지지만 provider의 읽기 확인이 3분 뒤 타임아웃된다(원인 미확인).
+  enable_lifecycle = false
   tags          = local.tags
 }
 
