@@ -8,3 +8,10 @@ target/
 *.tfstate.*
 *.tfplan
 .terraform.lock.hcl.bak
+
+# ha 실측 원본(k6 json, 약 50MB)은 커밋하지 않는다. 요약은 *.analysis.txt
+ha/results/*.json
+ha/results/*.done
+ha/results/all-rounds.log
+ha/results/watchdog.log
+ha/target/

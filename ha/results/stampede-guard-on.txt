@@ -1,0 +1,5 @@
+RESULT dbLoads=1 lockWaits=49 waitFallbacks=0" source=console
+RESULT dbLoads=1 lockWaits=123 waitFallbacks=0" source=console
+RESULT dbLoads=1 lockWaits=199 waitFallbacks=0" source=console
+RESULT dbLoads=1 lockWaits=199 waitFallbacks=0" source=console
+RESULT dbLoads=1 lockWaits=199 waitFallbacks=0" source=console

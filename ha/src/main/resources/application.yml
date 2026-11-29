@@ -1,0 +1,42 @@
+server:
+  port: 8080
+  tomcat:
+    threads:
+      max: 100
+spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      timeout: 200ms
+      connect-timeout: 500ms
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  health:
+    db:
+      enabled: false
+    redis:
+      enabled: false
+ha:
+  instance: ${INSTANCE:local}
+  db:
+    # 쓰기: 두 호스트 중 primary 인 쪽에 붙는다. 승격이 일어나면 드라이버가 새 primary 를 찾아간다.
+    write-url: ${DB_WRITE_URL:jdbc:postgresql://localhost:5432/erp?targetServerType=primary&hostRecheckSeconds=1&connectTimeout=2&socketTimeout=5&tcpKeepAlive=true}
+    # 읽기: replica 를 먼저 쓰고, 없으면 primary
+    read-url: ${DB_READ_URL:jdbc:postgresql://localhost:5432/erp?targetServerType=preferSecondary&hostRecheckSeconds=1&connectTimeout=2&socketTimeout=5&tcpKeepAlive=true}
+    user: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+    write-pool: ${DB_WRITE_POOL:20}
+    read-pool: ${DB_READ_POOL:20}
+  item:
+    ttl-sec: ${ITEM_TTL_SEC:30}
+    # 느린 조회(집계 쿼리 등)를 흉내 내려고 DB 안에서 pg_sleep 으로 잡아 두는 시간
+    load-delay-ms: ${LOAD_DELAY_MS:50}
+    # true: 캐시 미스일 때 Redis 락을 잡은 요청 하나만 DB 를 읽는다
+    stampede-guard: ${STAMPEDE_GUARD:true}

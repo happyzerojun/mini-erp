@@ -1,0 +1,69 @@
+# 맥 Docker Desktop(8GB VM) 기준. 전체 약 1.6GB 를 잡는다.
+name: erpha
+x-pg: &pg
+  image: postgres:17
+  environment:
+    POSTGRES_PASSWORD: postgres
+  mem_limit: 384m
+  command: >
+    postgres -c wal_level=replica -c max_wal_senders=5 -c hot_standby=on
+    -c max_connections=200 -c shared_buffers=96MB -c wal_keep_size=256MB
+    -c hot_standby_feedback=on
+x-app: &app
+  build: .
+  mem_limit: 384m
+  depends_on: [pg1, pg2, redis]
+  environment: &appenv
+    REDIS_HOST: redis
+    DB_WRITE_URL: jdbc:postgresql://pg1:5432,pg2:5432/erp?targetServerType=primary&hostRecheckSeconds=1&connectTimeout=2&socketTimeout=5&tcpKeepAlive=true
+    DB_READ_URL: jdbc:postgresql://pg1:5432,pg2:5432/erp?targetServerType=preferSecondary&hostRecheckSeconds=1&connectTimeout=2&socketTimeout=5&tcpKeepAlive=true
+    STAMPEDE_GUARD: ${STAMPEDE_GUARD:-true}
+    LOAD_DELAY_MS: ${LOAD_DELAY_MS:-50}
+services:
+  pg1:
+    <<: *pg
+    volumes:
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+  pg2:
+    <<: *pg
+    depends_on: [pg1]
+    entrypoint: ["/replica-entry.sh"]
+    volumes:
+      - ./replica-entry.sh:/replica-entry.sh:ro
+  redis:
+    image: redis:7-alpine
+    mem_limit: 128m
+    command: redis-server --save "" --appendonly no
+  app1:
+    <<: *app
+    environment:
+      <<: *appenv
+      INSTANCE: app1
+  app2:
+    <<: *app
+    environment:
+      <<: *appenv
+      INSTANCE: app2
+  nginx:
+    image: nginx:1.27-alpine
+    mem_limit: 64m
+    depends_on: [app1, app2]
+    ports: ["18090:80"]
+    environment:
+      ORDER_RATE: ${ORDER_RATE:-50}
+    volumes:
+      - ./nginx.conf:/etc/nginx/templates/nginx.conf.template:ro
+    # 템플릿은 conf.d 에 풀리므로 http 블록 전체를 쓰는 설정은 직접 덮어쓴다
+    entrypoint: ["/bin/sh","-c","envsubst '$$ORDER_RATE' < /etc/nginx/templates/nginx.conf.template > /etc/nginx/nginx.conf && exec nginx -g 'daemon off;'"]
+  watchdog:
+    image: postgres:17
+    mem_limit: 64m
+    depends_on: [pg1, pg2]
+    profiles: ["failover"]
+    entrypoint: ["/watchdog.sh"]
+    environment:
+      INTERVAL: ${WD_INTERVAL:-1}
+      THRESHOLD: ${WD_THRESHOLD:-3}
+    volumes:
+      - ./watchdog.sh:/watchdog.sh:ro
+      - ./results:/results
