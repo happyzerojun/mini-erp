@@ -19,6 +19,7 @@ x-app: &app
     DB_READ_URL: jdbc:postgresql://pg1:5432,pg2:5432/erp?targetServerType=preferSecondary&hostRecheckSeconds=1&connectTimeout=2&socketTimeout=5&tcpKeepAlive=true
     STAMPEDE_GUARD: ${STAMPEDE_GUARD:-true}
     LOAD_DELAY_MS: ${LOAD_DELAY_MS:-50}
+    CONN_TIMEOUT_MS: ${CONN_TIMEOUT_MS:-3000}
 services:
   pg1:
     <<: *pg

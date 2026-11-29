@@ -25,7 +25,7 @@ public class DbConfig {
         c.setPassword(pw);
         c.setMaximumPoolSize(size);
         c.setMinimumIdle(2);
-        c.setConnectionTimeout(3000);   // 풀에서 연결을 못 얻으면 3초 뒤 실패
+        c.setConnectionTimeout(Long.parseLong(System.getenv().getOrDefault("CONN_TIMEOUT_MS", "3000"))); // 풀에서 연결을 못 얻으면 이 시간 뒤 실패
         c.setValidationTimeout(1000);
         c.setMaxLifetime(600_000);
         c.setInitializationFailTimeout(-1); // DB 가 늦게 떠도 앱은 뜬다
