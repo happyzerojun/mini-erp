@@ -29,7 +29,8 @@ unit:
 # 커밋된 OpenAPI 기준과 현재 코드를 비교하고, Map 응답과 오류 본문의 필드·타입을 고정한다.
 contract:
   stage: contract
-  script: [$MVN test -Dtest='OpenApiContractTest,ResponseShapeContractTest']
+  script:
+    - $MVN test -Dtest='OpenApiContractTest,ResponseShapeContractTest'
   artifacts:
     when: always
     reports: {junit: target/surefire-reports/TEST-*.xml}
