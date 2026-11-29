@@ -1,0 +1,479 @@
+{
+  "openapi" : "3.0.1",
+  "info" : {
+    "title" : "미니 ERP API (가상 데이터 학습용)",
+    "description" : "재고 동시성 3방식, 복식부기 전표, 월 마감, 감사 로그. 상용 ERP가 아닙니다.",
+    "version" : "0.1.0"
+  },
+  "servers" : [ {
+    "url" : "http://localhost",
+    "description" : "Generated server url"
+  } ],
+  "tags" : [ {
+    "name" : "미니 ERP",
+    "description" : "가상 데이터 학습용 API. 재고 409, 마감 423, 차대 불일치 422"
+  } ],
+  "paths" : {
+    "/api/stock/shipments" : {
+      "post" : {
+        "tags" : [ "미니 ERP" ],
+        "summary" : "출고: strategy = CONDITIONAL(기본) | OPTIMISTIC | PESSIMISTIC | NAIVE(비교용, 운영 금지)",
+        "operationId" : "ship",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ShipmentReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Result"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/stock/receipts" : {
+      "post" : {
+        "tags" : [ "미니 ERP" ],
+        "summary" : "입고: 재고 증가 + 수불 + 입고 전표 + 감사 로그를 한 트랜잭션으로",
+        "operationId" : "receive",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ReceiptReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Result"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/periods/{ym}/close" : {
+      "post" : {
+        "tags" : [ "미니 ERP" ],
+        "summary" : "월 마감(예: 2026-11). 이후 해당 월 쓰기는 423",
+        "operationId" : "close",
+        "parameters" : [ {
+          "name" : "ym",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "object",
+                  "additionalProperties" : {
+                    "type" : "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/journal-entries/{id}/reverse" : {
+      "post" : {
+        "tags" : [ "미니 ERP" ],
+        "summary" : "역분개 전표 생성(원전표는 수정하지 않음)",
+        "operationId" : "reverse",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ReverseReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "object",
+                  "additionalProperties" : {
+                    "type" : "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/items" : {
+      "post" : {
+        "tags" : [ "미니 ERP" ],
+        "summary" : "품목 등록(재고 행도 같이 생성)",
+        "operationId" : "createItem",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ItemReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "object",
+                  "additionalProperties" : {
+                    "type" : "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/stocks/{itemId}" : {
+      "get" : {
+        "tags" : [ "미니 ERP" ],
+        "summary" : "현재고와 수불 합계",
+        "operationId" : "stock",
+        "parameters" : [ {
+          "name" : "itemId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "object",
+                  "additionalProperties" : {
+                    "type" : "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/stock-ledger" : {
+      "get" : {
+        "tags" : [ "미니 ERP" ],
+        "summary" : "수불 이력",
+        "operationId" : "ledger",
+        "parameters" : [ {
+          "name" : "itemId",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/StockLedger"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reports/trial-balance" : {
+      "get" : {
+        "tags" : [ "미니 ERP" ],
+        "summary" : "시산표(계정별 차변·대변 합)",
+        "operationId" : "trialBalance",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/TrialBalanceRow"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reports/integrity" : {
+      "get" : {
+        "tags" : [ "미니 ERP" ],
+        "summary" : "정합성 점검: 현재고≠수불합 품목, 차대 불일치 전표",
+        "operationId" : "integrity",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "object",
+                  "additionalProperties" : {
+                    "type" : "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/audit-logs" : {
+      "get" : {
+        "tags" : [ "미니 ERP" ],
+        "summary" : "감사 로그 최근 100건",
+        "operationId" : "auditLogs",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/AuditLog"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "ShipmentReq" : {
+        "type" : "object",
+        "properties" : {
+          "itemId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "qty" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "unitPrice" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "date" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "strategy" : {
+            "type" : "string",
+            "enum" : [ "CONDITIONAL", "OPTIMISTIC", "PESSIMISTIC", "NAIVE" ]
+          }
+        }
+      },
+      "Result" : {
+        "type" : "object",
+        "properties" : {
+          "docNo" : {
+            "type" : "string"
+          },
+          "balanceAfter" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "journalId" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "ReceiptReq" : {
+        "type" : "object",
+        "properties" : {
+          "itemId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "qty" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "unitCost" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "date" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }
+      },
+      "ReverseReq" : {
+        "type" : "object",
+        "properties" : {
+          "date" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }
+      },
+      "ItemReq" : {
+        "required" : [ "code", "name" ],
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "standardCost" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "StockLedger" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "itemId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "changeQty" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "balanceAfter" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "refType" : {
+            "type" : "string"
+          },
+          "refNo" : {
+            "type" : "string"
+          },
+          "moveDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "createdBy" : {
+            "type" : "string"
+          }
+        }
+      },
+      "TrialBalanceRow" : {
+        "type" : "object",
+        "properties" : {
+          "accountCode" : {
+            "type" : "string"
+          },
+          "debit" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "credit" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "AuditLog" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "actor" : {
+            "type" : "string"
+          },
+          "action" : {
+            "type" : "string"
+          },
+          "entityType" : {
+            "type" : "string"
+          },
+          "entityId" : {
+            "type" : "string"
+          },
+          "beforeValue" : {
+            "type" : "string"
+          },
+          "afterValue" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      }
+    }
+  }
+}

@@ -9,8 +9,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.ContextConfiguration;
 
 @SpringBootTest
+@ContextConfiguration(initializers = kr.mini.erp.support.PostgresContainerInitializer.class)
 abstract class ErpTestBase {
     static final LocalDate NOV = LocalDate.of(2026, 11, 10);
     static final LocalDate DEC = LocalDate.of(2026, 12, 3);

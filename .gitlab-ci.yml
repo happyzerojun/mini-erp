@@ -1,0 +1,96 @@
+# build → unit → contract → integration(H2, PostgreSQL 컨테이너) → load. GitLab 공유 러너(docker executor) 기준.
+image: maven:3.9-eclipse-temurin-21
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+  MVN: "mvn -B -ntp"
+
+cache:
+  key: maven-$CI_COMMIT_REF_SLUG
+  paths: [.m2/repository]
+
+stages: [build, unit, contract, integration, load]
+
+build:
+  stage: build
+  script: [$MVN -DskipTests package]
+  artifacts:
+    paths: [target/mini-erp-0.1.0.jar]
+    expire_in: 1 day
+
+# 스프링 컨텍스트와 DB 없이 도는 단위 테스트. 가장 먼저 실패해야 한다.
+unit:
+  stage: unit
+  script: [$MVN test -Dtest='*UnitTest']
+  artifacts:
+    when: always
+    reports: {junit: target/surefire-reports/TEST-*.xml}
+
+# 커밋된 OpenAPI 기준과 현재 코드를 비교하고, Map 응답과 오류 본문의 필드·타입을 고정한다.
+contract:
+  stage: contract
+  script: [$MVN test -Dtest='OpenApiContractTest,ResponseShapeContractTest']
+  artifacts:
+    when: always
+    reports: {junit: target/surefire-reports/TEST-*.xml}
+
+# 전체 테스트를 H2 인메모리로. 커버리지를 집계하고 85% 미만이면 실패한다.
+integration-h2:
+  stage: integration
+  script:
+    - $MVN verify
+    - |
+      awk -F, 'NR>1 {m+=$4; c+=$5} END {p=100*c/(m+c); printf "Total coverage: %.1f%%\n", p; if (p < 85) exit 1}' target/site/jacoco/jacoco.csv
+  coverage: '/Total coverage: (\d+\.\d+)%/'
+  artifacts:
+    when: always
+    reports: {junit: target/surefire-reports/TEST-*.xml}
+    paths: [target/site/jacoco/]
+    expire_in: 1 week
+
+# 같은 테스트를 실제 PostgreSQL 16 컨테이너(Testcontainers)로. 러너의 docker-in-docker 서비스를 쓴다.
+integration-postgres:
+  stage: integration
+  services:
+    - name: docker:27-dind
+      alias: docker
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+    TESTCONTAINERS_HOST_OVERRIDE: docker
+  script: [$MVN test -Derp.db=pg]
+  artifacts:
+    when: always
+    reports: {junit: target/surefire-reports/TEST-*.xml}
+
+# k6 스모크 부하. PostgreSQL 서비스 + 앱 jar + k6를 한 잡에서 띄우고, 임계값 위반이나 업무 불변식 위반이면 실패한다.
+# 공유 러너는 맥 실측과 사양이 달라 임계값을 환경변수로 따로 둔다(results/test-automation.md 참조).
+load-smoke:
+  stage: load
+  image: eclipse-temurin:21-jre
+  needs: [build]
+  services:
+    - name: postgres:16
+      alias: db
+      variables: {POSTGRES_DB: erp, POSTGRES_USER: erp, POSTGRES_PASSWORD: erp}
+  variables:
+    K6_VERSION: "0.55.0"
+    SPRING_PROFILES_ACTIVE: postgres
+    DB_URL: jdbc:postgresql://db:5432/erp
+    DB_USER: erp
+    DB_PASSWORD: erp
+    DDL_AUTO: update
+  script:
+    - apt-get update -qq && apt-get install -y -qq curl ca-certificates >/dev/null
+    - curl -fsSL "https://github.com/grafana/k6/releases/download/v${K6_VERSION}/k6-v${K6_VERSION}-linux-amd64.tar.gz" | tar -xz --strip-components=1 -C /usr/local/bin "k6-v${K6_VERSION}-linux-amd64/k6"
+    - nohup java -Xmx512m -jar target/mini-erp-0.1.0.jar > app.log 2>&1 &
+    - for i in $(seq 1 60); do curl -fs http://127.0.0.1:18480/actuator/health/readiness >/dev/null && break; sleep 2; done
+    - mkdir -p results
+    - |
+      { echo "runner: $CI_RUNNER_DESCRIPTION"; echo "cpu cores: $(nproc)"; grep MemTotal /proc/meminfo; } | tee results/load-env.txt
+    - k6 run -e BASE=http://127.0.0.1:18480 -e SCENARIO=mixed -e VUS=20 -e DURATION=30s -e P95_READ=${CI_P95_READ:-400} -e P95_WRITE=${CI_P95_WRITE:-800} --summary-export=results/k6-ci-mixed.json loadtest/erp.js
+    - k6 run -e BASE=http://127.0.0.1:18480 -e SCENARIO=hot -e VUS=20 -e DURATION=20s -e P95_WRITE=${CI_P95_WRITE:-800} --summary-export=results/k6-ci-hot.json loadtest/erp.js
+  artifacts:
+    when: always
+    paths: [results/k6-ci-*.json, results/load-env.txt, app.log]
+    expire_in: 4 weeks
