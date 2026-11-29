@@ -45,6 +45,18 @@ HTTP 상태: 재고 부족 409, 마감 기간 423, 차대 불일치 422, 대상 
 
 ![출고 409 응답](docs/img/swagger-shipment-409.png)
 
+## 테스트 자동화
+
+| 층 | 내용 | 실행 |
+|---|---|---|
+| 단위 10개 | 스프링·DB 없이 전표 검증, 마감, 역분개 중복 방지(Mockito) | `mvn test -Dtest='*UnitTest'` |
+| 계약 3개 | 커밋된 OpenAPI 기준과 현재 코드 비교(깨지는 변경만 실패), Map 응답·오류 본문의 필드와 타입 고정 | `mvn test -Dtest='OpenApiContractTest,ResponseShapeContractTest'` |
+| 통합 27개 | H2 인메모리 28초 / 실제 PostgreSQL 16 컨테이너(Testcontainers) 80초 | `mvn verify` / `mvn test -Derp.db=pg` |
+| 부하 | k6 임계값 게이트 + 업무 불변식 검사(재고 음수 없음, 현재고=수불 합) | `loadtest/run-local.sh mixed 30 60s` |
+
+GitLab CI는 build, unit, contract, integration(H2·PostgreSQL), load 순서로 돈다. 실측과 한계는 [results/test-automation.md](results/test-automation.md).
+기준 OpenAPI를 의도해서 바꿀 때만 `mvn test -Dtest=OpenApiContractTest -Dcontract.update=true`로 갱신한다.
+
 ## 실행법
 
 ```bash
