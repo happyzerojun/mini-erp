@@ -1,0 +1,37 @@
+{
+ "label": "v2",
+ "tool": "lighthouse 프로그램 호출, 모바일 에뮬레이션·시뮬레이션 스로틀링 기본값, headless Chrome, 로컬 프리뷰 서버",
+ "stocks": {
+  "performance": 100,
+  "accessibility": 100,
+  "bestPractices": 100,
+  "fcp_ms": 752,
+  "lcp_ms": 752,
+  "tbt_ms": 0,
+  "cls": 0,
+  "finalUrl": "/stocks",
+  "failed": []
+ },
+ "detail": {
+  "performance": 100,
+  "accessibility": 100,
+  "bestPractices": 100,
+  "fcp_ms": 752,
+  "lcp_ms": 1543,
+  "tbt_ms": 0,
+  "cls": 0.003,
+  "finalUrl": "/stocks/ITM-00007",
+  "failed": []
+ },
+ "periods": {
+  "performance": 100,
+  "accessibility": 100,
+  "bestPractices": 100,
+  "fcp_ms": 752,
+  "lcp_ms": 1240,
+  "tbt_ms": 0,
+  "cls": 0.003,
+  "finalUrl": "/periods",
+  "failed": []
+ }
+}

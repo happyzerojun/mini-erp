@@ -1,0 +1,254 @@
+{
+ "naive-2": [
+  {
+   "clientRefreshCalls": 2,
+   "serverRefreshCalls": 2,
+   "serverRefreshFailures": 1,
+   "fulfilled": 1,
+   "loggedOut": true,
+   "sessionKept": true
+  },
+  {
+   "clientRefreshCalls": 2,
+   "serverRefreshCalls": 2,
+   "serverRefreshFailures": 1,
+   "fulfilled": 1,
+   "loggedOut": true,
+   "sessionKept": true
+  },
+  {
+   "clientRefreshCalls": 2,
+   "serverRefreshCalls": 2,
+   "serverRefreshFailures": 1,
+   "fulfilled": 1,
+   "loggedOut": true,
+   "sessionKept": true
+  },
+  {
+   "clientRefreshCalls": 2,
+   "serverRefreshCalls": 2,
+   "serverRefreshFailures": 1,
+   "fulfilled": 1,
+   "loggedOut": true,
+   "sessionKept": true
+  },
+  {
+   "clientRefreshCalls": 2,
+   "serverRefreshCalls": 2,
+   "serverRefreshFailures": 1,
+   "fulfilled": 1,
+   "loggedOut": true,
+   "sessionKept": true
+  }
+ ],
+ "naive-5": [
+  {
+   "clientRefreshCalls": 5,
+   "serverRefreshCalls": 5,
+   "serverRefreshFailures": 4,
+   "fulfilled": 1,
+   "loggedOut": true,
+   "sessionKept": true
+  },
+  {
+   "clientRefreshCalls": 5,
+   "serverRefreshCalls": 5,
+   "serverRefreshFailures": 4,
+   "fulfilled": 1,
+   "loggedOut": true,
+   "sessionKept": true
+  },
+  {
+   "clientRefreshCalls": 5,
+   "serverRefreshCalls": 5,
+   "serverRefreshFailures": 4,
+   "fulfilled": 1,
+   "loggedOut": true,
+   "sessionKept": true
+  },
+  {
+   "clientRefreshCalls": 5,
+   "serverRefreshCalls": 5,
+   "serverRefreshFailures": 4,
+   "fulfilled": 1,
+   "loggedOut": true,
+   "sessionKept": true
+  },
+  {
+   "clientRefreshCalls": 5,
+   "serverRefreshCalls": 5,
+   "serverRefreshFailures": 4,
+   "fulfilled": 1,
+   "loggedOut": true,
+   "sessionKept": true
+  }
+ ],
+ "naive-10": [
+  {
+   "clientRefreshCalls": 10,
+   "serverRefreshCalls": 10,
+   "serverRefreshFailures": 9,
+   "fulfilled": 1,
+   "loggedOut": true,
+   "sessionKept": true
+  },
+  {
+   "clientRefreshCalls": 10,
+   "serverRefreshCalls": 10,
+   "serverRefreshFailures": 9,
+   "fulfilled": 1,
+   "loggedOut": true,
+   "sessionKept": true
+  },
+  {
+   "clientRefreshCalls": 10,
+   "serverRefreshCalls": 10,
+   "serverRefreshFailures": 9,
+   "fulfilled": 1,
+   "loggedOut": true,
+   "sessionKept": true
+  },
+  {
+   "clientRefreshCalls": 10,
+   "serverRefreshCalls": 10,
+   "serverRefreshFailures": 9,
+   "fulfilled": 1,
+   "loggedOut": true,
+   "sessionKept": true
+  },
+  {
+   "clientRefreshCalls": 10,
+   "serverRefreshCalls": 10,
+   "serverRefreshFailures": 9,
+   "fulfilled": 1,
+   "loggedOut": true,
+   "sessionKept": true
+  }
+ ],
+ "queue-2": [
+  {
+   "clientRefreshCalls": 1,
+   "serverRefreshCalls": 1,
+   "serverRefreshFailures": 0,
+   "fulfilled": 2,
+   "loggedOut": false,
+   "sessionKept": true
+  },
+  {
+   "clientRefreshCalls": 1,
+   "serverRefreshCalls": 1,
+   "serverRefreshFailures": 0,
+   "fulfilled": 2,
+   "loggedOut": false,
+   "sessionKept": true
+  },
+  {
+   "clientRefreshCalls": 1,
+   "serverRefreshCalls": 1,
+   "serverRefreshFailures": 0,
+   "fulfilled": 2,
+   "loggedOut": false,
+   "sessionKept": true
+  },
+  {
+   "clientRefreshCalls": 1,
+   "serverRefreshCalls": 1,
+   "serverRefreshFailures": 0,
+   "fulfilled": 2,
+   "loggedOut": false,
+   "sessionKept": true
+  },
+  {
+   "clientRefreshCalls": 1,
+   "serverRefreshCalls": 1,
+   "serverRefreshFailures": 0,
+   "fulfilled": 2,
+   "loggedOut": false,
+   "sessionKept": true
+  }
+ ],
+ "queue-5": [
+  {
+   "clientRefreshCalls": 1,
+   "serverRefreshCalls": 1,
+   "serverRefreshFailures": 0,
+   "fulfilled": 5,
+   "loggedOut": false,
+   "sessionKept": true
+  },
+  {
+   "clientRefreshCalls": 1,
+   "serverRefreshCalls": 1,
+   "serverRefreshFailures": 0,
+   "fulfilled": 5,
+   "loggedOut": false,
+   "sessionKept": true
+  },
+  {
+   "clientRefreshCalls": 1,
+   "serverRefreshCalls": 1,
+   "serverRefreshFailures": 0,
+   "fulfilled": 5,
+   "loggedOut": false,
+   "sessionKept": true
+  },
+  {
+   "clientRefreshCalls": 1,
+   "serverRefreshCalls": 1,
+   "serverRefreshFailures": 0,
+   "fulfilled": 5,
+   "loggedOut": false,
+   "sessionKept": true
+  },
+  {
+   "clientRefreshCalls": 1,
+   "serverRefreshCalls": 1,
+   "serverRefreshFailures": 0,
+   "fulfilled": 5,
+   "loggedOut": false,
+   "sessionKept": true
+  }
+ ],
+ "queue-10": [
+  {
+   "clientRefreshCalls": 1,
+   "serverRefreshCalls": 1,
+   "serverRefreshFailures": 0,
+   "fulfilled": 10,
+   "loggedOut": false,
+   "sessionKept": true
+  },
+  {
+   "clientRefreshCalls": 1,
+   "serverRefreshCalls": 1,
+   "serverRefreshFailures": 0,
+   "fulfilled": 10,
+   "loggedOut": false,
+   "sessionKept": true
+  },
+  {
+   "clientRefreshCalls": 1,
+   "serverRefreshCalls": 1,
+   "serverRefreshFailures": 0,
+   "fulfilled": 10,
+   "loggedOut": false,
+   "sessionKept": true
+  },
+  {
+   "clientRefreshCalls": 1,
+   "serverRefreshCalls": 1,
+   "serverRefreshFailures": 0,
+   "fulfilled": 10,
+   "loggedOut": false,
+   "sessionKept": true
+  },
+  {
+   "clientRefreshCalls": 1,
+   "serverRefreshCalls": 1,
+   "serverRefreshFailures": 0,
+   "fulfilled": 10,
+   "loggedOut": false,
+   "sessionKept": true
+  }
+ ]
+}

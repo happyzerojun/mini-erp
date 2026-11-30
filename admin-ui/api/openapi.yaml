@@ -1,0 +1,85 @@
+openapi: 3.0.3
+info:
+  title: Mini ERP Admin API (계약)
+  version: 0.1.0
+  description: 관리 화면이 쓰는 API 계약. 실제 mini-erp 백엔드가 아니라 이 계약을 구현한 목 서버(mock/server.mjs)와 MSW 핸들러로 개발·시험한다.
+servers: [{ url: http://localhost:4010 }]
+security: [{ bearer: [] }]
+paths:
+  /auth/login:
+    post:
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/LoginRequest' } } } }
+      responses:
+        '200': { description: ok, content: { application/json: { schema: { $ref: '#/components/schemas/TokenPair' } } } }
+        '401': { description: 자격 증명 오류, content: { application/json: { schema: { $ref: '#/components/schemas/Problem' } } } }
+  /auth/refresh:
+    post:
+      security: []
+      description: 리프레시 토큰은 1회용이다(회전). 한 번 쓴 토큰을 다시 보내면 401 이다.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/RefreshRequest' } } } }
+      responses:
+        '200': { description: ok, content: { application/json: { schema: { $ref: '#/components/schemas/TokenPair' } } } }
+        '401': { description: 만료되었거나 이미 사용한 토큰, content: { application/json: { schema: { $ref: '#/components/schemas/Problem' } } } }
+  /stocks:
+    get:
+      parameters:
+        - { name: page, in: query, schema: { type: integer, minimum: 0, default: 0 } }
+        - { name: size, in: query, schema: { type: integer, minimum: 1, maximum: 10000, default: 20 } }
+        - { name: q, in: query, schema: { type: string }, description: 코드 또는 이름 부분 일치 }
+        - { name: status, in: query, schema: { type: string, enum: [ALL, LOW, OUT] }, description: LOW 는 수량 20 미만, OUT 은 0 }
+      responses:
+        '200': { description: ok, content: { application/json: { schema: { $ref: '#/components/schemas/StockPage' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /stocks/{code}:
+    get:
+      parameters: [{ $ref: '#/components/parameters/Code' }]
+      responses:
+        '200': { description: ok, content: { application/json: { schema: { $ref: '#/components/schemas/Stock' } } } }
+        '404': { description: 없는 품목, content: { application/json: { schema: { $ref: '#/components/schemas/Problem' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /stocks/{code}/movements:
+    get:
+      parameters:
+        - { $ref: '#/components/parameters/Code' }
+        - { name: page, in: query, schema: { type: integer, minimum: 0, default: 0 } }
+        - { name: size, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 10 } }
+      responses:
+        '200': { description: ok, content: { application/json: { schema: { $ref: '#/components/schemas/MovementPage' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /stocks/{code}/adjustments:
+    post:
+      description: 낙관적 락. expectedVersion 이 현재 version 과 다르면 409. 같은 Idempotency-Key 는 같은 결과를 돌려준다.
+      parameters:
+        - { $ref: '#/components/parameters/Code' }
+        - { name: Idempotency-Key, in: header, required: true, schema: { type: string, minLength: 8, maxLength: 64 } }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/AdjustmentRequest' } } } }
+      responses:
+        '200': { description: 반영됨, content: { application/json: { schema: { $ref: '#/components/schemas/Stock' } } } }
+        '403': { description: 마감된 기간, content: { application/json: { schema: { $ref: '#/components/schemas/Problem' } } } }
+        '409': { description: 버전 충돌, content: { application/json: { schema: { $ref: '#/components/schemas/Conflict' } } } }
+        '422': { description: 검증 실패, content: { application/json: { schema: { $ref: '#/components/schemas/Problem' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /periods:
+    get:
+      responses:
+        '200': { description: ok, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Period' } } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+components:
+  securitySchemes: { bearer: { type: http, scheme: bearer } }
+  parameters:
+    Code: { name: code, in: path, required: true, schema: { type: string, pattern: '^[A-Z]{3}-[0-9]{5}$' } }
+  responses:
+    Unauthorized: { description: 토큰 없음 또는 만료, content: { application/json: { schema: { $ref: '#/components/schemas/Problem' } } } }
+  schemas:
+    LoginRequest: { type: object, required: [username, password], properties: { username: { type: string }, password: { type: string } } }
+    RefreshRequest: { type: object, required: [refreshToken], properties: { refreshToken: { type: string } } }
+    TokenPair: { type: object, required: [accessToken, refreshToken, expiresIn], properties: { accessToken: { type: string }, refreshToken: { type: string }, expiresIn: { type: integer, description: 초 } } }
+    Problem: { type: object, required: [message], properties: { message: { type: string }, code: { type: string } } }
+    Conflict: { type: object, required: [message, currentVersion, currentQty], properties: { message: { type: string }, currentVersion: { type: integer }, currentQty: { type: integer } } }
+    Stock: { type: object, required: [code, name, qty, version, updatedAt], properties: { code: { type: string }, name: { type: string }, qty: { type: integer }, version: { type: integer }, updatedAt: { type: string, format: date-time } } }
+    StockPage: { type: object, required: [items, page, size, total], properties: { items: { type: array, items: { $ref: '#/components/schemas/Stock' } }, page: { type: integer }, size: { type: integer }, total: { type: integer } } }
+    Movement: { type: object, required: [id, ym, kind, qty, ref], properties: { id: { type: integer }, ym: { type: string }, kind: { type: string, enum: [IN, OUT, ADJ] }, qty: { type: integer }, ref: { type: string } } }
+    MovementPage: { type: object, required: [items, page, size, total], properties: { items: { type: array, items: { $ref: '#/components/schemas/Movement' } }, page: { type: integer }, size: { type: integer }, total: { type: integer } } }
+    AdjustmentRequest: { type: object, required: [delta, reason, expectedVersion], properties: { delta: { type: integer }, reason: { type: string }, expectedVersion: { type: integer } } }
+    Period: { type: object, required: [ym, status], properties: { ym: { type: string }, status: { type: string, enum: [OPEN, CLOSED] } } }

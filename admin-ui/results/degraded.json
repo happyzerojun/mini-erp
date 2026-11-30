@@ -1,0 +1,54 @@
+[
+ {
+  "case": "slow-3s-before(timeout 없음)",
+  "still_loading_at_2500ms": true,
+  "data_arrived_ms": 3346,
+  "error_or_retry_shown": false
+ },
+ {
+  "case": "slow-3s-after(timeout 2초)",
+  "error_visible_ms": 5367,
+  "retry_button": true,
+  "retry_recovers": true
+ },
+ {
+  "case": "offline-write-before(대기)",
+  "banner_visible": true,
+  "still_pending_after_6s": true,
+  "alerts_shown": 0,
+  "auto_applied_after_reconnect": true
+ },
+ {
+  "case": "offline-write-after(즉시 실패)",
+  "banner_visible": true,
+  "error_visible_ms": 3,
+  "message": "오프라인이라 요청하지 않았다",
+  "manual_resubmit_after_online_ok": true
+ },
+ {
+  "case": "offline-read",
+  "waiting_message_shown": true,
+  "auto_loaded_after_reconnect": true
+ },
+ {
+  "case": "offline-lazy-chunk-before",
+  "main_elements": 0,
+  "nav_elements": 0,
+  "alert": "",
+  "recovered_after_reload": false
+ },
+ {
+  "case": "offline-lazy-chunk-after",
+  "main_elements": 1,
+  "nav_elements": 1,
+  "alert": "화면을 불러오지 못했다. 연결을 확인한 뒤 다시 시도한다.\n\n다시 불러오기",
+  "recovered_after_reload": true
+ },
+ {
+  "case": "write-timeout-resubmit",
+  "qty_before": 81,
+  "qty_after": 86,
+  "applied_delta": 5,
+  "server_adjust_calls": 2
+ }
+]

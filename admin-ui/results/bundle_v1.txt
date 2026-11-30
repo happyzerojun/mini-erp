@@ -1,0 +1,1 @@
+v1 build: index.js 347.21 kB gzip 108.02 kB, css 1.81 kB gzip 0.83 kB (코드 분할 전)

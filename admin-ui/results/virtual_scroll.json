@@ -1,0 +1,23 @@
+{
+ "rows": 10000,
+ "plain_ms": [
+  641,
+  561,
+  620,
+  664,
+  655
+ ],
+ "virtual_ms": [
+  34,
+  33,
+  32,
+  32,
+  33
+ ],
+ "plain_median_ms": 641,
+ "virtual_median_ms": 33,
+ "plain_dom_rows": 10000,
+ "virtual_dom_rows": 23,
+ "virtual_dom_rows_after_scroll": 31,
+ "first_row_after_scroll": "ITM-04990"
+}

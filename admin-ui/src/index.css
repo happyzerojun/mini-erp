@@ -1,0 +1,30 @@
+:root { font-family: system-ui, -apple-system, 'Apple SD Gothic Neo', sans-serif; color: #1a1a1a; background: #fff; line-height: 1.5; }
+body { margin: 0; }
+main { max-width: 880px; margin: 0 auto; padding: 16px; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; border-bottom: 1px solid #ddd; }
+.top nav a { margin-right: 16px; color: #0b4fb3; }
+.top nav a.active { font-weight: 700; text-decoration: none; }
+.banner { background: #fff3cd; padding: 8px 16px; }
+label { display: block; margin: 8px 0; }
+input, select { display: block; padding: 6px 8px; min-width: 220px; border: 1px solid #767676; border-radius: 4px; }
+button { padding: 6px 14px; border: 1px solid #0b4fb3; background: #0b4fb3; color: #fff; border-radius: 4px; cursor: pointer; }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+button[aria-pressed='true'] { background: #073a85; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e5e5e5; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; margin: 12px 0; }
+.error { color: #b00020; min-height: 1.2em; margin: 0; }
+.ok { color: #1b6e2d; }
+.conflict { background: #fff3cd; border: 1px solid #c79100; padding: 8px 12px; margin-top: 12px; }
+.muted { color: #595959; }
+.sr { position: absolute; left: -9999px; }
+.login { max-width: 360px; }
+.facts { display: grid; grid-template-columns: 80px 1fr; gap: 4px 12px; }
+.facts dd { margin: 0; font-weight: 600; }
+.adjust { border: 1px solid #ddd; padding: 12px 16px; margin: 16px 0; }
+.tag { padding: 2px 8px; border-radius: 10px; font-size: 0.85em; }
+.tag.closed { background: #fde2e2; color: #8a1c1c; } .tag.open { background: #dcf3e1; color: #1b5e20; }
+.periods { list-style: none; padding: 0; }
+.scroll { height: 480px; overflow: auto; border: 1px solid #ddd; }
+.vrow { display: grid; grid-template-columns: 140px 1fr 80px; padding: 0 8px; height: 32px; align-items: center; border-bottom: 1px solid #f0f0f0; box-sizing: border-box; }

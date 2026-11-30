@@ -1,0 +1,5 @@
+dist/assets/index-BGG3DNVF.css             1.81 kB │ gzip:  0.83 kB
+dist/assets/PeriodsPage-z6UjwlgP.js        0.48 kB │ gzip:  0.32 kB
+dist/assets/StockDetailPage-B0p9A_z8.js    4.46 kB │ gzip:  1.85 kB
+dist/assets/BulkPage-CGnh1jta.js          40.21 kB │ gzip: 11.89 kB
+dist/assets/index-Dsx-n5y_.js            304.52 kB │ gzip: 96.07 kB
