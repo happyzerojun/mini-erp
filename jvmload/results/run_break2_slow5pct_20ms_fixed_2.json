@@ -1,0 +1,28 @@
+{
+ "label": "break2_slow5pct_20ms_fixed_2",
+ "target": [
+  "MODE=const",
+  "RATE=1500",
+  "DURATION=45s",
+  "ITEM_ID_FILE=/Users/nayoungjun/mini-erp-load/jvmload/results/ids.json",
+  "K6_SCRIPT=jvmload/k6/erp_break.js",
+  "SLOW_FRAC=0.05",
+  "SLOW_MS=20"
+ ],
+ "rps": 1495.2,
+ "p50_ms": 2.1,
+ "p95_ms": 24.2,
+ "p99_ms": 123.9,
+ "max_ms": 458.0,
+ "failed_rate": 0,
+ "dropped": 58,
+ "business_409": 0,
+ "unexpected": 0,
+ "vus_max": 358,
+ "normal_p50_ms": 1.9,
+ "normal_p95_ms": 23.7,
+ "normal_p99_ms": 125.0,
+ "slow_p50_ms": 21.5,
+ "slow_p95_ms": 26.4,
+ "slow_p99_ms": 95.3
+}

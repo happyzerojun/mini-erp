@@ -70,14 +70,28 @@ public class ErpController {
 
     @Operation(summary = "현재고와 수불 합계")
     @GetMapping("/stocks/{itemId}")
-    public Map<String, Object> stock(@PathVariable Long itemId) {
+    public Map<String, Object> stock(@PathVariable Long itemId, @RequestParam(defaultValue = "false") boolean verify) {
         Stock s = stocks.findByItemId(itemId).orElseThrow(() -> new NotFoundException("재고 없음: " + itemId));
-        return Map.of("itemId", itemId, "qty", s.getQty(), "version", s.getVersion(), "ledgerSum", ledger.sumChange(itemId));
+        // 기본(last): 최근 수불의 잔고(누적 합). verify=true 또는 erp.perf.ledger-sum-mode=full: 수불 전체를 다시 더한다(수불이 많으면 느리다).
+        boolean full = verify || "full".equals(ledgerSumMode);
+        long ledgerSum = full ? ledger.sumChange(itemId) : ledger.findFirstByItemIdOrderByIdDesc(itemId).map(StockLedger::getBalanceAfter).orElse(0L);
+        return Map.of("itemId", itemId, "qty", s.getQty(), "version", s.getVersion(), "ledgerSum", ledgerSum);
     }
 
     @Operation(summary = "수불 이력")
     @GetMapping("/stock-ledger")
-    public List<StockLedger> ledger(@RequestParam Long itemId) { return ledger.findByItemIdOrderByIdAsc(itemId); }
+    public List<StockLedger> ledger(@RequestParam Long itemId, @RequestParam(required = false) Integer limit,
+                                    @RequestParam(defaultValue = "0") Long afterId) {
+        // limit 을 주지 않으면 설정값(erp.perf.ledger-list-limit, 기본 100)을 쓴다. 0 은 예전 동작(전체 반환)이며 시험에서 기준선을 재현할 때만 쓴다.
+        int max = limit != null ? Math.min(Math.max(limit, 1), 1000) : ledgerListLimit;
+        if (max == 0) return ledger.findByItemIdOrderByIdAsc(itemId);
+        return ledger.findByItemIdAndIdGreaterThanOrderByIdAsc(itemId, afterId, org.springframework.data.domain.PageRequest.of(0, max));
+    }
+
+    @org.springframework.beans.factory.annotation.Value("${erp.perf.ledger-list-limit:100}")
+    private int ledgerListLimit;
+    @org.springframework.beans.factory.annotation.Value("${erp.perf.ledger-sum-mode:last}")
+    private String ledgerSumMode;
 
     @Operation(summary = "역분개 전표 생성(원전표는 수정하지 않음)")
     @PostMapping("/journal-entries/{id}/reverse")

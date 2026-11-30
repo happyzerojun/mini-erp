@@ -1,0 +1,14 @@
+ calls | total_ms | mean_ms |                                             q                                              
+-------+----------+---------+--------------------------------------------------------------------------------------------
+  3067 |  1535459 | 500.639 | select pg_sleep($1)::text
+ 73624 |     5957 |   0.081 | insert into journal_line (account_id,credit,debit,entry_id) values ($1,$2,$3,$4) RETURNING
+ 15329 |     2496 |   0.163 | update stock s1_0 set qty=(s1_0.qty-$1),version=(s1_0.version+1) where s1_0.item_id=$2 and
+ 21483 |     2011 |   0.094 | insert into journal_entry (created_at,created_by,entry_date,period_ym,reverses_id,source_n
+ 21483 |     1719 |   0.080 | insert into outbox_event (aggregate_key,attempts,created_at,event_id,event_type,payload,pu
+ 42966 |     1572 |   0.037 | insert into audit_log (action,actor,after_value,before_value,created_at,entity_id,entity_t
+  6154 |      972 |   0.158 | update stock s1_0 set qty=(s1_0.qty+$1),version=(s1_0.version+1) where s1_0.item_id=$2
+ 34224 |      697 |   0.020 | select sl1_0.id,sl1_0.balance_after,sl1_0.change_qty,sl1_0.created_at,sl1_0.created_by,sl1
+ 21483 |      680 |   0.032 | insert into stock_ledger (balance_after,change_qty,created_at,created_by,item_id,move_date
+     1 |      622 | 621.580 | select count(oe1_0.id) from outbox_event oe1_0 where oe1_0.published_at is null
+(10 rows)
+

@@ -1,0 +1,5 @@
+63186:
+ garbage-first heap   total 1048576K, used 323904K [0x00000007c0000000, 0x0000000800000000)
+  region size 1024K, 181 young (185344K), 24 survivors (24576K)
+ Metaspace       used 107435K, committed 108608K, reserved 1179648K
+  class space    used 14181K, committed 14784K, reserved 1048576K

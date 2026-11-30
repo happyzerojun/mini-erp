@@ -1,0 +1,19 @@
+{
+ "label": "tn_pool80_r2500_1_warmup",
+ "target": [
+  "MODE=const",
+  "RATE=500",
+  "DURATION=15s",
+  "ITEM_ID_FILE=/Users/nayoungjun/mini-erp-load/jvmload/results/ids.json"
+ ],
+ "rps": 494.5,
+ "p50_ms": 1.8,
+ "p95_ms": 23.1,
+ "p99_ms": 134.4,
+ "max_ms": 500.8,
+ "failed_rate": 0,
+ "dropped": 0,
+ "business_409": 0,
+ "unexpected": 0,
+ "vus_max": 300
+}

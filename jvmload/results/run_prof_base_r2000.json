@@ -1,0 +1,18 @@
+{
+ "label": "prof_base_r2000",
+ "target": [
+  "MODE=const",
+  "RATE=2000",
+  "DURATION=60s"
+ ],
+ "rps": 1838.0,
+ "p50_ms": 682.2,
+ "p95_ms": 1096.4,
+ "p99_ms": 1283.1,
+ "max_ms": 2278.4,
+ "failed_rate": 0,
+ "dropped": 4100,
+ "business_409": 0,
+ "unexpected": 0,
+ "vus_max": 2000
+}

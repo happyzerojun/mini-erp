@@ -1,0 +1,126 @@
+##### hot-methods
+
+                                          Java Methods that Executes the Most
+
+Method                                                                                                  Samples Percent
+------------------------------------------------------------------------------------------------------- ------- -------
+org.hibernate.jpa.event.internal.CallbackRegistryImpl.callback(Callback[], Object)                          199  10.62%
+java.util.IdentityHashMap.get(Object)                                                                       178   9.50%
+org.hibernate.engine.internal.EntityEntryContext.clearAllReferencesFromManagedEntities()                    144   7.69%
+org.hibernate.engine.internal.StatefulPersistenceContext.postLoad(...)                                       89   4.75%
+java.util.IdentityHashMap.resize(int)                                                                        74   3.95%
+org.postgresql.core.VisibleBufferedInputStream.ensureBytes(int, boolean)                                     68   3.63%
+com.fasterxml.jackson.core.json.WriterBasedJsonGenerator.writeString(String)                                 39   2.08%
+org.hibernate.engine.internal.StatefulPersistenceContext.clear()                                             38   2.03%
+org.hibernate.engine.internal.ManagedTypeHelper.asPersistentAttributeInterceptableOrNull(Object)             35   1.87%
+com.fasterxml.jackson.databind.ser.BeanPropertyWriter.serializeAsField(...)                                  32   1.71%
+java.util.HashMap$HashIterator.nextNode()                                                                    30   1.60%
+org.springframework.data.repository.core.support.QueryExecutionResultHandler.requiresConversion(...)         28   1.49%
+org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan$MySqmJdbcExecutionContextAdapter.registe...      24   1.28%
+java.lang.AbstractStringBuilder.ensureCapacityInternal(int)                                                  22   1.17%
+java.util.HashMap.resize()                                                                                   22   1.17%
+ch.qos.logback.classic.LoggerContext.getTurboFilterChainDecision_0_3OrMore(...)                              21   1.12%
+java.util.HashMap.getNode(Object)                                                                            21   1.12%
+java.lang.invoke.Invokers$Holder.invokeExact_MT(Object, Object, Object)                                      19   1.01%
+java.util.HashMap.putVal(int, Object, Object, boolean, boolean)                                              16   0.85%
+jdk.internal.reflect.DirectMethodHandleAccessor.checkReceiver(Object)                                        15   0.80%
+java.lang.String.<init>(Charset, byte[], int, int)                                                           15   0.80%
+org.hibernate.engine.internal.StatefulPersistenceContext.addEntry(...)                                       15   0.80%
+org.springframework.security.crypto.bcrypt.BCrypt.key(byte[], boolean, int)                                  15   0.80%
+com.fasterxml.jackson.core.io.NumberOutput.outputInt(int, byte[], int)                                       15   0.80%
+java.lang.invoke.LambdaForm$MH.0x000000d001b58800.invokeExact_MT(Object, Object, Object, Object)             14   0.75%
+
+##### gc-pauses
+
+GC Pauses
+---------
+
+Total Pause Time: 2.27 s
+
+Number of Pauses: 137
+
+Minimum Pause Time: 0.0601 ms
+
+Median Pause Time: 13.8 ms
+
+Average Pause Time: 16.6 ms
+
+P90 Pause Time: 34.9 ms
+
+P95 Pause Time: 42.6 ms
+
+P99 Pause Time: 62.0 ms
+
+P99.9% Pause Time: 59.5 ms
+
+Maximum Pause Time: 59.5 ms
+
+##### allocation-by-class
+
+                                                  Allocation by Class
+
+Object Type                                                                                         Allocation Pressure
+--------------------------------------------------------------------------------------------------- -------------------
+byte[]                                                                                                           28.44%
+java.lang.Object[]                                                                                                9.26%
+byte[][]                                                                                                          6.07%
+sun.util.calendar.Gregorian$Date                                                                                  5.20%
+java.lang.String                                                                                                  4.71%
+java.lang.Long                                                                                                    4.35%
+org.hibernate.engine.internal.MutableEntityEntry                                                                  3.04%
+kr.mini.erp.stock.StockLedger                                                                                     2.55%
+org.hibernate.engine.internal.StatefulPersistenceContext$EntityHolderImpl                                         2.04%
+org.postgresql.core.Tuple                                                                                         2.03%
+java.util.HashMap$Node                                                                                            2.03%
+org.hibernate.engine.internal.EntityEntryContext$ManagedEntityImpl                                                1.89%
+java.util.concurrent.LinkedTransferQueue$DualNode                                                                 1.61%
+java.lang.StringBuilder                                                                                           1.48%
+java.sql.Date                                                                                                     1.29%
+com.zaxxer.hikari.pool.HikariProxyConnection                                                                      1.28%
+java.sql.Timestamp                                                                                                1.24%
+java.util.HashMap$Node[]                                                                                          1.24%
+int[]                                                                                                             1.22%
+java.time.LocalDate                                                                                               1.03%
+char[]                                                                                                            0.99%
+java.time.Instant                                                                                                 0.83%
+org.hibernate.engine.spi.EntityKey                                                                                0.72%
+java.util.ArrayList$Itr                                                                                           0.66%
+io.micrometer.core.instrument.ImmutableTag                                                                        0.61%
+
+##### contention-by-site
+
+                                                   Contention by Site
+
+StackTrace                                                                                        Count    Avg.    Max.
+------------------------------------------------------------------------------------------------- ----- ------- -------
+java.util.concurrent.ConcurrentHashMap.computeIfAbsent(Object, Function)                              3 72.6 ms 79.3 ms
+java.lang.ClassLoader.loadClass(String, boolean)                                                      5 35.0 ms 50.9 ms
+java.lang.ClassLoader.loadClass(String, boolean)                                                      1 25.9 ms 25.9 ms
+java.lang.ClassLoader.loadClass(String, boolean)                                                      1 20.0 ms 20.0 ms
+sun.nio.ch.SelectorImpl.cancel(SelectionKeyImpl)                                                     35 12.8 ms 16.0 ms
+org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.withCacheableSqmInterpretation(...)       3 13.9 ms 14.6 ms
+java.lang.ClassLoader.loadClass(String, boolean)                                                      1 14.1 ms 14.1 ms
+org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.withCacheableSqmInterpretation(...)       2 11.8 ms 12.4 ms
+
+##### gc-configuration
+
+GC Configuration
+----------------
+
+Young GC: G1New
+
+Old GC: G1Old
+
+Parallel GC Threads: 8
+
+Concurrent GC Threads: 2
+
+Dynamic GC Threads: true
+
+Concurrent Explicit GC: false
+
+Disable Explicit GC: false
+
+Pause Target: N/A
+
+GC Time Ratio: 12

@@ -1,0 +1,18 @@
+{
+ "label": "base_r5000",
+ "target": [
+  "MODE=const",
+  "RATE=5000",
+  "DURATION=40s"
+ ],
+ "rps": 2676.5,
+ "p50_ms": 701.5,
+ "p95_ms": 911.5,
+ "p99_ms": 1035.0,
+ "max_ms": 1771.4,
+ "failed_rate": 0,
+ "dropped": 88712,
+ "business_409": 0,
+ "unexpected": 0,
+ "vus_max": 2000
+}

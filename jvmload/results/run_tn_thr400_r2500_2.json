@@ -1,0 +1,19 @@
+{
+ "label": "tn_thr400_r2500_2",
+ "target": [
+  "MODE=const",
+  "RATE=2500",
+  "DURATION=40s",
+  "ITEM_ID_FILE=/Users/nayoungjun/mini-erp-load/jvmload/results/ids.json"
+ ],
+ "rps": 2119.0,
+ "p50_ms": 832.7,
+ "p95_ms": 1282.8,
+ "p99_ms": 1589.1,
+ "max_ms": 2850.1,
+ "failed_rate": 0,
+ "dropped": 13624,
+ "business_409": 0,
+ "unexpected": 0,
+ "vus_max": 2000
+}

@@ -1,0 +1,44 @@
+{
+ "metrics": {
+  "hikaricp_connections_active": 40.0,
+  "hikaricp_connections_idle": 0.0,
+  "hikaricp_connections_max": 40.0,
+  "hikaricp_connections_pending": 58.0,
+  "jvm_threads_live_threads": 115.0,
+  "process_cpu_usage": 0.0,
+  "system_cpu_usage": 0.0,
+  "tomcat_threads_busy_threads": 100.0,
+  "tomcat_threads_config_max_threads": 100.0,
+  "tomcat_threads_current_threads": 100.0,
+  "gc_pause": {
+   "CodeCache GC Threshold_count": 1.0,
+   "CodeCache GC Threshold_sum": 0.008,
+   "G1 Evacuation Pause_count": 30.0,
+   "G1 Evacuation Pause_sum": 0.168,
+   "Metadata GC Threshold_count": 1.0,
+   "Metadata GC Threshold_sum": 0.015
+  }
+ },
+ "docker_db_cpu": "278.01%",
+ "app_ps_cpu": "197.3 930240",
+ "metrics_after": {
+  "hikaricp_connections_active": 0.0,
+  "hikaricp_connections_idle": 40.0,
+  "hikaricp_connections_max": 40.0,
+  "hikaricp_connections_pending": 0.0,
+  "jvm_threads_live_threads": 115.0,
+  "process_cpu_usage": 0.19004719439763484,
+  "system_cpu_usage": 0.9388505071292077,
+  "tomcat_threads_busy_threads": 1.0,
+  "tomcat_threads_config_max_threads": 100.0,
+  "tomcat_threads_current_threads": 100.0,
+  "gc_pause": {
+   "CodeCache GC Threshold_count": 1.0,
+   "CodeCache GC Threshold_sum": 0.008,
+   "G1 Evacuation Pause_count": 37.0,
+   "G1 Evacuation Pause_sum": 0.195,
+   "Metadata GC Threshold_count": 1.0,
+   "Metadata GC Threshold_sum": 0.015
+  }
+ }
+}

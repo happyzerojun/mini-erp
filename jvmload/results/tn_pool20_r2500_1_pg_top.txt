@@ -1,0 +1,14 @@
+ calls  | total_ms | mean_ms |                                             q                                              
+--------+----------+---------+--------------------------------------------------------------------------------------------
+  21412 |    15185 |   0.709 | update stock s1_0 set qty=(s1_0.qty-$1),version=(s1_0.version+1) where s1_0.item_id=$2 and
+ 102748 |    14151 |   0.138 | insert into journal_line (account_id,credit,debit,entry_id) values ($1,$2,$3,$4) RETURNING
+   8550 |     6098 |   0.713 | update stock s1_0 set qty=(s1_0.qty+$1),version=(s1_0.version+1) where s1_0.item_id=$2
+  29962 |     3680 |   0.123 | insert into journal_entry (created_at,created_by,entry_date,period_ym,reverses_id,source_n
+  59924 |     3447 |   0.058 | insert into audit_log (action,actor,after_value,before_value,created_at,entity_id,entity_t
+  29962 |     3280 |   0.109 | insert into outbox_event (aggregate_key,attempts,created_at,event_id,event_type,payload,pu
+  29962 |     1509 |   0.050 | insert into stock_ledger (balance_after,change_qty,created_at,created_by,item_id,move_date
+ 102748 |     1455 |   0.014 | select a1_0.id,a1_0.code,a1_0.name,a1_0.type from account a1_0 where a1_0.code=$1
+  51576 |     1440 |   0.028 | select sl1_0.id,sl1_0.balance_after,sl1_0.change_qty,sl1_0.created_at,sl1_0.created_by,sl1
+  51576 |      880 |   0.017 | select s1_0.id,s1_0.item_id,s1_0.qty,s1_0.version from stock s1_0 where s1_0.item_id=$1
+(10 rows)
+

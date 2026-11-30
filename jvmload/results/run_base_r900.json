@@ -1,0 +1,18 @@
+{
+ "label": "base_r900",
+ "target": [
+  "MODE=const",
+  "RATE=900",
+  "DURATION=40s"
+ ],
+ "rps": 887.1,
+ "p50_ms": 0.7,
+ "p95_ms": 6.0,
+ "p99_ms": 10.0,
+ "max_ms": 87.0,
+ "failed_rate": 0,
+ "dropped": 0,
+ "business_409": 0,
+ "unexpected": 0,
+ "vus_max": 300
+}

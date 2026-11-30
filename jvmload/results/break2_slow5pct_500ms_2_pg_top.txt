@@ -1,0 +1,14 @@
+ calls | total_ms | mean_ms |                                             q                                              
+-------+----------+---------+--------------------------------------------------------------------------------------------
+  3115 |  1559377 | 500.603 | select pg_sleep($1)::text
+ 74236 |     5439 |   0.073 | insert into journal_line (account_id,credit,debit,entry_id) values ($1,$2,$3,$4) RETURNING
+ 15433 |     2462 |   0.160 | update stock s1_0 set qty=(s1_0.qty-$1),version=(s1_0.version+1) where s1_0.item_id=$2 and
+ 21685 |     1875 |   0.086 | insert into journal_entry (created_at,created_by,entry_date,period_ym,reverses_id,source_n
+ 21685 |     1645 |   0.076 | insert into outbox_event (aggregate_key,attempts,created_at,event_id,event_type,payload,pu
+ 43370 |     1403 |   0.032 | insert into audit_log (action,actor,after_value,before_value,created_at,entity_id,entity_t
+  6252 |      897 |   0.143 | update stock s1_0 set qty=(s1_0.qty+$1),version=(s1_0.version+1) where s1_0.item_id=$2
+ 34040 |      643 |   0.019 | select sl1_0.id,sl1_0.balance_after,sl1_0.change_qty,sl1_0.created_at,sl1_0.created_by,sl1
+ 21685 |      638 |   0.029 | insert into stock_ledger (balance_after,change_qty,created_at,created_by,item_id,move_date
+ 74236 |      521 |   0.007 | select a1_0.id,a1_0.code,a1_0.name,a1_0.type from account a1_0 where a1_0.code=$1
+(10 rows)
+

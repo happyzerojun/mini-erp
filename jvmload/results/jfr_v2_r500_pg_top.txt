@@ -1,0 +1,14 @@
+ calls | total_ms | mean_ms |                                             q                                              
+-------+----------+---------+--------------------------------------------------------------------------------------------
+ 36286 |     1213 |   0.033 | insert into journal_line (account_id,credit,debit,entry_id) values ($1,$2,$3,$4) RETURNING
+ 10597 |      400 |   0.038 | insert into journal_entry (created_at,created_by,entry_date,period_ym,reverses_id,source_n
+ 10597 |      343 |   0.032 | insert into outbox_event (aggregate_key,attempts,created_at,event_id,event_type,payload,pu
+ 21194 |      335 |   0.016 | insert into audit_log (action,actor,after_value,before_value,created_at,entity_id,entity_t
+ 17906 |      200 |   0.011 | select sl1_0.id,sl1_0.balance_after,sl1_0.change_qty,sl1_0.created_at,sl1_0.created_by,sl1
+ 10597 |      162 |   0.015 | insert into stock_ledger (balance_after,change_qty,created_at,created_by,item_id,move_date
+  7546 |      160 |   0.021 | update stock s1_0 set qty=(s1_0.qty-$1),version=(s1_0.version+1) where s1_0.item_id=$2 and
+ 17906 |      132 |   0.007 | select s1_0.id,s1_0.item_id,s1_0.qty,s1_0.version from stock s1_0 where s1_0.item_id=$1
+     1 |      119 | 119.279 | select count(oe1_0.id) from outbox_event oe1_0 where oe1_0.published_at is null
+ 36286 |      113 |   0.003 | select a1_0.id,a1_0.code,a1_0.name,a1_0.type from account a1_0 where a1_0.code=$1
+(10 rows)
+

@@ -1,0 +1,10 @@
+# 부하 테스트용 PostgreSQL 한 개. 비밀번호는 로컬 실습 값이다. 127.0.0.1 에만 연다.
+name: erp-jvmload
+services:
+  db:
+    image: postgres:16
+    container_name: erp-jvmload-db
+    command: ["postgres", "-c", "shared_preload_libraries=pg_stat_statements", "-c", "max_connections=300", "-c", "track_io_timing=on"]
+    environment: { POSTGRES_DB: erp, POSTGRES_USER: erp, POSTGRES_PASSWORD: erp }
+    ports: ["127.0.0.1:15444:5432"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U erp -d erp"], interval: 3s, timeout: 3s, retries: 20 }

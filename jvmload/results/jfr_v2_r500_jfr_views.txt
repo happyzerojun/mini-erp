@@ -1,0 +1,119 @@
+##### hot-methods
+
+                                          Java Methods that Executes the Most
+
+Method                                                                                                  Samples Percent
+------------------------------------------------------------------------------------------------------- ------- -------
+org.springframework.security.crypto.bcrypt.BCrypt.key(byte[], boolean, int)                                  16   7.66%
+sun.net.www.ParseUtil.firstEncodeIndex(String)                                                                6   2.87%
+java.util.HashMap.getNode(Object)                                                                             5   2.39%
+java.net.URL.<init>(URL, String)                                                                              5   2.39%
+org.springframework.security.crypto.bcrypt.BCrypt.encipher(int[], int)                                        3   1.44%
+java.util.concurrent.ConcurrentHashMap.computeIfAbsent(Object, Function)                                      3   1.44%
+org.springframework.boot.loader.net.protocol.jar.Canonicalizer.canonicalizeAfter(String, int)                 3   1.44%
+java.lang.Class.cast(Object)                                                                                  3   1.44%
+jdk.internal.util.ArraysSupport.mismatch(byte[], int, byte[], int, int)                                       3   1.44%
+org.apache.coyote.http11.Http11Processor.prepareRequest()                                                     2   0.96%
+jdk.internal.jimage.ImageStringsReader.stringFromByteBufferMatches(ByteBuffer, int, String, int)              2   0.96%
+java.util.regex.Matcher.match(int, int)                                                                       2   0.96%
+io.micrometer.core.instrument.MeterRegistry.getOrCreateMeter(...)                                             2   0.96%
+java.lang.String.equalsIgnoreCase(String)                                                                     2   0.96%
+org.springframework.boot.loader.zip.ZipString.hash(int, CharSequence, boolean)                                2   0.96%
+jakarta.servlet.ServletRequestWrapper.setAttribute(String, Object)                                            2   0.96%
+org.hibernate.event.internal.AbstractFlushingEventListener.flushCollections(...)                              2   0.96%
+org.springframework.http.server.DefaultPathContainer.createFromUrlPath(String, PathContainer$Options)         2   0.96%
+sun.security.provider.SHA2.implCompress0(byte[], int)                                                         2   0.96%
+java.util.regex.ASCII.isAscii(int)                                                                            2   0.96%
+java.lang.ThreadLocal.setInitialValue(Thread)                                                                 1   0.48%
+java.util.ArrayList.grow()                                                                                    1   0.48%
+org.apache.catalina.mapper.Mapper.exactFindIgnoreCase(Mapper$MapElement[], CharChunk)                         1   0.48%
+org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.doExecuteQuery(...)                            1   0.48%
+org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.executeQuery()                                1   0.48%
+
+##### gc-pauses
+
+GC Pauses
+---------
+
+Total Pause Time: 243 ms
+
+Number of Pauses: 34
+
+Minimum Pause Time: 0.0648 ms
+
+Median Pause Time: 7.43 ms
+
+Average Pause Time: 7.14 ms
+
+P90 Pause Time: 15.8 ms
+
+P95 Pause Time: 21.5 ms
+
+P99 Pause Time: 21.5 ms
+
+P99.9% Pause Time: 21.5 ms
+
+Maximum Pause Time: 21.5 ms
+
+##### allocation-by-class
+
+                                                  Allocation by Class
+
+Object Type                                                                                         Allocation Pressure
+--------------------------------------------------------------------------------------------------- -------------------
+byte[]                                                                                                           17.63%
+java.lang.Object[]                                                                                                8.35%
+java.lang.String                                                                                                  4.48%
+char[]                                                                                                            3.56%
+java.util.HashMap$Node[]                                                                                          3.41%
+java.util.HashMap                                                                                                 2.35%
+java.util.HashMap$Node                                                                                            1.99%
+int[]                                                                                                             1.86%
+java.util.ArrayList                                                                                               1.76%
+java.util.concurrent.ConcurrentHashMap$ValueIterator                                                              1.68%
+java.time.Instant                                                                                                 1.65%
+io.micrometer.core.instrument.ImmutableTag                                                                        1.63%
+java.util.ArrayList$Itr                                                                                           1.56%
+java.util.LinkedHashMap                                                                                           1.36%
+io.micrometer.common.KeyValue[]                                                                                   1.16%
+java.util.concurrent.ConcurrentHashMap$Node                                                                       1.12%
+io.micrometer.common.KeyValues                                                                                    1.06%
+org.springframework.web.util.pattern.PathPattern$MatchingContext                                                  1.01%
+java.util.concurrent.ConcurrentHashMap                                                                            0.95%
+io.micrometer.core.instrument.Tag[]                                                                               0.91%
+java.util.LinkedHashMap$Entry                                                                                     0.89%
+java.util.Collections$UnmodifiableRandomAccessList                                                                0.79%
+long[]                                                                                                            0.78%
+java.net.URL                                                                                                      0.70%
+io.micrometer.core.instrument.Tags                                                                                0.67%
+
+##### contention-by-site
+
+                               Contention by Site
+
+StackTrace                                                Count    Avg.    Max.
+--------------------------------------------------------- ----- ------- -------
+java.lang.ClassLoader.loadClass(String, boolean)              4 17.8 ms 28.7 ms
+
+##### gc-configuration
+
+GC Configuration
+----------------
+
+Young GC: G1New
+
+Old GC: G1Old
+
+Parallel GC Threads: 8
+
+Concurrent GC Threads: 2
+
+Dynamic GC Threads: true
+
+Concurrent Explicit GC: false
+
+Disable Explicit GC: false
+
+Pause Target: N/A
+
+GC Time Ratio: 12

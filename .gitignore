@@ -15,3 +15,11 @@ ha/results/*.done
 ha/results/all-rounds.log
 ha/results/watchdog.log
 ha/target/
+jvmload/.env.local
+jvmload/results/*.jfr
+jvmload/jars/
+jvmload/results/*_app.log
+jvmload/results/*_gc.log
+jvmload/results/*.jfr
+jvmload/results/*_k6.out
+jvmload/results/k6_*.json
