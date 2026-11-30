@@ -1,0 +1,54 @@
+# Airflow(LocalExecutor) 실습 환경. Postgres 한 개에 DB 세 개(airflow 메타, erp_src 원천, erp_mart 마트)를 둔다.
+# 비밀값은 bootstrap.sh 가 infra/.env.local 에 무작위로 만든다(커밋 안 함). 모든 포트는 127.0.0.1 에만 연다.
+name: erp-airflow
+x-airflow: &airflow
+  image: apache/airflow:2.10.5-python3.12
+  environment: &airflow-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://erp:${PG_PASSWORD}@pg:5432/airflow
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__FERNET_KEY: ${FERNET_KEY}
+    AIRFLOW__WEBSERVER__SECRET_KEY: ${WEB_SECRET}
+    AIRFLOW__SCHEDULER__DAG_DIR_LIST_INTERVAL: "10"
+    AIRFLOW_CONN_ERP_SRC: postgresql://erp:${PG_PASSWORD}@pg:5432/erp_src
+    AIRFLOW_CONN_ERP_MART: postgresql://erp:${PG_PASSWORD}@pg:5432/erp_mart
+    ERP_DATA_DIR: /opt/airflow/data
+  volumes:
+    - ../dags:/opt/airflow/dags
+    - ../data:/opt/airflow/data
+    - airflow-logs:/opt/airflow/logs
+  depends_on:
+    pg: { condition: service_healthy }
+services:
+  pg:
+    image: postgres:16
+    container_name: erp-airflow-pg
+    environment: { POSTGRES_USER: erp, POSTGRES_PASSWORD: "${PG_PASSWORD}", POSTGRES_DB: airflow }
+    ports: ["127.0.0.1:15443:5432"]
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+      - ../sql/00_create_databases.sql:/docker-entrypoint-initdb.d/00_create_databases.sql:ro
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U erp -d airflow"], interval: 3s, timeout: 3s, retries: 20 }
+  airflow-init:
+    <<: *airflow
+    container_name: erp-airflow-init
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - |
+        airflow db migrate &&
+        airflow users create --username admin --password "${AIRFLOW_ADMIN_PASSWORD}" --firstname a --lastname d --role Admin --email admin@local.test || true
+  airflow-scheduler:
+    <<: *airflow
+    container_name: erp-airflow-scheduler
+    command: scheduler
+    depends_on:
+      airflow-init: { condition: service_completed_successfully }
+  airflow-webserver:
+    <<: *airflow
+    container_name: erp-airflow-web
+    command: webserver
+    ports: ["127.0.0.1:18081:8080"]
+    depends_on:
+      airflow-init: { condition: service_completed_successfully }
+volumes: { pg-data: {}, airflow-logs: {} }

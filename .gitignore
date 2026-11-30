@@ -1,0 +1,8 @@
+infra/.env.local
+.venv/
+__pycache__/
+.pytest_cache/
+data/*.csv
+data/*.parquet
+data/bench/
+logs/

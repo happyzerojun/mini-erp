@@ -1,0 +1,54 @@
+{
+ "date": "2026-11-12",
+ "all_identical": true,
+ "snapshots": [
+  {
+   "after": "first_run",
+   "state": "success",
+   "mart_rows": 2000,
+   "sum_moves": 20000,
+   "distinct_items": 2000,
+   "md5": "2b4612095afd2cbde793bd12a512ac38",
+   "stg_rows": 20000,
+   "journal_rows": 3,
+   "journal_debit": 730162100,
+   "journal_credit": 730162100
+  },
+  {
+   "after": "rerun_1",
+   "state": "success",
+   "mart_rows": 2000,
+   "sum_moves": 20000,
+   "distinct_items": 2000,
+   "md5": "2b4612095afd2cbde793bd12a512ac38",
+   "stg_rows": 20000,
+   "journal_rows": 3,
+   "journal_debit": 730162100,
+   "journal_credit": 730162100
+  },
+  {
+   "after": "rerun_2",
+   "state": "success",
+   "mart_rows": 2000,
+   "sum_moves": 20000,
+   "distinct_items": 2000,
+   "md5": "2b4612095afd2cbde793bd12a512ac38",
+   "stg_rows": 20000,
+   "journal_rows": 3,
+   "journal_debit": 730162100,
+   "journal_credit": 730162100
+  },
+  {
+   "after": "rerun_3",
+   "state": "success",
+   "mart_rows": 2000,
+   "sum_moves": 20000,
+   "distinct_items": 2000,
+   "md5": "2b4612095afd2cbde793bd12a512ac38",
+   "stg_rows": 20000,
+   "journal_rows": 3,
+   "journal_debit": 730162100,
+   "journal_credit": 730162100
+  }
+ ]
+}

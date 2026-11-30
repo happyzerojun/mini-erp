@@ -1,0 +1,35 @@
+[
+ {
+  "ds": "2026-09-05",
+  "state": "success",
+  "dag_run_seconds": 6.0,
+  "tasks": {
+   "extract": 0.13,
+   "validate_source": 0.14,
+   "transform_load": 0.23,
+   "dq_checks": 2.33
+  }
+ },
+ {
+  "ds": "2026-09-06",
+  "state": "success",
+  "dag_run_seconds": 6.3,
+  "tasks": {
+   "extract": 0.12,
+   "validate_source": 0.14,
+   "transform_load": 0.23,
+   "dq_checks": 2.29
+  }
+ },
+ {
+  "ds": "2026-09-07",
+  "state": "success",
+  "dag_run_seconds": 6.0,
+  "tasks": {
+   "extract": 0.12,
+   "validate_source": 0.14,
+   "transform_load": 0.23,
+   "dq_checks": 2.36
+  }
+ }
+]

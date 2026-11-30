@@ -1,0 +1,190 @@
+{
+ "dates": {
+  "idempotent": "2026-10-14",
+  "naive": "2026-10-15"
+ },
+ "expected": {
+  "2026-10-14": {
+   "ledger_rows": 20000,
+   "mart_item_rows": 2000
+  },
+  "2026-10-15": {
+   "ledger_rows": 20000,
+   "mart_item_rows": 1999
+  }
+ },
+ "idempotent": {
+  "after_failure": {
+   "run": {
+    "state": "failed",
+    "start": "2026-11-30T20:32:23.688026+00:00",
+    "end": "2026-11-30T20:32:49.099466+00:00",
+    "tasks": {
+     "extract": "success",
+     "validate_source": "success",
+     "transform_load": "failed",
+     "dq_checks": "upstream_failed"
+    }
+   },
+   "mart_rows": 0,
+   "sum_moves": 0,
+   "distinct_items": 0,
+   "md5": "d41d8cd98f00b204e9800998ecf8427e",
+   "stg_rows": 0,
+   "journal_rows": 0,
+   "journal_debit": 0,
+   "journal_credit": 0,
+   "alerts": [
+    "task_retry",
+    "task_retry",
+    "task_failed"
+   ]
+  },
+  "after_clean_rerun": {
+   "run": {
+    "state": "success",
+    "start": "2026-11-30T20:32:59.009588+00:00",
+    "end": "2026-11-30T20:33:05.184490+00:00",
+    "tasks": {
+     "extract": "success",
+     "validate_source": "success",
+     "transform_load": "success",
+     "dq_checks": "success"
+    }
+   },
+   "mart_rows": 2000,
+   "sum_moves": 20000,
+   "distinct_items": 2000,
+   "md5": "3acd9267ef7e30736e0f67b4697fccd0",
+   "stg_rows": 20000,
+   "journal_rows": 3,
+   "journal_debit": 724667800,
+   "journal_credit": 724667800,
+   "dq": [
+    {
+     "check": "source_validation",
+     "passed": true,
+     "detail": "수불 20000행, 전표 40000행 정상"
+    },
+    {
+     "check": "source_validation",
+     "passed": true,
+     "detail": "수불 20000행, 전표 40000행 정상"
+    },
+    {
+     "check": "row_count_reconcile",
+     "passed": true,
+     "detail": "마트 합계 20000 / 원천 20000 / 추출 20000"
+    },
+    {
+     "check": "no_duplicate_item_day",
+     "passed": true,
+     "detail": "같은 품목·날짜 중복 행 0"
+    },
+    {
+     "check": "closing_equals_ledger_sum",
+     "passed": true,
+     "detail": "현재고 = 수불 합 불일치 0개 품목 []"
+    },
+    {
+     "check": "no_negative_stock",
+     "passed": true,
+     "detail": "음수 재고 0개 품목 []"
+    },
+    {
+     "check": "journal_balanced",
+     "passed": true,
+     "detail": "차변 724667800 / 대변 724667800"
+    }
+   ],
+   "audit_rows": 1
+  }
+ },
+ "naive": {
+  "after_failure": {
+   "run": {
+    "state": "failed",
+    "start": "2026-11-30T20:33:19.120059+00:00",
+    "end": "2026-11-30T20:33:44.497787+00:00",
+    "tasks": {
+     "extract": "success",
+     "validate_source": "success",
+     "dq_checks": "upstream_failed",
+     "transform_load": "failed"
+    }
+   },
+   "mart_rows": 2997,
+   "sum_moves": 60168,
+   "distinct_items": 999,
+   "md5": "1baacd7077f64aab32268d4c3072aeec",
+   "stg_rows": 60000,
+   "journal_rows": 0,
+   "journal_debit": 0,
+   "journal_credit": 0,
+   "alerts": [
+    "task_retry",
+    "task_retry",
+    "task_failed"
+   ]
+  },
+  "after_clean_rerun": {
+   "run": {
+    "state": "failed",
+    "start": "2026-11-30T20:33:54.515898+00:00",
+    "end": "2026-11-30T20:33:59.581901+00:00",
+    "tasks": {
+     "dq_checks": "failed",
+     "extract": "success",
+     "validate_source": "success",
+     "transform_load": "success"
+    }
+   },
+   "mart_rows": 4996,
+   "sum_moves": 140168,
+   "distinct_items": 1999,
+   "md5": "a40863e82ee1844be2497cbe36e14cad",
+   "stg_rows": 80000,
+   "journal_rows": 3,
+   "journal_debit": 2898900000,
+   "journal_credit": 2898900000,
+   "dq": [
+    {
+     "check": "source_validation",
+     "passed": true,
+     "detail": "수불 20000행, 전표 40000행 정상"
+    },
+    {
+     "check": "source_validation",
+     "passed": true,
+     "detail": "수불 20000행, 전표 40000행 정상"
+    },
+    {
+     "check": "row_count_reconcile",
+     "passed": false,
+     "detail": "마트 합계 140168 / 원천 20000 / 추출 20000"
+    },
+    {
+     "check": "no_duplicate_item_day",
+     "passed": false,
+     "detail": "같은 품목·날짜 중복 행 2997"
+    },
+    {
+     "check": "closing_equals_ledger_sum",
+     "passed": true,
+     "detail": "현재고 = 수불 합 불일치 0개 품목 []"
+    },
+    {
+     "check": "no_negative_stock",
+     "passed": true,
+     "detail": "음수 재고 0개 품목 []"
+    },
+    {
+     "check": "journal_balanced",
+     "passed": true,
+     "detail": "차변 2898900000 / 대변 2898900000"
+    }
+   ],
+   "audit_rows": 1
+  }
+ }
+}

@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Airflow CLI 를 스케줄러 컨테이너 안에서 실행한다. 예: scripts/af dags list
+exec docker exec erp-airflow-scheduler airflow "$@"

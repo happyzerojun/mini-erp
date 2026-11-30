@@ -1,0 +1,87 @@
+{
+ "cores": 8,
+ "spark": {
+  "version": "4.3.0",
+  "session_start_seconds": 3.8
+ },
+ "runs": {
+  "1000000": {
+   "result_check": {
+    "spark_rows": 60000,
+    "pg_rows": 60000,
+    "spark_moves": 1000000,
+    "pg_moves": 1000000
+   },
+   "postgres_s": [
+    0.61,
+    0.6,
+    0.6
+   ],
+   "pyspark_local_s": [
+    0.26,
+    0.23,
+    0.21
+   ],
+   "pandas_s": [
+    5.27,
+    5.3,
+    5.39
+   ],
+   "postgres_s_median": 0.6,
+   "pyspark_local_s_median": 0.23,
+   "pandas_s_median": 5.3
+  },
+  "2500000": {
+   "result_check": {
+    "spark_rows": 60000,
+    "pg_rows": 60000,
+    "spark_moves": 2500000,
+    "pg_moves": 2500000
+   },
+   "postgres_s": [
+    1.45,
+    1.46,
+    1.44
+   ],
+   "pyspark_local_s": [
+    0.25,
+    0.23,
+    0.22
+   ],
+   "pandas_s": [
+    5.37,
+    5.38,
+    5.44
+   ],
+   "postgres_s_median": 1.45,
+   "pyspark_local_s_median": 0.23,
+   "pandas_s_median": 5.38
+  },
+  "5000000": {
+   "result_check": {
+    "spark_rows": 60000,
+    "pg_rows": 60000,
+    "spark_moves": 5000000,
+    "pg_moves": 5000000
+   },
+   "postgres_s": [
+    2.81,
+    2.79,
+    2.78
+   ],
+   "pyspark_local_s": [
+    0.27,
+    0.26,
+    0.28
+   ],
+   "pandas_s": [
+    5.57,
+    5.53,
+    5.52
+   ],
+   "postgres_s_median": 2.79,
+   "pyspark_local_s_median": 0.27,
+   "pandas_s_median": 5.53
+  }
+ }
+}

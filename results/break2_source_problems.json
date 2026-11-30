@@ -1,0 +1,263 @@
+{
+ "missing": {
+  "date": "2026-10-20",
+  "expected_from_source": {
+   "mart_rows": 2000,
+   "sum_moves": 20000,
+   "md5": "733446d428e3aa00a87ef5ebe3994570"
+  },
+  "1_validation_on": {
+   "state": "failed",
+   "tasks": {
+    "extract": "success",
+    "transform_load": "upstream_failed",
+    "validate_source": "failed",
+    "dq_checks": "upstream_failed"
+   },
+   "seconds_to_terminal_state": 11.7,
+   "mart": {
+    "mart_rows": 0,
+    "sum_moves": 0,
+    "distinct_items": 0,
+    "md5": "d41d8cd98f00b204e9800998ecf8427e",
+    "stg_rows": 0,
+    "journal_rows": 0,
+    "journal_debit": 0,
+    "journal_credit": 0
+   },
+   "dq": [
+    {
+     "check": "source_validation",
+     "passed": false,
+     "detail": "도착 제어 행이 없다(원천이 2026-10-20 를 아직 보내지 않았다); 수불 0건"
+    }
+   ],
+   "alerts": [
+    [
+     "task_failed",
+     "validate_source",
+     "1"
+    ]
+   ]
+  },
+  "2_validation_off": {
+   "state": "success",
+   "tasks": {
+    "dq_checks": "success",
+    "extract": "success",
+    "validate_source": "success",
+    "transform_load": "success"
+   },
+   "mart": {
+    "mart_rows": 0,
+    "sum_moves": 0,
+    "distinct_items": 0,
+    "md5": "d41d8cd98f00b204e9800998ecf8427e",
+    "stg_rows": 0,
+    "journal_rows": 0,
+    "journal_debit": 0,
+    "journal_credit": 0
+   },
+   "dq_failed": [
+    {
+     "check": "source_validation",
+     "passed": false,
+     "detail": "도착 제어 행이 없다(원천이 2026-10-20 를 아직 보내지 않았다); 수불 0건"
+    }
+   ]
+  },
+  "3_after_source_restored": {
+   "state": "success",
+   "mart": {
+    "mart_rows": 2000,
+    "sum_moves": 20000,
+    "distinct_items": 2000,
+    "md5": "733446d428e3aa00a87ef5ebe3994570",
+    "stg_rows": 20000,
+    "journal_rows": 3,
+    "journal_debit": 722386800,
+    "journal_credit": 722386800
+   },
+   "matches_source_expected": true
+  }
+ },
+ "partial": {
+  "date": "2026-10-21",
+  "expected_from_source": {
+   "mart_rows": 2000,
+   "sum_moves": 20000,
+   "md5": "230e089a2b2cca4aa254f30c0abb7e80"
+  },
+  "1_validation_on": {
+   "state": "failed",
+   "tasks": {
+    "transform_load": "upstream_failed",
+    "validate_source": "failed",
+    "dq_checks": "upstream_failed",
+    "extract": "success"
+   },
+   "seconds_to_terminal_state": 11.7,
+   "mart": {
+    "mart_rows": 0,
+    "sum_moves": 0,
+    "distinct_items": 0,
+    "md5": "d41d8cd98f00b204e9800998ecf8427e",
+    "stg_rows": 0,
+    "journal_rows": 0,
+    "journal_debit": 0,
+    "journal_credit": 0
+   },
+   "dq": [
+    {
+     "check": "source_validation",
+     "passed": false,
+     "detail": "행 수 불일치: 받은 12000 / 상류가 알린 20000"
+    }
+   ],
+   "alerts": [
+    [
+     "task_failed",
+     "validate_source",
+     "1"
+    ]
+   ]
+  },
+  "2_validation_off": {
+   "state": "failed",
+   "tasks": {
+    "dq_checks": "failed",
+    "extract": "success",
+    "validate_source": "success",
+    "transform_load": "success"
+   },
+   "mart": {
+    "mart_rows": 1992,
+    "sum_moves": 12000,
+    "distinct_items": 1992,
+    "md5": "1234e3a2de84d9c035dfd62f02501769",
+    "stg_rows": 12000,
+    "journal_rows": 3,
+    "journal_debit": 722104500,
+    "journal_credit": 722104500
+   },
+   "dq_failed": [
+    {
+     "check": "source_validation",
+     "passed": false,
+     "detail": "행 수 불일치: 받은 12000 / 상류가 알린 20000"
+    },
+    {
+     "check": "closing_equals_ledger_sum",
+     "passed": false,
+     "detail": "현재고 = 수불 합 불일치 1868개 품목 [1798, 1489, 1269, 652, 273]"
+    }
+   ]
+  },
+  "3_after_source_restored": {
+   "state": "success",
+   "mart": {
+    "mart_rows": 2000,
+    "sum_moves": 20000,
+    "distinct_items": 2000,
+    "md5": "230e089a2b2cca4aa254f30c0abb7e80",
+    "stg_rows": 20000,
+    "journal_rows": 3,
+    "journal_debit": 722104500,
+    "journal_credit": 722104500
+   },
+   "matches_source_expected": true
+  }
+ },
+ "negative_stock": {
+  "date": "2026-10-22",
+  "expected_from_source": {
+   "mart_rows": 2000,
+   "sum_moves": 20000,
+   "md5": "6a2ba41bf4c04674a35e888f15fb797e"
+  },
+  "1_validation_on": {
+   "state": "failed",
+   "tasks": {
+    "transform_load": "upstream_failed",
+    "dq_checks": "upstream_failed",
+    "extract": "success",
+    "validate_source": "failed"
+   },
+   "seconds_to_terminal_state": 11.7,
+   "mart": {
+    "mart_rows": 0,
+    "sum_moves": 0,
+    "distinct_items": 0,
+    "md5": "d41d8cd98f00b204e9800998ecf8427e",
+    "stg_rows": 0,
+    "journal_rows": 0,
+    "journal_debit": 0,
+    "journal_credit": 0
+   },
+   "dq": [
+    {
+     "check": "source_validation",
+     "passed": false,
+     "detail": "음수 재고(balance_after < 0) 1건"
+    }
+   ],
+   "alerts": [
+    [
+     "task_failed",
+     "validate_source",
+     "1"
+    ]
+   ]
+  },
+  "2_validation_off": {
+   "state": "failed",
+   "tasks": {
+    "transform_load": "success",
+    "dq_checks": "failed",
+    "extract": "success",
+    "validate_source": "success"
+   },
+   "mart": {
+    "mart_rows": 2000,
+    "sum_moves": 20000,
+    "distinct_items": 2000,
+    "md5": "746a6f2088536553eeb660a124027980",
+    "stg_rows": 20000,
+    "journal_rows": 3,
+    "journal_debit": 721997100,
+    "journal_credit": 721997100
+   },
+   "dq_failed": [
+    {
+     "check": "source_validation",
+     "passed": false,
+     "detail": "음수 재고(balance_after < 0) 1건"
+    },
+    {
+     "check": "closing_equals_ledger_sum",
+     "passed": false,
+     "detail": "현재고 = 수불 합 불일치 1개 품목 [1212]"
+    },
+    {
+     "check": "no_negative_stock",
+     "passed": false,
+     "detail": "음수 재고 1개 품목 [1212]"
+    }
+   ]
+  },
+  "3_after_source_restored": {
+   "state": "success",
+   "mart": {
+    "mart_rows": 2000,
+    "sum_moves": 20000,
+    "distinct_items": 2000,
+    "md5": "6a2ba41bf4c04674a35e888f15fb797e",
+    "stg_rows": 20000,
+    "journal_rows": 3,
+    "journal_debit": 721997100,
+    "journal_credit": 721997100
+   },
+   "matches_source_expected": true
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "range": [
+  "2026-10-31",
+  "2026-11-29"
+ ],
+ "wall_seconds": 232.5,
+ "runs": 30,
+ "states": [
+  "success"
+ ],
+ "dag_run_seconds": {
+  "min": 6.2,
+  "median": 6.2,
+  "max": 6.3,
+  "sum": 187.5
+ },
+ "task_avg_max_seconds": {
+  "dq_checks": [
+   2.25,
+   2.91
+  ],
+  "transform_load": [
+   0.23,
+   0.3
+  ],
+  "validate_source": [
+   0.15,
+   0.2
+  ],
+  "extract": [
+   0.13,
+   0.15
+  ]
+ },
+ "mart": {
+  "days": 30,
+  "rows": 59999,
+  "sum_moves": 600000,
+  "source_rows_in_range": 600000
+ },
+ "dq_checks_total_passed": [
+  180,
+  180
+ ],
+ "alerts": []
+}

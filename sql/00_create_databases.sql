@@ -1,0 +1,2 @@
+CREATE DATABASE erp_src;
+CREATE DATABASE erp_mart;
