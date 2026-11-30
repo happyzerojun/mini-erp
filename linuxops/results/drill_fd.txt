@@ -1,0 +1,20 @@
+## A. LimitNOFILE=200
+limits: Max open files            200                  200                  files       유휴 시 fd=13
+연결 50개 → 앱 fd=64 연결(established)=50 새 요청=200
+연결 100개 → 앱 fd=113 연결(established)=100 새 요청=200
+연결 150개 → 앱 fd=163 연결(established)=150 새 요청=200
+연결 250개 → 앱 fd=200 연결(established)=250 새 요청=실패(시간 초과/거절)
+--- 진단: journal 의 오류 줄
+      1 2026-11-30T22:48:44.828Z ERROR 12282 --- [-18480-Acceptor] org.apache.tomcat.util.net.Acceptor      : Socket accept failed
+      1 2026-11-30T22:48:44.899Z ERROR 12282 --- [-18480-Acceptor] org.apache.tomcat.util.net.Acceptor      : Socket accept failed
+      1 2026-11-30T22:48:45.007Z ERROR 12282 --- [-18480-Acceptor] org.apache.tomcat.util.net.Acceptor      : Socket accept failed
+--- 진단: fd 종류 상위(lsof)
+     37 REG
+      3 unix
+      3 CHR
+      2 a_inode
+--- 복구: LimitNOFILE=65536 + 재시작
+복구 소요: 6814ms, limits: Max open files            65536                65536                files     
+## B. LimitNOFILE=65536 에서 같은 공격
+연결 250개 → 앱 fd=263 연결(established)=250 새 요청=200
+연결 1000개 → 앱 fd=1013 연결(established)=1000 새 요청=200

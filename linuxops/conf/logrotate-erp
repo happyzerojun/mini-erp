@@ -1,0 +1,13 @@
+# 앱 로그: 매일 또는 50MB 넘으면 회전, 7개 보관, 압축. JVM 이 파일을 계속 열고 있어 copytruncate 를 쓴다.
+/var/log/erp/app.log {
+    daily
+    maxsize 50M
+    rotate 7
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+    create 0640 erp erp
+    su erp erp
+}

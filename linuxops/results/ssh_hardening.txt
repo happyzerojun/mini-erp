@@ -1,0 +1,44 @@
+## 하드닝 전
+  sshd 유효 설정: maxauthtries 6 permitrootlogin yes pubkeyauthentication yes passwordauthentication yes 
+  제안되는 인증 방식: ops@127.0.0.1: Permission denied (publickey,password).
+  ops 비밀번호 로그인: LOGIN-OK ops
+  root 비밀번호 로그인: LOGIN-OK root
+  ops 키 로그인: LOGIN-OK ops
+  root 키 로그인: LOGIN-OK root
+## 하드닝 후
+  sshd 유효 설정: maxauthtries 3 permitrootlogin no pubkeyauthentication yes passwordauthentication no allowusers ops 
+  제안되는 인증 방식: ops@127.0.0.1: Permission denied (publickey).
+  ops 비밀번호 로그인: ops@127.0.0.1: Permission denied (publickey).
+  root 비밀번호 로그인: root@127.0.0.1: Permission denied (publickey).
+  ops 키 로그인: LOGIN-OK ops
+  root 키 로그인: root@127.0.0.1: Permission denied (publickey).
+## fail2ban: 설정 적용
+Status for the jail: sshd
+|- Filter
+|  |- Currently failed:	1
+|  |- Total failed:	1
+|  `- Journal matches:	_SYSTEMD_UNIT=sshd.service + _COMM=sshd
+`- Actions
+   |- Currently banned:	0
+   |- Total banned:	0
+## fail2ban: 잘못된 사용자로 6회 접속 시도(3회 실패 시 차단 예정)
+  시도 1: exit=255 (+0s)
+  시도 2: exit=255 (+1s)
+  시도 3: exit=255 (+2s)
+  시도 4: exit=255 (+3s)
+  시도 5: exit=255 (+4s)
+  시도 6: exit=255 (+5s)
+|  |- Currently failed:	0
+|  |- Total failed:	3
+|  `- Journal matches:	_SYSTEMD_UNIT=sshd.service + _COMM=sshd
+`- Actions
+   |- Currently banned:	1
+   |- Total banned:	1
+   `- Banned IP list:	172.28.0.1
+2026-11-30T22:23:26+00:00 erp-server systemd[1]: Started fail2ban.service - Fail2Ban Service.
+2026-11-30T22:40:09+00:00 erp-server systemd[1]: Stopping fail2ban.service - Fail2Ban Service...
+2026-11-30T22:40:10+00:00 erp-server systemd[1]: Stopped fail2ban.service - Fail2Ban Service.
+2026-11-30T22:40:10+00:00 erp-server systemd[1]: Started fail2ban.service - Fail2Ban Service.
+  차단 규칙(iptables):
+  차단 중 올바른 키로 접속 시도: 
+  수동 해제 후 키 접속: LOGIN-OK ops

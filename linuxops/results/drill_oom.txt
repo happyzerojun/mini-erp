@@ -1,0 +1,27 @@
+## A. MemoryMax=300M 만 (스왑 제한 없음)
+기동 후 응답까지: yes (7360ms)
+상태: Result=success NRestarts=0 ActiveState=active SubState=running 
+memory.events: low 0 high 0 max 3175 oom 0 oom_kill 0 oom_group_kill 0 sock_throttled 1 
+memory.max=314572800 current=314458112 swap.current=442974208 swap.max=max
+응답 지연(5회, ms): 7 5 3 4 3 
+journal(유닛) 관련 줄:
+dmesg 관련 줄:
+## B. MemoryMax=300M + MemorySwapMax=0
+기동 후 응답까지: no (62193ms)
+상태: Result=signal NRestarts=26 ActiveState=activating SubState=auto-restart 
+memory.events: 
+memory.max= current= swap.current= swap.max=
+응답 지연(5회, ms): 0 0 0 0 0 
+journal(유닛) 관련 줄:
+2026-11-30T22:43:45+00:00 erp-server systemd[1]: erp.service: Main process exited, code=killed, status=9/KILL
+2026-11-30T22:43:45+00:00 erp-server systemd[1]: erp.service: Failed with result 'signal'.
+2026-11-30T22:43:48+00:00 erp-server systemd[1]: erp.service: A process of this unit has been killed by the OOM killer.
+2026-11-30T22:43:48+00:00 erp-server systemd[1]: erp.service: Main process exited, code=killed, status=9/KILL
+2026-11-30T22:43:48+00:00 erp-server systemd[1]: erp.service: Failed with result 'oom-kill'.
+2026-11-30T22:43:51+00:00 erp-server systemd[1]: erp.service: A process of this unit has been killed by the OOM killer.
+dmesg 관련 줄:
+[312615.682887] java invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=0
+[312615.688748] oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=8dccd1e0f66eaa1e6379477c4ea7486b470d3987b90ea274dd54c03867832e42,mems_allowed=0,oom_memcg=/docker/8dccd1e0f66eaa1e6379477c4e
+[312615.691132] Memory cgroup out of memory: Killed process 40531 (java) total-vm:1006820kB, anon-rss:306340kB, file-rss:13496kB, shmem-rss:0kB, UID:999 pgtables:732kB oom_score_adj:0
+## 복구: drop-in 제거 → reset-failed → 시작
+복구까지: 4748ms, 상태=active, memory.max=734003200

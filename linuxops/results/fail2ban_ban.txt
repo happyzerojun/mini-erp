@@ -1,0 +1,7 @@
+첫 시도부터 차단까지: 1초 (Currently banned=1)
+|  |- Total failed:	9
+   `- Banned IP list:	172.28.0.1
+		elements = { 172.28.0.1 }
+차단 중 올바른 키로 접속: exit=255
+LOGIN-OK
+해제 후 접속: exit=0

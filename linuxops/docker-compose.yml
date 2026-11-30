@@ -1,0 +1,16 @@
+# 시험용 Ubuntu 서버 한 대. privileged 인 이유: systemd, cgroup 제한, iptables, tc 를 쓰려고. 127.0.0.1 에만 포트를 연다.
+name: erp-linuxops
+services:
+  server:
+    build: .
+    container_name: erp-linuxops
+    hostname: erp-server
+    privileged: true
+    cgroup: host
+    tmpfs: ["/run", "/run/lock"]
+    volumes:
+      - ./app.jar:/opt/erp/app.jar:ro
+    ports:
+      - "127.0.0.1:18443:443"
+      - "127.0.0.1:18022:22"
+      - "127.0.0.1:18480:18480"

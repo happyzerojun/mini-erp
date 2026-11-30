@@ -15,3 +15,7 @@ ha/results/*.done
 ha/results/all-rounds.log
 ha/results/watchdog.log
 ha/target/
+linuxops/app.jar
+linuxops/.env.local
+linuxops/results/*.pcap
+linuxops/id_*

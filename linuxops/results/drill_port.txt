@@ -1,0 +1,18 @@
+## 포트 점유 장애: 다른 프로세스가 18480 을 먼저 잡고 있는 상태에서 서비스를 시작한다
+--- 증상(systemctl)
+Result=exit-code NRestarts=1 ActiveState=activating SubState=auto-restart 
+--- journal 에서 원인 줄
+2026-11-30T22:41:23.016Z  INFO 10770 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 18480 (http)
+APPLICATION FAILED TO START
+Web server failed to start. Port 18480 was already in use.
+--- 진단 1: 누가 쓰는가(ss)
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+LISTEN 0      1            0.0.0.0:18480      0.0.0.0:*    users:(("nc",pid=10766,fd=3))
+--- 진단 2: lsof
+COMMAND   PID USER   FD   TYPE  DEVICE SIZE/OFF NODE NAME
+nc      10766 root    3u  IPv4 7193261      0t0  TCP *:18480 (LISTEN)
+--- 진단 3: fuser
+                     USER        PID ACCESS COMMAND
+18480/tcp:           root      10766 F.... nc
+--- 복구: 점유 프로세스 종료 → reset-failed → 시작
+복구까지: 4495ms, 상태=active

@@ -1,0 +1,33 @@
+## 적용 전
+Status: inactive
+-P INPUT ACCEPT
+-P FORWARD ACCEPT
+-P OUTPUT ACCEPT
+-N ufw-after-forward
+  앱 직접 http://:18480/actuator/health (앱은 0.0.0.0 바인드): 200
+  nginx https://:18443/actuator/health: 200
+  ssh(18022): SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20
+Firewall is active and enabled on system startup
+## 적용 후 (허용: 22, 80, 443)
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+80/tcp                     ALLOW IN    Anywhere                  
+443/tcp                    ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+  앱 직접 http://:18480/actuator/health (앱은 0.0.0.0 바인드): 접근 실패(시간 초과/거절)
+  nginx https://:18443/actuator/health: 200
+  ssh(18022): SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20
+## 차단된 시도의 흔적(커널 로그 [UFW BLOCK], 목적지 포트 18480)
+차단 로그 규칙의 패킷 수(ufw-after-logging-input, 허용 목록 밖의 입력):
+Chain ufw-after-logging-input (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    6   360 LOG        0    --  *      *       0.0.0.0/0            0.0.0.0/0            limit: avg 3/min burst 10 LOG flags 0 level 4 prefix "[UFW BLOCK] "
+## 내부 접근은 영향 없음(컨테이너 안에서 127.0.0.1:18480)
+  localhost 앱 직접: 200

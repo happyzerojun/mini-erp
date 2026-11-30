@@ -1,0 +1,7 @@
+2026-11-30T22:29:39+00:00 erp-server systemd[1]: erp.service: Consumed 8.813s CPU time, 379.1M memory peak, 0B memory swap peak.
+2026-11-30T22:29:39+00:00 erp-server systemd[1]: Started erp.service - Mini ERP (Spring Boot).
+2026-11-30T22:29:51+00:00 erp-server systemd[1]: erp.service: Deactivated successfully.
+2026-11-30T22:29:51+00:00 erp-server systemd[1]: erp.service: Consumed 8.473s CPU time, 373.9M memory peak, 0B memory swap peak.
+Result=success
+ActiveState=inactive
+active

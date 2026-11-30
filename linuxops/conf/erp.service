@@ -1,0 +1,33 @@
+[Unit]
+Description=Mini ERP (Spring Boot)
+After=network-online.target
+Wants=network-online.target
+# 60초 안에 5번 넘게 (재)시작하면 포기한다. 이 두 줄은 [Unit] 에 있어야 한다([Service] 에 두면 무시된다. 시험에서 확인).
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+User=erp
+Group=erp
+EnvironmentFile=/etc/erp/erp.env
+ExecStart=/usr/bin/java -Xms256m -Xmx512m -jar /opt/erp/app.jar --server.port=18480 --logging.file.name=/var/log/erp/app.log
+# 비정상 종료(시그널·0이 아닌 종료 코드)일 때만 3초 뒤 다시 띄운다. 짧은 시간에 5번 넘게 죽으면 포기한다.
+Restart=on-failure
+# JVM 은 SIGTERM 을 받으면 종료 코드 143 으로 끝난다. 이것을 성공으로 쳐야 SIGTERM 로 정상 종료할 때 on-failure 재시작이 걸리지 않는다(시험에서 겪음).
+SuccessExitStatus=143
+RestartSec=3
+# 자원 제한(cgroup v2): 메모리 상한과 CPU 상한
+MemoryMax=700M
+CPUQuota=200%
+LimitNOFILE=65536
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=erp
+# 기본 하드닝
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

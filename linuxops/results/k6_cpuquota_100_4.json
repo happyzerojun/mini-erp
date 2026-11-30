@@ -1,0 +1,96 @@
+{
+    "metrics": {
+        "http_reqs": {
+            "rate": 1499.9739411476319,
+            "count": 37501
+        },
+        "http_req_connecting": {
+            "med": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 0.982
+        },
+        "http_req_duration{expected_response:true}": {
+            "max": 6.529,
+            "med": 0.503,
+            "p(95)": 0.605,
+            "p(99)": 1.201
+        },
+        "http_req_waiting": {
+            "med": 0.446,
+            "p(95)": 0.501,
+            "p(99)": 1.062,
+            "max": 6.464
+        },
+        "iteration_duration": {
+            "med": 0.544,
+            "p(95)": 0.671625,
+            "p(99)": 1.660791,
+            "max": 9.310583
+        },
+        "vus_max": {
+            "value": 200,
+            "min": 200,
+            "max": 200
+        },
+        "http_req_sending": {
+            "med": 0.031,
+            "p(95)": 0.05,
+            "p(99)": 0.084,
+            "max": 5.467
+        },
+        "http_req_failed": {
+            "fails": 37501,
+            "passes": 0,
+            "value": 0
+        },
+        "http_req_blocked": {
+            "max": 6.754,
+            "med": 0,
+            "p(95)": 0.001,
+            "p(99)": 0.001
+        },
+        "http_req_tls_handshaking": {
+            "med": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 6.662
+        },
+        "http_req_receiving": {
+            "max": 2.222,
+            "med": 0.024,
+            "p(95)": 0.055,
+            "p(99)": 0.11
+        },
+        "data_received": {
+            "count": 12489717,
+            "rate": 499566.6790834532
+        },
+        "http_req_duration": {
+            "med": 0.503,
+            "p(95)": 0.605,
+            "p(99)": 1.201,
+            "max": 6.529
+        },
+        "vus": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "data_sent": {
+            "count": 1713436,
+            "rate": 68534.42174406639
+        },
+        "iterations": {
+            "count": 37501,
+            "rate": 1499.9739411476319
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {}
+    }
+}

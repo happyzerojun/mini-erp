@@ -1,0 +1,26 @@
+## 지연 주입(한 방향 지연, 왕복은 약 2배)
+none | http | n=40 median=1 p95=2 max=3 ms | failed=0
+none | https | n=40 median=2 p95=3 max=3 ms | failed=0
+none | TCP 재전송 세그먼트 증가: 0
+delay 10ms | http | n=40 median=47 p95=54 max=56 ms | failed=0
+delay 10ms | https | n=40 median=103 p95=108 max=116 ms | failed=0
+delay 10ms | TCP 재전송 세그먼트 증가: 8
+delay 25ms | http | n=40 median=115 p95=125 max=127 ms | failed=0
+delay 25ms | https | n=40 median=239 p95=252 max=261 ms | failed=0
+delay 25ms | TCP 재전송 세그먼트 증가: 9
+delay 50ms | http | n=40 median=215 p95=226 max=230 ms | failed=0
+delay 50ms | https | n=40 median=437 p95=449 max=450 ms | failed=0
+delay 50ms | TCP 재전송 세그먼트 증가: 7
+delay 100ms | http | n=40 median=416 p95=425 max=431 ms | failed=0
+delay 100ms | https | n=40 median=846 p95=1043 max=1058 ms | failed=0
+delay 100ms | TCP 재전송 세그먼트 증가: 3
+## 손실 주입(지연 없음)
+loss 1% | http | n=40 median=0 p95=2 max=1053 ms | failed=0
+loss 1% | https | n=40 median=3 p95=6 max=1058 ms | failed=0
+loss 1% | TCP 재전송 세그먼트 증가: 15
+loss 5% | http | n=40 median=1 p95=1032 max=1061 ms | failed=0
+loss 5% | https | n=40 median=7 p95=1052 max=2079 ms | failed=0
+loss 5% | TCP 재전송 세그먼트 증가: 93
+loss 10% | http | n=40 median=210 p95=1264 max=2038 ms | failed=0
+loss 10% | https | n=40 median=214 p95=1238 max=1498 ms | failed=0
+loss 10% | TCP 재전송 세그먼트 증가: 156
