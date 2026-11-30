@@ -23,6 +23,11 @@ spring:
     listener:
       concurrency: ${KAFKA_CONCURRENCY:1}
 erp:
+  security:
+    jwt-secret: ${ERP_JWT_SECRET:}
+    admin-password: ${ERP_ADMIN_PASSWORD:}
+    access-ttl: 15m
+    refresh-ttl: 14d
   kafka:
     # 켜면 outbox 릴레이와 소비자(읽기 모델)가 동작한다. 꺼 두면 outbox 행만 쌓인다.
     enabled: ${ERP_KAFKA_ENABLED:false}

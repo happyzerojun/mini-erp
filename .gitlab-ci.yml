@@ -1,0 +1,60 @@
+# 테스트 → 보안 스캔(시크릿, SAST, 의존성). 스캔은 모두 실패하면 파이프라인을 막는다.
+image: maven:3.9-eclipse-temurin-21
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+  MVN: "mvn -B -ntp"
+  GIT_DEPTH: "0"          # 시크릿 스캔이 전체 이력을 보도록 얕은 복제를 끈다
+
+cache:
+  key: maven-$CI_COMMIT_REF_SLUG
+  paths: [.m2/repository]
+
+stages: [test, security]
+
+test:
+  stage: test
+  script: [$MVN test]
+  artifacts:
+    when: always
+    reports: {junit: target/surefire-reports/TEST-*.xml}
+
+# 커밋 이력 전체에서 시크릿(키, 토큰, 비밀번호)을 찾는다. 한 건이라도 있으면 실패.
+secret-scan:
+  stage: security
+  image: {name: "ghcr.io/gitleaks/gitleaks:latest", entrypoint: [""]}
+  cache: []
+  script:
+    - gitleaks detect --source . --no-banner --redact --report-format json --report-path gl-secrets.json
+  artifacts:
+    when: always
+    paths: [gl-secrets.json]
+    expire_in: 1 week
+
+# 소스·Dockerfile·k8s 매니페스트의 취약 패턴(Java, OWASP Top 10, 시크릿 규칙). 한 건이라도 있으면 실패.
+# 근거를 달고 넘길 건 코드에 `nosemgrep: <규칙> (이유)`로 남긴다.
+sast:
+  stage: security
+  image: {name: "returntocorp/semgrep:latest", entrypoint: [""]}
+  cache: []
+  script:
+    - semgrep scan --config p/java --config p/secrets --config p/owasp-top-ten --error --json -o gl-sast.json src Dockerfile k8s docker-compose.yml
+  artifacts:
+    when: always
+    paths: [gl-sast.json]
+    expire_in: 1 week
+
+# pom.xml의 전이 의존성까지 풀어서 알려진 취약점(CVE)을 찾는다. HIGH 이상이면 실패.
+# test 잡이 채운 .m2 캐시를 읽어 Maven Central에 다시 요청하지 않는다(요청이 몰리면 429로 막힌 적이 있다).
+dependency-scan:
+  stage: security
+  image: {name: "aquasec/trivy:latest", entrypoint: [""]}
+  needs: [test]
+  variables:
+    HOME: $CI_PROJECT_DIR
+  script:
+    - trivy fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --ignorefile .trivyignore --format json -o gl-deps.json pom.xml
+  artifacts:
+    when: always
+    paths: [gl-deps.json]
+    expire_in: 1 week

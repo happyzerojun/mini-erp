@@ -52,6 +52,7 @@ spec:
       containers:
         - name: prometheus
           image: prom/prometheus:v2.55.1
+          securityContext: { allowPrivilegeEscalation: false }
           args: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=6h", "--storage.tsdb.path=/prometheus"]
           ports: [{ containerPort: 9090 }]
           resources:

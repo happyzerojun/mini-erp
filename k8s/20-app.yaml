@@ -36,11 +36,14 @@ spec:
       containers:
         - name: app
           image: mini-erp:k8s
+          securityContext: { allowPrivilegeEscalation: false }
           imagePullPolicy: IfNotPresent      # kind load docker-image 로 넣은 로컬 이미지를 쓴다
           ports: [{ name: http, containerPort: 18480 }]
           envFrom:
             - configMapRef: { name: erp-config }
             - secretRef: { name: erp-app-secret }
+            # ERP_JWT_SECRET(32바이트 이상)과 ERP_ADMIN_PASSWORD는 저장소에 두지 않고 kubectl create secret generic erp-auth 로 따로 만든다.
+            - secretRef: { name: erp-auth, optional: true }
           resources:
             requests: { cpu: 250m, memory: 256Mi }
             limits: { cpu: "2", memory: 512Mi }

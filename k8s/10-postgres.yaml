@@ -29,6 +29,7 @@ spec:
       containers:
         - name: postgres
           image: postgres:16-alpine
+          securityContext: { allowPrivilegeEscalation: false }
           args: ["-c", "max_connections=100", "-c", "shared_buffers=64MB"]
           envFrom: [{ secretRef: { name: erp-db } }]
           ports: [{ containerPort: 5432 }]
