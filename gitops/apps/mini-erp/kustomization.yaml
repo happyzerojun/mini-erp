@@ -1,4 +1,4 @@
-# 이 파일의 newTag 한 줄이 배포 버전이다. 태그를 바꾸는 Git 커밋이 곧 배포다.
+# 이 파일의 newTag 한 줄이 배포 버전이다. CI(Jenkinsfile)가 이미지 푸시 뒤 커밋 SHA 로 이 줄을 바꿔 커밋한다.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
@@ -7,4 +7,5 @@ resources:
   - 20-app.yaml
 images:
   - name: mini-erp
-    newTag: v2
+    newName: kind-registry:5000/mini-erp
+    newTag: bootstrap   # CI(Jenkinsfile)가 커밋 SHA 로 갱신한다

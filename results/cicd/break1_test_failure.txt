@@ -1,0 +1,23 @@
+전: 레지스트리 태그 11개, 배포 이미지 kind-registry:5000/mini-erp:b8713763, Gitea head e1590100
+푸시 b9f2b637
+빌드 #24 결과: FAILURE (35초 뒤)
+Finished: FAILURE
+Stage "Build jar" skipped due to earlier failure(s)
+Stage "Image" skipped due to earlier failure(s)
+Stage "Push" skipped due to earlier failure(s)
+Stage "Scan (Trivy gate)" skipped due to earlier failure(s)
+Stage "Update GitOps manifest" skipped due to earlier failure(s)
+[ERROR] Tests run: 15, Failures: 1, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in kr.mini.erp.IntegrityTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.159 s -- in kr.mini.erp.RawLockExperimentTest
+후: 레지스트리 태그 11개, 배포 이미지 kind-registry:5000/mini-erp:b8713763, Gitea head b9f2b637 Na Young Jun
+    
+    
+  
+    
+    
+      admin
+start of main content ⇒
+                                This page may not exist, or you may not have permission to see it.
+복구: 실패 테스트 커밋을 git revert 해서 푸시하니 빌드 #25 가 돌았고 이미지 푸시와 태그 커밋까지 진행됐다. 결과는 UNSTABLE 이었다. 지운 테스트의 옛 surefire 리포트가 워크스페이스에 남아 junit 단계가 실패로 읽었기 때문이다. 테스트 단계를 clean test 로 바꾸다가 주석이 닫는 중괄호를 먹어 Jenkinsfile 문법 오류(빌드 #27 FAILURE, 111ms)를 냈고, 고친 뒤 다시 확인한다.

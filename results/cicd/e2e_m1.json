@@ -1,0 +1,33 @@
+{
+ "label": "m1",
+ "src_sha": "fb1bd2cf",
+ "t_commit": 1796061707,
+ "t_push": 1796061708.3,
+ "jenkins_start": 1796061733.845,
+ "jenkins_build": 12,
+ "jenkins_end": 1796061765.572,
+ "jenkins_result": "SUCCESS",
+ "manifest_commit": 1796061764.0,
+ "manifest_sha": "c935c67c",
+ "pod_created": 1796061768.0,
+ "pod_ready": 1796061778.0,
+ "actuator_info_release": "m1",
+ "argocd_op_started": 1796061768.0,
+ "argocd_synced_revision": "c935c67c",
+ "seconds_since_push": {
+  "jenkins_start": 25.5,
+  "jenkins_end": 57.3,
+  "manifest_commit": 55.7,
+  "argocd_op_started": 59.7,
+  "pod_created": 59.7,
+  "pod_ready": 69.7
+ },
+ "segments_s": {
+  "push_to_jenkins_start": 25.5,
+  "pipeline_run": 31.7,
+  "manifest_commit_to_pod_created": 4.0,
+  "pod_created_to_ready": 10.0,
+  "src_push_to_ready_total": 69.7,
+  "manifest_commit_to_ready": 14.0
+ }
+}

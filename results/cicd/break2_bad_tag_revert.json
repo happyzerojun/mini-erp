@@ -1,0 +1,34 @@
+{
+ "good_tag": "ceb81977",
+ "bad_tag": "0000dead",
+ "seconds": {
+  "bad_push_to_ImagePull_status": 3.5,
+  "bad_push_to_argocd_degraded": null,
+  "revert_push_to_healthy": 4.7
+ },
+ "waiting_reason": "ContainerCreating",
+ "probe_during_bad_phase": {
+  "ok": 176,
+  "fail": 0
+ },
+ "probe_total": {
+  "ok": 192,
+  "fail": 0
+ },
+ "pods_at_90s": [
+  [
+   "0000dead",
+   "False",
+   "ImagePullBackOff"
+  ],
+  [
+   "ceb81977",
+   "True",
+   null
+  ]
+ ],
+ "argocd_at_90s": [
+  "Synced",
+  "Progressing"
+ ]
+}

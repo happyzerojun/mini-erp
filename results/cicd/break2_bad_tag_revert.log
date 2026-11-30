@@ -1,0 +1,8 @@
+03:42:51 정상 태그 ceb81977
+03:42:51 잘못된 태그 푸시
+03:42:55 새 파드 상태 ContainerCreating (푸시 후 3.5초)
+03:44:21 90초 시점 ArgoCD sync=Synced health=Progressing
+03:44:21 90초 시점 파드(이미지 태그, Ready): [('0000dead', 'False', 'ImagePullBackOff'), ('ceb81977', 'True', None)]
+03:44:21 이 구간 탐침 성공 176 실패 0
+03:44:22 git revert 푸시
+03:44:27 복구 완료: 이미지 ceb81977, 파드 1개 Healthy (revert 푸시 후 4.7초)

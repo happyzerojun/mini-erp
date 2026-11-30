@@ -1,0 +1,38 @@
+jenkins:
+  systemMessage: "mini-erp CI (로컬 실습)"
+  numExecutors: 2
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - { id: admin, password: "${JENKINS_ADMIN_PASSWORD}" }
+  authorizationStrategy:
+    globalMatrix:
+      entries:
+        - user: { name: admin, permissions: [Overall/Administer] }
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - usernamePassword:
+              scope: GLOBAL
+              id: gitea
+              username: ci-bot
+              password: "${GITEA_PASSWORD}"
+jobs:
+  - script: >
+      pipelineJob('mini-erp') {
+        properties { pipelineTriggers { triggers { genericTrigger { token('${BUILD_TOKEN}') } } } }
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote { url('http://gitea:3000/ci-bot/mini-erp.git'); credentials('gitea') }
+                branch('*/feat/cicd')
+              }
+            }
+            scriptPath('Jenkinsfile')
+            lightweight(false)
+          }
+        }
+      }

@@ -1,0 +1,19 @@
+build 19 NOT_BUILT 0.8 s
+Stage "Push" skipped due to earlier failure(s)
+Finished: NOT_BUILT
+build 20 FAILURE 92.9 s
+Report Summary
+Total: 5 (HIGH: 5, CRITICAL: 0)
+Total: 44 (HIGH: 34, CRITICAL: 10)
+Total: 4 (HIGH: 4, CRITICAL: 0)
+Stage "Push" skipped due to earlier failure(s)
+Finished: FAILURE
+build 21 FAILURE 88.4 s
+Report Summary
+Total: 5 (HIGH: 5, CRITICAL: 0)
+Total: 2 (HIGH: 0, CRITICAL: 2)
+Stage "Push" skipped due to earlier failure(s)
+Finished: FAILURE
+build 22 SUCCESS 35.0 s
+Report Summary
+Finished: SUCCESS

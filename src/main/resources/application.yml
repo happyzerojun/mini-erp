@@ -13,7 +13,7 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,prometheus,metrics
+        include: health,prometheus,metrics,info
   endpoint:
     health:
       probes:
@@ -26,3 +26,6 @@ management:
         http.server.requests: true
       slo:
         http.server.requests: 50ms,100ms,250ms,500ms,1s
+# 배포된 버전 확인용(/actuator/info). CI/CD 시간 측정에서 새 코드가 실제로 떴는지 본다.
+management.info.env.enabled: true
+info.app.release: g3
