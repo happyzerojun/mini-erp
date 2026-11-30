@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+*.db
+approval_inbox.jsonl
+.pytest_cache/

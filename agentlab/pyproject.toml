@@ -1,0 +1,13 @@
+[project]
+name = "agentlab"
+version = "0.1.0"
+description = "미니 ERP용 MCP 서버와 에이전트 루프 실습 (AI와 함께 작성)"
+requires-python = ">=3.10"
+dependencies = ["mcp>=1.2"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

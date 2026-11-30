@@ -1,0 +1,1 @@
+{"calls": 100, "p50_ms": 1.01, "p95_ms": 1.45, "max_ms": 5.93, "note": "stdio MCP 왕복, get_stock, 같은 맥 로컬, tests/test_mcp_stdio.py::test_latency 출력"}
