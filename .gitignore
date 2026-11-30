@@ -15,3 +15,5 @@ ha/results/*.done
 ha/results/all-rounds.log
 ha/results/watchdog.log
 ha/target/
+logs/
+obs/.env.local

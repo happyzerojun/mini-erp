@@ -1,0 +1,19 @@
+groups:
+  - name: mini-erp
+    rules:
+      # 5xx 비율이 5%를 넘는 상태가 30초 이어지면. 분모가 0이면 식이 비어 알림은 울리지 않는다.
+      - alert: ErpHighErrorRate
+        expr: |
+          (sum(rate(http_server_requests_seconds_count{application="mini-erp",status=~"5.."}[30s])) or vector(0))
+            / sum(rate(http_server_requests_seconds_count{application="mini-erp"}[30s])) > 0.05
+        for: 30s
+        labels: { severity: critical }
+        annotations:
+          summary: "mini-erp 5xx 비율 {{ $value | humanizePercentage }}"
+      # 커넥션 풀에서 기다리는 요청이 5개를 넘는 상태가 30초 이어지면.
+      - alert: ErpHikariPending
+        expr: max(hikaricp_connections_pending{application="mini-erp"}) > 5
+        for: 30s
+        labels: { severity: warning }
+        annotations:
+          summary: "Hikari 대기 커넥션 {{ $value }}"

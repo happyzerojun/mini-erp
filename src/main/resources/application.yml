@@ -1,4 +1,6 @@
 spring:
+  application:
+    name: mini-erp
   datasource:
     url: jdbc:h2:mem:erp;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=30000
     hikari:
@@ -57,3 +59,12 @@ management:
         http.server.requests: true
       slo:
         http.server.requests: 50ms,100ms,250ms,500ms,1s
+# 관측성 2단계: 파일 로그를 JSON(logstash 형식)으로 남긴다. traceId/spanId 는 MDC 에서 자동으로 들어간다.
+logging:
+  structured:
+    format:
+      file: logstash
+  file:
+    name: ${LOG_FILE:logs/mini-erp.json}
+  level:
+    kr.mini.erp: INFO

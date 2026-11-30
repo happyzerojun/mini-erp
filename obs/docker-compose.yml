@@ -1,0 +1,57 @@
+# 관측성 2단계 스택. 앱은 호스트에서 java -jar 로 띄우고(포트 18480), 나머지는 컨테이너로 올린다.
+# 비밀번호는 로컬 실습 값이다.
+name: erp-obs
+services:
+  db:
+    image: postgres:16
+    container_name: erp-obs-db
+    command: ["postgres", "-c", "shared_preload_libraries=pg_stat_statements", "-c", "pg_stat_statements.track=all",
+              "-c", "track_io_timing=on", "-c", "log_min_duration_statement=200"]
+    environment: { POSTGRES_DB: erp, POSTGRES_USER: erp, POSTGRES_PASSWORD: erp }
+    ports: ["127.0.0.1:15442:5432"]
+    volumes: ["obs-pg:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U erp -d erp"], interval: 3s, timeout: 3s, retries: 20 }
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    container_name: erp-obs-prom
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=2d", "--web.enable-lifecycle"]
+    ports: ["127.0.0.1:19090:9090"]
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/rules.yml:/etc/prometheus/rules.yml:ro
+    extra_hosts: ["host.docker.internal:host-gateway"]
+  alertmanager:
+    image: prom/alertmanager:v0.27.0
+    container_name: erp-obs-am
+    command: ["--config.file=/etc/alertmanager/alertmanager.yml"]
+    ports: ["127.0.0.1:19093:9093"]
+    volumes: ["./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+  loki:
+    image: grafana/loki:3.2.1
+    container_name: erp-obs-loki
+    command: ["-config.file=/etc/loki/loki.yml"]
+    ports: ["127.0.0.1:13100:3100"]
+    volumes: ["./loki/loki.yml:/etc/loki/loki.yml:ro", "obs-loki:/loki"]
+  promtail:
+    image: grafana/promtail:3.2.1
+    container_name: erp-obs-promtail
+    command: ["-config.file=/etc/promtail/promtail.yml"]
+    volumes:
+      - ./promtail/promtail.yml:/etc/promtail/promtail.yml:ro
+      - ../logs:/var/log/erp:ro
+      - obs-promtail:/tmp
+    depends_on: [loki]
+  grafana:
+    image: grafana/grafana:11.3.0
+    container_name: erp-obs-grafana
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+    ports: ["127.0.0.1:13000:3000"]
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on: [prometheus, loki]
+volumes: { obs-pg: {}, obs-loki: {}, obs-promtail: {} }
