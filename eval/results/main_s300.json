@@ -1,0 +1,231 @@
+{
+ "profile": "s300",
+ "n_answerable": 72,
+ "n_unanswerable": 30,
+ "runs": 3,
+ "modes": {
+  "bm25": {
+   "metrics": {
+    "recall@1": 0.5416666666666666,
+    "recall@3": 0.6805555555555556,
+    "recall@5": 0.6944444444444444,
+    "recall@10": 0.8055555555555556,
+    "mrr@10": 0.6210372574955909,
+    "doc_recall@5": 0.8333333333333334
+   },
+   "recall@5_by_type": {
+    "lexical": 0.8055555555555556,
+    "paraphrase": 0.5833333333333334
+   },
+   "ranks_identical_across_runs": true,
+   "latency_ms_per_run": [
+    {
+     "p50": 2,
+     "p95": 4,
+     "embed_p50": 0
+    },
+    {
+     "p50": 2,
+     "p95": 4,
+     "embed_p50": 0
+    },
+    {
+     "p50": 2,
+     "p95": 4,
+     "embed_p50": 0
+    }
+   ],
+   "missed_ids@5": [
+    "A01",
+    "A02",
+    "A04",
+    "A08",
+    "A11",
+    "A14",
+    "A20",
+    "A22",
+    "A23",
+    "B04",
+    "B06",
+    "B08",
+    "B15",
+    "B17",
+    "B19",
+    "B21",
+    "B23",
+    "C09",
+    "C21",
+    "C22",
+    "C23",
+    "C24"
+   ],
+   "refusal": {
+    "min_cosine": 0.823,
+    "min_coverage": 0.25,
+    "dev": {
+     "answer_rate": 0.9166666666666666,
+     "refusal_acc": 0.7333333333333333,
+     "overall": 0.8627450980392157,
+     "n": 51
+    },
+    "test": {
+     "answer_rate": 0.9166666666666666,
+     "refusal_acc": 0.6,
+     "overall": 0.8235294117647058,
+     "n": 51
+    },
+    "evidence_contains_gold_quote": 0.3472222222222222,
+    "evidence_contains_gold_quote_given_top1_chunk_hit": 0.6410256410256411,
+    "n_top1_chunk_hit": 39
+   }
+  },
+  "vector": {
+   "metrics": {
+    "recall@1": 0.4861111111111111,
+    "recall@3": 0.6111111111111112,
+    "recall@5": 0.6944444444444444,
+    "recall@10": 0.8055555555555556,
+    "mrr@10": 0.5756503527336861,
+    "doc_recall@5": 0.8055555555555556
+   },
+   "recall@5_by_type": {
+    "lexical": 0.7222222222222222,
+    "paraphrase": 0.6666666666666666
+   },
+   "ranks_identical_across_runs": true,
+   "latency_ms_per_run": [
+    {
+     "p50": 8,
+     "p95": 10,
+     "embed_p50": 5
+    },
+    {
+     "p50": 8,
+     "p95": 11,
+     "embed_p50": 5
+    },
+    {
+     "p50": 9,
+     "p95": 11,
+     "embed_p50": 5
+    }
+   ],
+   "missed_ids@5": [
+    "A01",
+    "A03",
+    "A04",
+    "A07",
+    "A08",
+    "A16",
+    "A20",
+    "A22",
+    "A23",
+    "B04",
+    "B12",
+    "B13",
+    "B19",
+    "B21",
+    "B23",
+    "C01",
+    "C05",
+    "C09",
+    "C10",
+    "C21",
+    "C22",
+    "C23"
+   ],
+   "refusal": {
+    "min_cosine": 0.853,
+    "min_coverage": 0.17,
+    "dev": {
+     "answer_rate": 0.8611111111111112,
+     "refusal_acc": 0.9333333333333333,
+     "overall": 0.8823529411764706,
+     "n": 51
+    },
+    "test": {
+     "answer_rate": 0.8888888888888888,
+     "refusal_acc": 0.9333333333333333,
+     "overall": 0.9019607843137255,
+     "n": 51
+    },
+    "evidence_contains_gold_quote": 0.3055555555555556,
+    "evidence_contains_gold_quote_given_top1_chunk_hit": 0.6285714285714286,
+    "n_top1_chunk_hit": 35
+   }
+  },
+  "hybrid": {
+   "metrics": {
+    "recall@1": 0.5694444444444444,
+    "recall@3": 0.6805555555555556,
+    "recall@5": 0.7222222222222222,
+    "recall@10": 0.8611111111111112,
+    "mrr@10": 0.6401730599647267,
+    "doc_recall@5": 0.8611111111111112
+   },
+   "recall@5_by_type": {
+    "lexical": 0.7777777777777778,
+    "paraphrase": 0.6666666666666666
+   },
+   "ranks_identical_across_runs": true,
+   "latency_ms_per_run": [
+    {
+     "p50": 10,
+     "p95": 13,
+     "embed_p50": 5
+    },
+    {
+     "p50": 10,
+     "p95": 12,
+     "embed_p50": 5
+    },
+    {
+     "p50": 10,
+     "p95": 13,
+     "embed_p50": 5
+    }
+   ],
+   "missed_ids@5": [
+    "A01",
+    "A03",
+    "A04",
+    "A08",
+    "A20",
+    "A22",
+    "A23",
+    "B04",
+    "B06",
+    "B12",
+    "B19",
+    "B21",
+    "B23",
+    "C01",
+    "C09",
+    "C10",
+    "C21",
+    "C22",
+    "C23",
+    "C24"
+   ],
+   "refusal": {
+    "min_cosine": 0.845,
+    "min_coverage": 0.22,
+    "dev": {
+     "answer_rate": 0.9444444444444444,
+     "refusal_acc": 0.8,
+     "overall": 0.9019607843137255,
+     "n": 51
+    },
+    "test": {
+     "answer_rate": 0.8888888888888888,
+     "refusal_acc": 0.9333333333333333,
+     "overall": 0.9019607843137255,
+     "n": 51
+    },
+    "evidence_contains_gold_quote": 0.3472222222222222,
+    "evidence_contains_gold_quote_given_top1_chunk_hit": 0.6097560975609756,
+    "n_top1_chunk_hit": 41
+   }
+  }
+ }
+}

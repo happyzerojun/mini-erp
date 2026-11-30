@@ -1,0 +1,102 @@
+{"id": "A01", "question": "재고 차감 락 실험에서 Oracle의 NOWAIT 옵션은 다른 세션이 행을 쥐고 있을 때 얼마 만에 어떻게 끝났나?", "answerable": true, "gold_doc": "main__README.md", "quote": "0.00초에 ORA-00054로 실패", "type": "lexical"}
+{"id": "A02", "question": "Oracle에서 처리량 시나리오를 돌렸을 때 낙관적 락 방식에서 끝내 실패로 처리된 요청은 대략 몇 건, 몇 퍼센트였나?", "answerable": true, "gold_doc": "main__README.md", "quote": "재시도 30회를 다 쓰고 포기한 요청이 약 650건(32%)이었다", "type": "paraphrase"}
+{"id": "A03", "question": "수불 이력 20만 건에서 인덱스 없이 PostgreSQL로 item_id 조회 300회를 하면 몇 ms가 걸렸나?", "answerable": true, "gold_doc": "bundle__README.md", "quote": "| item_id 조회 300회 | PostgreSQL | 58 ms | 2,777 ms |", "type": "lexical"}
+{"id": "A04", "question": "전표와 감사 로그를 고치거나 지우지 못하게 하는 규칙은 데이터베이스 수준에서 강제되나, 아니면 어느 계층에서만 막나?", "answerable": true, "gold_doc": "bundle__README.md", "quote": "감사 로그·전표의 INSERT 전용은 JPA 계층에서만 막는다", "type": "paraphrase"}
+{"id": "A05", "question": "Oracle용으로 바꾼 테스트 전용 테이블이 PostgreSQL에서 거부당했을 때 identity id 컬럼은 최종적으로 어떤 타입으로 고쳤나?", "answerable": true, "gold_doc": "feat_db-regression__README.md", "quote": "`id`를 `integer`로 바꿔 H2·PostgreSQL·Oracle 모두 통과했다", "type": "lexical"}
+{"id": "A06", "question": "Oracle에 INSERT 전용 트리거를 설치하자 테스트 14개가 전부 실패한 까닭은 무엇인가?", "answerable": true, "gold_doc": "feat_db-regression__README.md", "quote": "INSERT 전용 트리거가 ORA-20001로 막았기 때문이다", "type": "paraphrase"}
+{"id": "A07", "question": "맥북 회귀 시험에서 PostgreSQL 16.16 컨테이너로 테스트 14개를 돌리는 데 걸린 시간은?", "answerable": true, "gold_doc": "feat_db-regression__README.md", "quote": "| PostgreSQL 16.16(postgres:16 컨테이너) | 14개 통과 | 약 100초 |", "type": "lexical"}
+{"id": "A08", "question": "Oracle 마감 경합을 막으려고 기간 행을 FOR UPDATE로 읽게 한 대가로 생기는 직렬화의 비용은 측정되었나?", "answerable": true, "gold_doc": "oracle-support__README.md", "quote": "대신 같은 달 전표 입력이 기간 행 하나에서 직렬화되며, 그 비용은 측정하지 않았다", "type": "paraphrase"}
+{"id": "A09", "question": "Oracle에서 수불 테이블에 인덱스가 없을 때 조회는 실행계획상 어떤 순서로 처리되었나?", "answerable": true, "gold_doc": "oracle-support__README.md", "quote": "없을 때는 `TABLE ACCESS FULL` 뒤 `SORT ORDER BY STOPKEY`였다", "type": "paraphrase"}
+{"id": "A10", "question": "계약 테스트의 기준 OpenAPI 파일을 의도적으로 바꿀 때는 어떤 명령과 옵션으로 갱신하나?", "answerable": true, "gold_doc": "feat_test-automation__README.md", "quote": "mvn test -Dtest=OpenApiContractTest -Dcontract.update=true", "type": "lexical"}
+{"id": "A11", "question": "GitLab 파이프라인은 어떤 단계들이 어떤 순서로 실행되나?", "answerable": true, "gold_doc": "feat_test-automation__README.md", "quote": "GitLab CI는 build, unit, contract, integration(H2·PostgreSQL), load 순서로 돈다", "type": "paraphrase"}
+{"id": "A12", "question": "부하 시험 중 응답 시간 기준을 넘으면 k6는 어떤 종료 코드로 끝나서 CI를 실패시키나?", "answerable": true, "gold_doc": "feat_test-automation__results__test-automation.md", "quote": "k6가 종료 코드 99로 끝나 CI 단계가 실패한다", "type": "lexical"}
+{"id": "A13", "question": "Docker 최신 버전에서 Testcontainers가 컨테이너를 찾지 못했을 때 어떻게 해결했나?", "answerable": true, "gold_doc": "feat_test-automation__results__test-automation.md", "quote": "1.21.4로 올려 해결했다", "type": "paraphrase"}
+{"id": "A14", "question": "원장 11만 건에서 (item_id,id) 인덱스를 없애면 PER_ITEM 읽기는 약 몇 배 느려졌나?", "answerable": true, "gold_doc": "feat_batch-ci__README.md", "quote": "(약 166배, 원장 11만 건)", "type": "lexical"}
+{"id": "A15", "question": "월 마감 배치의 성능 수치는 어떤 실행 환경에서만 측정되었나?", "answerable": true, "gold_doc": "feat_batch-ci__README.md", "quote": "실측은 GitLab 공유 러너(2 vCPU, 8GB)에서만 했다", "type": "paraphrase"}
+{"id": "A16", "question": "월 마감 배치에서 원장 합이 음수인 품목을 스킵할 때 허용하는 최대 건수는 얼마인가?", "answerable": true, "gold_doc": "feat_batch-ci__docs__BATCH_DESIGN.md", "quote": "원장 합이 음수(데이터 깨짐)인 품목을 최대 100건까지 건너뛴다", "type": "lexical"}
+{"id": "A17", "question": "배치 처리 중 어떤 종류의 예외만 몇 번 다시 시도하도록 정했나?", "answerable": true, "gold_doc": "feat_batch-ci__docs__BATCH_DESIGN.md", "quote": "TransientDataAccessException(교착·타임아웃류)만 3회", "type": "paraphrase"}
+{"id": "A18", "question": "청크 크기 1000에서 5번째 청크의 7번째 항목이 실패하면 어느 범위까지 롤백되나?", "answerable": true, "gold_doc": "feat_batch-ci__docs__BATCH_DESIGN.md", "quote": "그 청크 1000건이 롤백되고 앞 4청크는 커밋된 상태로 남는다", "type": "lexical"}
+{"id": "A19", "question": "스냅샷을 저장할 때 DB 전용 병합 구문 대신 UPDATE 후 INSERT 방식을 택하면 어떤 이점이 있나?", "answerable": true, "gold_doc": "feat_batch-ci__docs__BATCH_DESIGN.md", "quote": "DB별 MERGE 문법에 의존하지 않는다", "type": "paraphrase"}
+{"id": "A20", "question": "Oracle 처리량 시나리오(재고 2000, 요청 2000)에서 낙관적 락으로 성공한 요청은 몇 건이었나?", "answerable": true, "gold_doc": "feat_batch-ci__results__concurrency-report-oracle.md", "quote": "OPTIMISTIC | 1348 | 0 | 652 | 652 | 652 | O | 20116 | 84287", "type": "lexical"}
+{"id": "A21", "question": "원장 11만 건에서 AGGREGATE 방식을 청크 100으로 읽었을 때 걸린 시간은 몇 ms인가?", "answerable": true, "gold_doc": "feat_batch-ci__results__gitlab-runner__batch-benchmark-10000x10.md", "quote": "| AGGREGATE | 있음 | 100 | 1915 | 10000 | 10000 |", "type": "lexical"}
+{"id": "A22", "question": "원장 101만 건에서 인덱스가 없는 조합을 재지 않은 이유는 무엇인가?", "answerable": true, "gold_doc": "feat_batch-ci__results__gitlab-runner__batch-benchmark-10000x100.md", "quote": "원장 1010000건 × 품목 10000개 풀스캔은 너무 오래 걸림", "type": "paraphrase"}
+{"id": "A23", "question": "Oracle에서 20만 건을 5,000건씩 적재할 때 인덱스가 있으면 몇 ms 걸렸나?", "answerable": true, "gold_doc": "feat_batch-ci__results__index-report-oracle.md", "quote": "| 200000건 적재(5,000건 배치) | 7572 ms | 6969 ms |", "type": "lexical"}
+{"id": "A24", "question": "Oracle에서 JDBC로 차감만 할 때 SELECT FOR UPDATE 후 UPDATE 방식의 세 번 측정값은 각각 얼마인가?", "answerable": true, "gold_doc": "feat_batch-ci__results__raw-lock-oracle.md", "quote": "[8207, 8723, 8166]", "type": "paraphrase"}
+{"id": "B01", "question": "kind 클러스터에 설치한 ArgoCD의 버전은 무엇인가?", "answerable": true, "gold_doc": "feat_gitops__docs__GITOPS.md", "quote": "kind 클러스터(erp-gitops)에 ArgoCD v3.6.3을 설치하고", "type": "lexical"}
+{"id": "B02", "question": "웹훅 없이 Git에 새 이미지 태그를 푸시하면 실제 배포에 반영되기까지 대략 얼마나 걸렸나?", "answerable": true, "gold_doc": "feat_gitops__docs__GITOPS.md", "quote": "푸시 후 2분 7초에 Deployment 이미지가 v2로 바뀌고 RollingUpdate 완료", "type": "paraphrase"}
+{"id": "B03", "question": "존재하지 않는 태그 v3-bad를 푸시했는데도 서비스가 끊기지 않은 이유는 무엇인가?", "answerable": true, "gold_doc": "feat_gitops__docs__GITOPS.md", "quote": "maxUnavailable 0이라 기존 v2 파드가 계속 응답했고", "type": "lexical"}
+{"id": "B04", "question": "누군가 수동으로 파드 수를 3개로 늘렸을 때 원래 값으로 얼마나 빨리 복구됐나?", "answerable": true, "gold_doc": "feat_gitops__docs__GITOPS.md", "quote": "25초 안에 replicas가 1로 돌아옴", "type": "paraphrase"}
+{"id": "B05", "question": "커넥션 풀 크기를 DB_POOL로 파드당 20으로 정한 이유는 무엇인가?", "answerable": true, "gold_doc": "feat_gitops__docs__K8S-OBSERVABILITY.md", "quote": "파드 수 x 풀이 Postgres `max_connections`(100)를 넘지 않게", "type": "lexical"}
+{"id": "B06", "question": "자바 앱이 뜨는 데 오래 걸리는데 헬스 점검을 세 종류로 나눈 까닭은 무엇인가?", "answerable": true, "gold_doc": "feat_gitops__docs__K8S-OBSERVABILITY.md", "quote": "JVM 기동이 30~80초라 liveness만 두면 기동 중에 죽인다", "type": "paraphrase"}
+{"id": "B07", "question": "수불 100만 건 환경에서 인덱스를 없애면 한 품목 조회 API 20회 평균이 몇 ms가 되었나?", "answerable": true, "gold_doc": "feat_gitops__docs__K8S-OBSERVABILITY.md", "quote": "143.5ms (Parallel Seq Scan) | 238ms", "type": "lexical"}
+{"id": "B08", "question": "복제본이 하나뿐일 때 파드를 강제로 지우면 서비스가 얼마나 끊겼나?", "answerable": true, "gold_doc": "feat_gitops__docs__K8S-OBSERVABILITY.md", "quote": "0.5초 간격 요청 40회 중 연속 32회 실패(연결 거부, 약 16초)", "type": "paraphrase"}
+{"id": "B09", "question": "Grafana 대시보드를 만들지 않고 Prometheus 쿼리만 쓴 이유는 무엇인가?", "answerable": true, "gold_doc": "feat_gitops__docs__K8S-OBSERVABILITY.md", "quote": "로컬 메모리가 3GB 한도라 Prometheus 쿼리만 사용", "type": "lexical"}
+{"id": "B10", "question": "Kafka 발행에 변경 데이터 캡처 방식 대신 DB 테이블 폴링 릴레이를 택한 이유는 무엇인가?", "answerable": true, "gold_doc": "feat_kafka-events__README.md", "quote": "CDC는 지연이 짧지만 커넥터 운영이 늘어난다", "type": "paraphrase"}
+{"id": "B11", "question": "Kafka 메시지 키를 itemId로 둔 이유는 무엇인가?", "answerable": true, "gold_doc": "feat_kafka-events__README.md", "quote": "같은 품목의 이벤트는 같은 파티션에서 순서대로 처리된다", "type": "lexical"}
+{"id": "B12", "question": "소비가 계속 실패하는 이벤트는 모두 몇 번 시도된 뒤 격리용 토픽으로 넘어가나?", "answerable": true, "gold_doc": "feat_kafka-events__README.md", "quote": "4번 시도(최초 1 + 재시도 3) 뒤 DLT", "type": "paraphrase"}
+{"id": "B13", "question": "릴레이와 소비자를 실행시키려면 어떤 환경변수를 true로 지정해야 하나?", "answerable": true, "gold_doc": "feat_kafka-events__README.md", "quote": "`ERP_KAFKA_ENABLED=true`일 때만 릴레이와 소비자가 뜬다", "type": "lexical"}
+{"id": "B14", "question": "재고와 회계를 서비스로 나눈 구성에서 서비스끼리는 어떤 방식들로 연결했나?", "answerable": true, "gold_doc": "feat_ha__README.md", "quote": "Kafka 이벤트·사가 보상·게이트웨이 타임아웃과 서킷브레이커로 연결한 구성", "type": "paraphrase"}
+{"id": "B15", "question": "Oracle에서 재고 처리량 시나리오를 낙관적 락으로 돌렸을 때 재시도를 포기한 요청은 몇 건이었나?", "answerable": true, "gold_doc": "feat_ha__README.md", "quote": "재시도 30회를 다 쓰고 포기한 요청이 약 650건(32%)이었다", "type": "lexical"}
+{"id": "B16", "question": "outboxPending이 계속 늘어날 때 브로커가 복구되면 쌓인 이벤트는 어떻게 처리되나?", "answerable": true, "gold_doc": "feat_ha__docs__RUNBOOK.md", "quote": "브로커가 복구되면 릴레이가 쌓인 것부터 순서대로 보낸다", "type": "lexical"}
+{"id": "B17", "question": "이벤트 소비가 밀릴 때 환경변수로 병렬도를 올리려면 어떻게 하나?", "answerable": true, "gold_doc": "feat_ha__docs__RUNBOOK.md", "quote": "소비자 스레드를 늘린다(`KAFKA_CONCURRENCY`, 파티션 수 이하)", "type": "paraphrase"}
+{"id": "B18", "question": "DLT 토픽에 쌓인 메시지는 어떻게 다시 처리하나?", "answerable": true, "gold_doc": "feat_ha__docs__RUNBOOK.md", "quote": "원인을 고친 뒤 수동으로 다시 넣는다. 재처리 도구는 없다.", "type": "lexical"}
+{"id": "B19", "question": "이미 마감한 달을 다시 여는 기능이 있나?", "answerable": true, "gold_doc": "bundle__docs__RUNBOOK.md", "quote": "이 프로젝트에는 마감 해제가 없다(의도)", "type": "paraphrase"}
+{"id": "B20", "question": "앱 배포를 이전 버전으로 되돌릴 때 docker compose에서는 무엇을 바꾸나?", "answerable": true, "gold_doc": "bundle__docs__RUNBOOK.md", "quote": "이전 이미지 태그로 재기동: `docker compose up -d app` 전에 `image:` 태그를 직전 버전으로 고정", "type": "lexical"}
+{"id": "B21", "question": "브로커가 꺼진 채로 출고 500건을 처리하면 업무 트랜잭션은 어떻게 되나?", "answerable": true, "gold_doc": "feat_ha__results__kafka-experiments.md", "quote": "브로커가 죽어 있어도 출고 500건은 모두 성공했고", "type": "paraphrase"}
+{"id": "B22", "question": "소비자 스레드를 3개로 늘렸을 때 이벤트 지연 p50은 어느 범위로 안정됐나?", "answerable": true, "gold_doc": "feat_ha__results__kafka-experiments.md", "quote": "3개로 늘리면 p50이 149~247ms로 안정됐다", "type": "lexical"}
+{"id": "B23", "question": "출고 9000건을 처리하는 도중 브로커를 재시작했을 때 소비자가 걸러낸 중복 이벤트는 몇 건이었나?", "answerable": true, "gold_doc": "feat_ha__results__kafka-experiments.md", "quote": "소비자가 걸러낸 중복 이벤트는 0건이었다", "type": "paraphrase"}
+{"id": "B24", "question": "Oracle에서 ID 생성용 시퀀스의 캐시를 끄고 16,000건을 넣으면 걸린 시간은?", "answerable": true, "gold_doc": "feat_gitops__README.md", "quote": "SEQUENCE NOCACHE 15.0초·10.9초", "type": "paraphrase"}
+{"id": "C01", "question": "게이트웨이의 회계 경로에는 어떤 장애 대비 장치를 걸었나?", "answerable": true, "gold_doc": "feat_ha__msa__README.md", "quote": "회계 경로에는 타임아웃 1초와 서킷브레이커를 건다", "type": "lexical"}
+{"id": "C02", "question": "보상 처리에서 같은 알림이 세 번 모두 반영되던 버그는 어떤 방법으로 해결했나?", "answerable": true, "gold_doc": "feat_ha__msa__README.md", "quote": "`saveAndFlush`로 바꿔 해결했다", "type": "paraphrase"}
+{"id": "C03", "question": "마감 거절이 났을 때 입고 쪽은 되돌리지 않기로 한 까닭은 무엇인가?", "answerable": true, "gold_doc": "feat_ha__msa__README.md", "quote": "입고 취소는 재고가 이미 출고된 경우를 다뤄야 해서 이번 범위에서 뺐다", "type": "paraphrase"}
+{"id": "C04", "question": "주 DB를 SIGKILL로 끈 실험에서 마지막 오류 이후 첫 정상 주문까지 걸린 시간은 kill 기준으로 얼마였나?", "answerable": true, "gold_doc": "feat_ha__ha__README.md", "quote": "마지막 오류 뒤 첫 정상 주문까지 kill 기준 4.7~5.8초가 걸렸다", "type": "lexical"}
+{"id": "C05", "question": "복제본을 새 주로 올릴지 판단하는 감시기는 얼마 간격으로 확인하고 어떤 조건에서 승격하나?", "answerable": true, "gold_doc": "feat_ha__ha__README.md", "quote": "1초마다 `pg_isready`, 3회 연속 실패 시 `pg_promote`", "type": "paraphrase"}
+{"id": "C06", "question": "연결 풀 대기 시간을 1초로 줄이자 주문 오류 건수는 어떻게 달라졌나?", "answerable": true, "gold_doc": "feat_ha__ha__README.md", "quote": "오류 건수만 늘었다(17~33건 → 48~50건)", "type": "lexical"}
+{"id": "C07", "question": "RDS 비밀번호를 Secrets Manager가 관리하도록 한 이유는 무엇인가?", "answerable": true, "gold_doc": "feat_ha__infra__README.md", "quote": "비밀번호가 코드와 상태 파일에 들어가지 않는다", "type": "lexical"}
+{"id": "C08", "question": "ALB·RDS·Fargate 같은 과금 대상 구성을 apply하지 않고 plan만 한 이유는?", "answerable": true, "gold_doc": "feat_ha__infra__README.md", "quote": "LocalStack 무료판은 RDS·ECS·ALB를 지원하지 않는다", "type": "paraphrase"}
+{"id": "C09", "question": "이벤트 큐에서 처리에 반복해서 실패한 메시지는 어떻게 처리되도록 구성했나?", "answerable": true, "gold_doc": "feat_ha__infra__README.md", "quote": "SQS 이벤트 큐 + DLQ(3번 실패 시 이동)", "type": "paraphrase"}
+{"id": "C10", "question": "인증을 고친 뒤 액세스 토큰 유효 시간과 리프레시 토큰 방식은 어떻게 되나?", "answerable": true, "gold_doc": "feat_security__security__README.md", "quote": "JWT 액세스(15분) + 일회용 리프레시 토큰", "type": "lexical"}
+{"id": "C11", "question": "같은 리프레시 토큰으로 동시에 요청이 들어와도 한 요청만 성공하도록 어떻게 판정하는가?", "answerable": true, "gold_doc": "feat_security__security__README.md", "quote": "회전은 `update ... set status='ROTATED' where id=? and status='ACTIVE'`의 영향 행 수로 판정한다", "type": "paraphrase"}
+{"id": "C12", "question": "Trivy에서 예외로 남긴 CVE 2건은 어느 버전으로 올려야만 수정되는가?", "answerable": true, "gold_doc": "feat_security__security__README.md", "quote": "수정판이 Spring Framework 7.0.9뿐이다(Boot 4 메이저 업그레이드)", "type": "lexical"}
+{"id": "C13", "question": "회계 서비스를 재기동한 뒤 전표를 따라잡는 데 38~41초나 걸린 까닭은 무엇인가?", "answerable": true, "gold_doc": "feat_ha__results__msa-experiments.md", "quote": "새 인스턴스가 떠도 세션 타임아웃(기본 45초)이 지나야 파티션을 받는다", "type": "paraphrase"}
+{"id": "C14", "question": "게이트웨이 회계 경로 서킷브레이커의 윈도 크기, 최소 호출 수, 실패율 기준은 어떻게 설정했나?", "answerable": true, "gold_doc": "feat_ha__results__msa-experiments.md", "quote": "윈도 10건, 최소 5건, 실패율 50%, 열린 뒤 10초", "type": "lexical"}
+{"id": "C15", "question": "사가 보상 방식에서 출고 요청자가 감수해야 하는 대가는 무엇인가?", "answerable": true, "gold_doc": "feat_ha__results__msa-experiments.md", "quote": "사용자에게는 \"성공했다가 취소되는\" 구간이 보인다", "type": "paraphrase"}
+{"id": "C16", "question": "다른 사람이 상태 잠금을 잡고 있을 때 plan이 거부되기까지 걸린 시간은 얼마였나?", "answerable": true, "gold_doc": "feat_ha__results__terraform-experiments.md", "quote": "`Error acquiring the state lock`으로 0.7~0.9초 만에 거부됐다", "type": "lexical"}
+{"id": "C17", "question": "prod 구성의 plan이 실제 AWS를 호출하지 않았다는 것은 어떻게 확인했나?", "answerable": true, "gold_doc": "feat_ha__results__terraform-experiments.md", "quote": "네트워크가 없어도 plan이 성공했으므로(종료 코드 0) 실제 AWS 호출이 없다는 근거가 된다", "type": "paraphrase"}
+{"id": "C18", "question": "network 모듈에서 DB 보안 그룹에 0.0.0.0/0 인바운드를 일부러 넣었을 때 테스트 결과는 어땠나?", "answerable": true, "gold_doc": "feat_ha__results__terraform-experiments.md", "quote": "network 모듈에서 DB 보안 그룹에 `0.0.0.0/0` 인바운드를 일부러 넣었더니 테스트 5개 중 1개가 실패했다", "type": "lexical"}
+{"id": "C19", "question": "핫로우 시험에서 낙관적 락 방식의 rps 중앙값은 얼마였나?", "answerable": true, "gold_doc": "measure-mac__results__mac__README.md", "quote": "조건부 UPDATE 중앙값 633 rps, 비관적 락 623 rps, 낙관적 락 353 rps", "type": "lexical"}
+{"id": "C20", "question": "같은 시험을 맥에서 다시 재기로 한 이유는 무엇인가?", "answerable": true, "gold_doc": "measure-mac__results__mac__README.md", "quote": "윈도우 PC는 호스트 CPU가 자주 100%라 수치가 흔들려서", "type": "paraphrase"}
+{"id": "C21", "question": "혼합 시나리오 부하는 동시 사용자 수, 지속 시간, 요청 종류 비율을 어떻게 잡았나?", "answerable": true, "gold_doc": "measure-mac__results__mac__README.md", "quote": "mixed: 30 VU, 60초, 조회 70% 출고 20% 입고 10%", "type": "paraphrase"}
+{"id": "C22", "question": "파드 하나에 풀 40으로 구성한 cpu1-pool40x1의 첫 회차에서 최대 응답 시간은 몇 ms였나?", "answerable": true, "gold_doc": "measure-mac__results__mac__summary.md", "quote": "cpu1-pool40x1-run1 | 347.7 | 57.1 | 181.5 | 292.5 | 1335.3", "type": "lexical"}
+{"id": "C23", "question": "한 품목에만 낙관적 락으로 출고한 시험의 3회차 실패율은 얼마였나?", "answerable": true, "gold_doc": "measure-mac__results__mac__summary.md", "quote": "hot-OPTIMISTIC-run3 | 353.3 | 84.7 | 266.8 | 330.3 | 740.9 | 0.0306", "type": "paraphrase"}
+{"id": "C24", "question": "풀 10에 파드 2개로 구성한 cpu1-pool10x2의 rps 중앙값은 얼마였나?", "answerable": true, "gold_doc": "measure-mac__results__mac__medians.md", "quote": "cpu1-pool10x2 | 1001 / 846 / 1060 | 1001 | 98 / 49 / 57 | 57", "type": "lexical"}
+{"id": "U01", "question": "MongoDB로 수불 이력을 옮겼을 때 조회 속도는 얼마나 달라졌나?", "answerable": false}
+{"id": "U02", "question": "Elasticsearch 클러스터의 샤드 개수는 몇 개로 정했나?", "answerable": false}
+{"id": "U03", "question": "Istio 서비스 메시의 mTLS 설정은 어떻게 했나?", "answerable": false}
+{"id": "U04", "question": "Jenkins 파이프라인에서 빌드 한 번에 걸리는 시간은 얼마인가?", "answerable": false}
+{"id": "U05", "question": "GraphQL 스키마에서 주문 조회 쿼리는 어떻게 정의했나?", "answerable": false}
+{"id": "U06", "question": "카나리 배포에서 트래픽을 몇 퍼센트부터 넘겼나?", "answerable": false}
+{"id": "U07", "question": "HashiCorp Vault로 DB 비밀번호를 어떻게 회전시키나?", "answerable": false}
+{"id": "U08", "question": "RabbitMQ 큐의 메시지 TTL은 몇 초로 설정했나?", "answerable": false}
+{"id": "U09", "question": "Datadog 대시보드에서 알림 임계값을 얼마로 잡았나?", "answerable": false}
+{"id": "U10", "question": "gRPC 호출의 타임아웃은 몇 밀리초인가?", "answerable": false}
+{"id": "U11", "question": "Kotlin으로 다시 작성한 모듈은 어떤 것들인가?", "answerable": false}
+{"id": "U12", "question": "MySQL 8로 바꿨을 때 데드락 발생 횟수는 몇 건이었나?", "answerable": false}
+{"id": "U13", "question": "JMeter 테스트 계획에서 스레드 수를 몇 개로 설정했나?", "answerable": false}
+{"id": "U14", "question": "Cassandra에 이벤트 로그를 저장할 때 복제 계수는 얼마인가?", "answerable": false}
+{"id": "U15", "question": "사용자 로그인에 OAuth 소셜 로그인을 붙인 방법은 무엇인가?", "answerable": false}
+{"id": "U16", "question": "Kafka 컨슈머 그룹 리밸런싱이 일어나는 데 걸린 시간은 몇 초였나?", "answerable": false, "hard": true}
+{"id": "U17", "question": "PgBouncer의 풀 모드는 무엇으로 설정했나?", "answerable": false, "hard": true}
+{"id": "U18", "question": "Liquibase 변경 이력 테이블의 이름은 무엇인가?", "answerable": false, "hard": true}
+{"id": "U19", "question": "SonarQube 품질 게이트에서 막은 기준은 무엇인가?", "answerable": false, "hard": true}
+{"id": "U20", "question": "Loki로 수집한 로그의 보관 기간은 며칠인가?", "answerable": false, "hard": true}
+{"id": "U21", "question": "Jaeger 추적에서 주문 요청의 평균 스팬 수는 몇 개였나?", "answerable": false, "hard": true}
+{"id": "U22", "question": "Patroni 장애 조치에서 리더가 바뀌기까지 몇 초가 걸렸나?", "answerable": false, "hard": true}
+{"id": "U23", "question": "장애 복구 목표 시간(RTO)은 몇 분으로 정했나?", "answerable": false, "hard": true}
+{"id": "U24", "question": "Helm 차트의 values 파일은 환경별로 어떻게 나눴나?", "answerable": false, "hard": true}
+{"id": "U25", "question": "CSRF 토큰 검증은 어느 필터에서 처리하나?", "answerable": false, "hard": true}
+{"id": "U26", "question": "Cosign으로 이미지 서명을 검증하는 단계는 파이프라인 어디에 있나?", "answerable": false, "hard": true}
+{"id": "U27", "question": "OpenTelemetry 에이전트의 샘플링 비율은 얼마인가?", "answerable": false, "hard": true}
+{"id": "U28", "question": "Saga 패턴에서 보상 트랜잭션은 어떤 순서로 실행되나?", "answerable": false, "hard": true}
+{"id": "U29", "question": "Resilience4j 서킷 브레이커의 실패율 임계값은 몇 퍼센트인가?", "answerable": false, "hard": true}
+{"id": "U30", "question": "Redis Sentinel 구성에서 장애 감지에 걸린 시간은 얼마인가?", "answerable": false, "hard": true}

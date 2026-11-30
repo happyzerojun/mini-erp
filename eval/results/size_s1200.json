@@ -1,0 +1,127 @@
+{
+ "profile": "s1200",
+ "n_answerable": 72,
+ "n_unanswerable": 30,
+ "runs": 1,
+ "modes": {
+  "bm25": {
+   "metrics": {
+    "recall@1": 0.625,
+    "recall@3": 0.8055555555555556,
+    "recall@5": 0.8333333333333334,
+    "recall@10": 0.875,
+    "mrr@10": 0.714021164021164,
+    "doc_recall@5": 0.875
+   },
+   "recall@5_by_type": {
+    "lexical": 0.8888888888888888,
+    "paraphrase": 0.7777777777777778
+   },
+   "ranks_identical_across_runs": true,
+   "latency_ms_per_run": [
+    {
+     "p50": 2,
+     "p95": 4,
+     "embed_p50": 0
+    }
+   ],
+   "missed_ids@5": [
+    "A04",
+    "A20",
+    "A23",
+    "A24",
+    "B06",
+    "B07",
+    "B08",
+    "B17",
+    "C09",
+    "C21",
+    "C22",
+    "C23"
+   ]
+  },
+  "vector": {
+   "metrics": {
+    "recall@1": 0.4305555555555556,
+    "recall@3": 0.6388888888888888,
+    "recall@5": 0.7222222222222222,
+    "recall@10": 0.7916666666666666,
+    "mrr@10": 0.5561067019400352,
+    "doc_recall@5": 0.8194444444444444
+   },
+   "recall@5_by_type": {
+    "lexical": 0.8333333333333334,
+    "paraphrase": 0.6111111111111112
+   },
+   "ranks_identical_across_runs": true,
+   "latency_ms_per_run": [
+    {
+     "p50": 10,
+     "p95": 12,
+     "embed_p50": 5
+    }
+   ],
+   "missed_ids@5": [
+    "A03",
+    "A04",
+    "A08",
+    "A11",
+    "A20",
+    "A23",
+    "B04",
+    "B06",
+    "B08",
+    "B12",
+    "B13",
+    "B19",
+    "B23",
+    "C05",
+    "C09",
+    "C14",
+    "C20",
+    "C21",
+    "C22",
+    "C23"
+   ]
+  },
+  "hybrid": {
+   "metrics": {
+    "recall@1": 0.5138888888888888,
+    "recall@3": 0.7222222222222222,
+    "recall@5": 0.7916666666666666,
+    "recall@10": 0.8888888888888888,
+    "mrr@10": 0.6342702821869488,
+    "doc_recall@5": 0.8611111111111112
+   },
+   "recall@5_by_type": {
+    "lexical": 0.8888888888888888,
+    "paraphrase": 0.6944444444444444
+   },
+   "ranks_identical_across_runs": true,
+   "latency_ms_per_run": [
+    {
+     "p50": 11,
+     "p95": 15,
+     "embed_p50": 5
+    }
+   ],
+   "missed_ids@5": [
+    "A03",
+    "A04",
+    "A11",
+    "A20",
+    "A23",
+    "A24",
+    "B06",
+    "B08",
+    "B12",
+    "B17",
+    "C05",
+    "C09",
+    "C21",
+    "C22",
+    "C23"
+   ]
+  }
+ }
+}

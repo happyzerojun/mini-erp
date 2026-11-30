@@ -1,0 +1,26 @@
+server:
+  port: 8090
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:55442/rag
+    username: rag
+    password: rag
+  sql:
+    init:
+      mode: always
+rag:
+  corpus-dir: corpus
+  embedding:
+    name: multilingual-e5-small
+    model-dir: models/e5-small
+    dim: 384
+    max-tokens: 512
+    batch-size: 16
+    query-prefix: "query: "
+    passage-prefix: "passage: "
+  bm25: { k1: 1.2, b: 0.75 }
+  rrf-k: 60
+  candidates: 50
+  strict-model-check: true
+  hnsw: { m: 16, ef-construction: 64, ef-search: 100 }
+  ask: { min-cosine: 0.0, min-coverage: 0.0 }

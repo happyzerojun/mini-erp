@@ -1,0 +1,205 @@
+{
+ "profile": "s300",
+ "rows": [
+  {
+   "m": 4,
+   "ef_construction": 8,
+   "ef_search": 5,
+   "build_ms": 29,
+   "ann_recall@10_vs_exact": 0.1647,
+   "question_recall@5": 0.2083,
+   "p50_ms": 8,
+   "p95_ms": 10
+  },
+  {
+   "m": 4,
+   "ef_construction": 8,
+   "ef_search": 10,
+   "build_ms": 29,
+   "ann_recall@10_vs_exact": 0.2441,
+   "question_recall@5": 0.2639,
+   "p50_ms": 8,
+   "p95_ms": 11
+  },
+  {
+   "m": 4,
+   "ef_construction": 8,
+   "ef_search": 20,
+   "build_ms": 29,
+   "ann_recall@10_vs_exact": 0.2686,
+   "question_recall@5": 0.2639,
+   "p50_ms": 8,
+   "p95_ms": 10
+  },
+  {
+   "m": 4,
+   "ef_construction": 8,
+   "ef_search": 40,
+   "build_ms": 29,
+   "ann_recall@10_vs_exact": 0.3392,
+   "question_recall@5": 0.2917,
+   "p50_ms": 8,
+   "p95_ms": 11
+  },
+  {
+   "m": 4,
+   "ef_construction": 8,
+   "ef_search": 100,
+   "build_ms": 29,
+   "ann_recall@10_vs_exact": 1.0,
+   "question_recall@5": 0.6944,
+   "p50_ms": 9,
+   "p95_ms": 11
+  },
+  {
+   "m": 8,
+   "ef_construction": 32,
+   "ef_search": 5,
+   "build_ms": 43,
+   "ann_recall@10_vs_exact": 0.5735,
+   "question_recall@5": 0.5139,
+   "p50_ms": 8,
+   "p95_ms": 10
+  },
+  {
+   "m": 8,
+   "ef_construction": 32,
+   "ef_search": 10,
+   "build_ms": 43,
+   "ann_recall@10_vs_exact": 0.8059,
+   "question_recall@5": 0.5833,
+   "p50_ms": 8,
+   "p95_ms": 11
+  },
+  {
+   "m": 8,
+   "ef_construction": 32,
+   "ef_search": 20,
+   "build_ms": 43,
+   "ann_recall@10_vs_exact": 0.8892,
+   "question_recall@5": 0.6528,
+   "p50_ms": 8,
+   "p95_ms": 10
+  },
+  {
+   "m": 8,
+   "ef_construction": 32,
+   "ef_search": 40,
+   "build_ms": 43,
+   "ann_recall@10_vs_exact": 0.9304,
+   "question_recall@5": 0.6944,
+   "p50_ms": 8,
+   "p95_ms": 11
+  },
+  {
+   "m": 8,
+   "ef_construction": 32,
+   "ef_search": 100,
+   "build_ms": 43,
+   "ann_recall@10_vs_exact": 0.948,
+   "question_recall@5": 0.6944,
+   "p50_ms": 8,
+   "p95_ms": 11
+  },
+  {
+   "m": 16,
+   "ef_construction": 64,
+   "ef_search": 5,
+   "build_ms": 164,
+   "ann_recall@10_vs_exact": 0.6137,
+   "question_recall@5": 0.5972,
+   "p50_ms": 8,
+   "p95_ms": 10
+  },
+  {
+   "m": 16,
+   "ef_construction": 64,
+   "ef_search": 10,
+   "build_ms": 164,
+   "ann_recall@10_vs_exact": 0.8667,
+   "question_recall@5": 0.6111,
+   "p50_ms": 8,
+   "p95_ms": 11
+  },
+  {
+   "m": 16,
+   "ef_construction": 64,
+   "ef_search": 20,
+   "build_ms": 164,
+   "ann_recall@10_vs_exact": 0.9098,
+   "question_recall@5": 0.6667,
+   "p50_ms": 8,
+   "p95_ms": 10
+  },
+  {
+   "m": 16,
+   "ef_construction": 64,
+   "ef_search": 40,
+   "build_ms": 164,
+   "ann_recall@10_vs_exact": 0.9412,
+   "question_recall@5": 0.6944,
+   "p50_ms": 9,
+   "p95_ms": 11
+  },
+  {
+   "m": 16,
+   "ef_construction": 64,
+   "ef_search": 100,
+   "build_ms": 164,
+   "ann_recall@10_vs_exact": 1.0,
+   "question_recall@5": 0.6944,
+   "p50_ms": 8,
+   "p95_ms": 12
+  },
+  {
+   "m": 32,
+   "ef_construction": 128,
+   "ef_search": 5,
+   "build_ms": 177,
+   "ann_recall@10_vs_exact": 0.648,
+   "question_recall@5": 0.625,
+   "p50_ms": 8,
+   "p95_ms": 11
+  },
+  {
+   "m": 32,
+   "ef_construction": 128,
+   "ef_search": 10,
+   "build_ms": 177,
+   "ann_recall@10_vs_exact": 0.9304,
+   "question_recall@5": 0.6667,
+   "p50_ms": 8,
+   "p95_ms": 11
+  },
+  {
+   "m": 32,
+   "ef_construction": 128,
+   "ef_search": 20,
+   "build_ms": 177,
+   "ann_recall@10_vs_exact": 0.9392,
+   "question_recall@5": 0.6944,
+   "p50_ms": 8,
+   "p95_ms": 11
+  },
+  {
+   "m": 32,
+   "ef_construction": 128,
+   "ef_search": 40,
+   "build_ms": 177,
+   "ann_recall@10_vs_exact": 1.0,
+   "question_recall@5": 0.6944,
+   "p50_ms": 8,
+   "p95_ms": 11
+  },
+  {
+   "m": 32,
+   "ef_construction": 128,
+   "ef_search": 100,
+   "build_ms": 177,
+   "ann_recall@10_vs_exact": 1.0,
+   "question_recall@5": 0.6944,
+   "p50_ms": 8,
+   "p95_ms": 10
+  }
+ ]
+}
