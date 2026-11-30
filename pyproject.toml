@@ -14,3 +14,10 @@ markers = ["integration: 실제 MongoDB 가 필요하다", "kafka: 실제 Kafka 
 
 [tool.ruff]
 line-length = 130
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "E702"]   # 한 줄 길이와 세미콜론 한 줄 문장은 스크립트·테스트에서 허용한다
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["E402"]   # 스크립트는 sys.path 를 고친 뒤 import 한다
