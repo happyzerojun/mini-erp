@@ -1,0 +1,3 @@
+http://vulnlab-fixed:8080/api/login (POST)  # /usr/local/bin/sqlmap -u http://vulnlab-fixed:8080/api/login --data={\"username\":\"alice\",\"password\":\"x\"} "--headers=Content-Type: application/json" -p username,password --batch --level=3 --risk=2 --dbms=H2 --ignore-code=401 --output-dir=/out --flush-session
+
+{"username":"alice","password":"x"}

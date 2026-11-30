@@ -1,0 +1,135 @@
+{
+ "vuln": {
+  "app_libs": {
+   "MEDIUM": 32,
+   "LOW": 14,
+   "HIGH": 29,
+   "CRITICAL": 10
+  },
+  "os_pkgs": {
+   "MEDIUM": 116,
+   "LOW": 15
+  },
+  "app_total": 85,
+  "app_with_fix_available": 85,
+  "app_critical": [
+   [
+    "org.apache.tomcat.embed:tomcat-embed-core",
+    "10.1.34",
+    "CVE-2025-24813",
+    "11.0.3, 10.1.35, 9.0.99"
+   ],
+   [
+    "org.apache.tomcat.embed:tomcat-embed-core",
+    "10.1.34",
+    "CVE-2026-41293",
+    "9.0.118, 10.1.55, 11.0.22"
+   ],
+   [
+    "org.apache.tomcat.embed:tomcat-embed-core",
+    "10.1.34",
+    "CVE-2026-43512",
+    "9.0.118, 10.1.55, 11.0.22"
+   ],
+   [
+    "org.apache.tomcat.embed:tomcat-embed-core",
+    "10.1.34",
+    "CVE-2026-43515",
+    "9.0.118, 10.1.55, 11.0.22"
+   ],
+   [
+    "org.apache.tomcat.embed:tomcat-embed-core",
+    "10.1.34",
+    "CVE-2026-55276",
+    "11.0.23, 10.1.56, 9.0.119"
+   ],
+   [
+    "org.apache.tomcat.embed:tomcat-embed-core",
+    "10.1.34",
+    "CVE-2026-65182",
+    "11.0.25, 10.1.58, 9.0.121"
+   ],
+   [
+    "org.apache.tomcat.embed:tomcat-embed-core",
+    "10.1.34",
+    "CVE-2026-65905",
+    "11.0.25, 10.1.58, 9.0.121"
+   ],
+   [
+    "org.apache.tomcat.embed:tomcat-embed-core",
+    "10.1.34",
+    "CVE-2026-68525",
+    "11.0.25, 10.1.58, 9.0.121"
+   ],
+   [
+    "org.springframework:spring-webmvc",
+    "6.2.1",
+    "CVE-2026-47884",
+    "7.0.9"
+   ],
+   [
+    "org.springframework:spring-webmvc",
+    "6.2.1",
+    "CVE-2026-47890",
+    "7.0.9"
+   ]
+  ]
+ },
+ "fixed": {
+  "app_libs": {
+   "HIGH": 6,
+   "MEDIUM": 9,
+   "CRITICAL": 7
+  },
+  "os_pkgs": {
+   "MEDIUM": 116,
+   "LOW": 15
+  },
+  "app_total": 22,
+  "app_with_fix_available": 22,
+  "app_critical": [
+   [
+    "org.apache.tomcat.embed:tomcat-embed-core",
+    "10.1.55",
+    "CVE-2026-55276",
+    "11.0.23, 10.1.56, 9.0.119"
+   ],
+   [
+    "org.apache.tomcat.embed:tomcat-embed-core",
+    "10.1.55",
+    "CVE-2026-65182",
+    "11.0.25, 10.1.58, 9.0.121"
+   ],
+   [
+    "org.apache.tomcat.embed:tomcat-embed-core",
+    "10.1.55",
+    "CVE-2026-65637",
+    "11.0.25, 10.1.59, 9.0.121"
+   ],
+   [
+    "org.apache.tomcat.embed:tomcat-embed-core",
+    "10.1.55",
+    "CVE-2026-65905",
+    "11.0.25, 10.1.58, 9.0.121"
+   ],
+   [
+    "org.apache.tomcat.embed:tomcat-embed-core",
+    "10.1.55",
+    "CVE-2026-68525",
+    "11.0.25, 10.1.58, 9.0.121"
+   ],
+   [
+    "org.springframework:spring-webmvc",
+    "6.2.19",
+    "CVE-2026-47884",
+    "7.0.9"
+   ],
+   [
+    "org.springframework:spring-webmvc",
+    "6.2.19",
+    "CVE-2026-47890",
+    "7.0.9"
+   ]
+  ]
+ }
+}

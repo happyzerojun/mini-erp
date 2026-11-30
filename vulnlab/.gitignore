@@ -1,0 +1,6 @@
+build/
+target/
+results/*.tmp
+results/trivy_*.json
+!results/trivy_summary.json
+results/sqlmap/**/session.sqlite

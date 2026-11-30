@@ -1,0 +1,15 @@
+server:
+  port: 8080
+  error:
+    include-stacktrace: never
+spring:
+  datasource:
+    url: jdbc:h2:mem:lab;DB_CLOSE_DELAY=-1
+  main:
+    banner-mode: off
+lab:
+  # naive-sanitize: 취약 프로파일에서 "블랙리스트 필터" 수정을 흉내 낸다(망가뜨리기 1). headers/escape: 하드닝 프로파일의 방어를 끈다(망가뜨리기 2).
+  naive-sanitize: false
+  headers: true
+  escape: true
+  jwt-secret: ${LAB_JWT_SECRET:}

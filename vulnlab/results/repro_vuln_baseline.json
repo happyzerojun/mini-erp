@@ -1,0 +1,86 @@
+[
+ {
+  "id": "V1a",
+  "name": "SQL 인젝션 UNION(search): 사용자명 추출",
+  "result": "ATTACK_SUCCEEDED",
+  "evidence": "status=200 body=[{\"ID\":1,\"NAME\":\"admin\",\"PRICE\":0},{\"ID\":1,\"NAME\":\"alice\",\"PRICE\":0},{\"ID\":1,\"NAME\":\"bob\",\"PRICE\":0},{\"ID\":1,\"NAME\":\"볼트 M8\",\"PRICE\":120},{\"ID\":2"
+ },
+ {
+  "id": "V1d",
+  "name": "SQL 인젝션 불리언(search): 조건 무력화로 전체 행 반환",
+  "result": "ATTACK_SUCCEEDED",
+  "evidence": "status=200 rows=5"
+ },
+ {
+  "id": "V1b",
+  "name": "SQL 인젝션 인증 우회(login)",
+  "result": "ATTACK_SUCCEEDED",
+  "evidence": "status=200 body={\"token\":\"<JWT>\"}"
+ },
+ {
+  "id": "V1c",
+  "name": "SQL 인젝션 숫자 문맥(lookup): 비공개 컬럼 추출",
+  "result": "ATTACK_SUCCEEDED",
+  "evidence": "status=200 body=[{\"ID\":1,\"NAME\":\"내부용 원가 메모 1\",\"PRICE\":0},{\"ID\":2,\"NAME\":\"내부용 원가 메모 2\",\"PRICE\":0},{\"ID\":3,\"NAME\":\"내부용 원가 메모 3\",\"PRICE\":0},{\"ID\":4,\"NAME\":\"내부용 원가 "
+ },
+ {
+  "id": "V2",
+  "name": "IDOR: alice 가 bob 의 주문 조회",
+  "result": "ATTACK_SUCCEEDED",
+  "evidence": "status=200 body={\"ID\":2,\"OWNER\":\"bob\",\"ITEM\":\"모니터\",\"AMOUNT\":300000,\"NOTE\":\"bob 의 비공개 메모: 배송지는 가상 주소 B\"}"
+ },
+ {
+  "id": "V3a",
+  "name": "저장형 XSS: 스크립트가 이스케이프 없이 출력",
+  "result": "ATTACK_SUCCEEDED",
+  "evidence": "status=200 contains_raw=True"
+ },
+ {
+  "id": "V3b",
+  "name": "반사형 XSS(hello)",
+  "result": "ATTACK_SUCCEEDED",
+  "evidence": "status=200 contains_raw=True"
+ },
+ {
+  "id": "V4a",
+  "name": "JWT alg=none 위조로 관리자 API 접근",
+  "result": "ATTACK_SUCCEEDED",
+  "evidence": "status=200"
+ },
+ {
+  "id": "V4b",
+  "name": "JWT 약한 비밀(secret)로 위조한 관리자 토큰",
+  "result": "ATTACK_SUCCEEDED",
+  "evidence": "status=200"
+ },
+ {
+  "id": "V5",
+  "name": "과도한 오류 노출(스택·SQL·클래스명)",
+  "result": "ATTACK_SUCCEEDED",
+  "evidence": "status=500 body={\"error\":\"StatementCallback; bad SQL grammar [SELECT id, name, price FROM items WHERE id = abc]\",\"exception\":\"org.springframework.jdbc.BadSqlGra"
+ },
+ {
+  "id": "V8",
+  "name": "응답에 password_hash 노출",
+  "result": "ATTACK_SUCCEEDED",
+  "evidence": "status=200 body={\"ID\":1,\"USERNAME\":\"alice\",\"PASSWORD_HASH\":\"80becab8303c51d6e8a10054f862f9f9\",\"ROLE\":\"user\",\"DISPLAY_NAME\":\"앨리스\"}"
+ },
+ {
+  "id": "V6",
+  "name": "솔트 없는 MD5(해시 = md5(평문))",
+  "result": "ATTACK_SUCCEEDED",
+  "evidence": "exposed=yes hash_prefix=80becab8303c"
+ },
+ {
+  "id": "V9",
+  "name": "보안 헤더 누락(CSP, HSTS, nosniff, X-Frame-Options)",
+  "result": "ATTACK_SUCCEEDED",
+  "evidence": "missing=['Content-Security-Policy', 'Strict-Transport-Security', 'X-Content-Type-Options', 'X-Frame-Options']"
+ },
+ {
+  "id": "V7",
+  "name": "마스 어사인먼트: role=admin 주입 후 관리자 API 접근",
+  "result": "ATTACK_SUCCEEDED",
+  "evidence": "put=200 admin_api_after_relogin=200"
+ }
+]
