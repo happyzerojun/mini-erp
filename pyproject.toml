@@ -1,0 +1,16 @@
+[project]
+name = "mini-erp-pyquery"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["fastapi>=0.115", "uvicorn[standard]", "pydantic>=2.9", "pydantic-settings", "aiokafka>=0.12", "pymongo>=4.13"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio", "httpx", "asgi-lifespan", "locust", "ruff"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["integration: 실제 MongoDB 가 필요하다", "kafka: 실제 Kafka 가 필요하다"]
+
+[tool.ruff]
+line-length = 130

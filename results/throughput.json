@@ -1,0 +1,26 @@
+[
+ {
+  "messages": 24000,
+  "seconds_from_process_start": 54.8,
+  "msgs_per_s": 438,
+  "applied": 20000,
+  "duplicates": 4000,
+  "stored": 20000
+ },
+ {
+  "messages": 24000,
+  "seconds_from_process_start": 55.1,
+  "msgs_per_s": 435,
+  "applied": 20000,
+  "duplicates": 4000,
+  "stored": 20000
+ },
+ {
+  "messages": 24000,
+  "seconds_from_process_start": 54.9,
+  "msgs_per_s": 437,
+  "applied": 20000,
+  "duplicates": 4000,
+  "stored": 20000
+ }
+]

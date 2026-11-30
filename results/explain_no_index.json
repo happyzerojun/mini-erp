@@ -1,0 +1,57 @@
+{
+ "phase": "no_index",
+ "indexes": [
+  "_id_",
+  "uq_event_id"
+ ],
+ "queries": {
+  "Q1_item_timeline_first_page(item 1000)": {
+   "plan": [
+    "SORT",
+    "COLLSCAN"
+   ],
+   "executionTimeMillis_5runs": [
+    216,
+    226,
+    215,
+    221,
+    213
+   ],
+   "totalKeysExamined": 0,
+   "totalDocsExamined": 1000000,
+   "nReturned": 51
+  },
+  "Q2_hot_item_keyset_page(item 1, 중간 커서)": {
+   "plan": [
+    "SORT",
+    "COLLSCAN"
+   ],
+   "executionTimeMillis_5runs": [
+    376,
+    411,
+    377,
+    375,
+    376
+   ],
+   "totalKeysExamined": 0,
+   "totalDocsExamined": 1000000,
+   "nReturned": 51
+  },
+  "Q3_global_type_and_day_range": {
+   "plan": [
+    "SORT",
+    "COLLSCAN"
+   ],
+   "executionTimeMillis_5runs": [
+    276,
+    281,
+    279,
+    275,
+    276
+   ],
+   "totalKeysExamined": 0,
+   "totalDocsExamined": 1000000,
+   "nReturned": 51
+  }
+ }
+}

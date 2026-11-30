@@ -1,0 +1,64 @@
+{
+ "phase": "with_index",
+ "indexes": [
+  "_id_",
+  "ix_item_time",
+  "ix_time",
+  "uq_event_id"
+ ],
+ "queries": {
+  "Q1_item_timeline_first_page(item 1000)": {
+   "plan": [
+    "LIMIT",
+    "FETCH",
+    "IXSCAN"
+   ],
+   "executionTimeMillis_5runs": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "totalKeysExamined": 51,
+   "totalDocsExamined": 51,
+   "nReturned": 51
+  },
+  "Q2_hot_item_keyset_page(item 1, 중간 커서)": {
+   "plan": [
+    "LIMIT",
+    "FETCH",
+    "SORT_MERGE",
+    "IXSCAN",
+    "IXSCAN"
+   ],
+   "executionTimeMillis_5runs": [
+    2,
+    0,
+    1,
+    0,
+    0
+   ],
+   "totalKeysExamined": 51,
+   "totalDocsExamined": 51,
+   "nReturned": 51
+  },
+  "Q3_global_type_and_day_range": {
+   "plan": [
+    "LIMIT",
+    "FETCH",
+    "IXSCAN"
+   ],
+   "executionTimeMillis_5runs": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "totalKeysExamined": 118,
+   "totalDocsExamined": 118,
+   "nReturned": 51
+  }
+ }
+}
