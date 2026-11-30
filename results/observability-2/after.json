@@ -1,0 +1,30 @@
+{
+ "phase": "after",
+ "cases": {
+  "C1_ledger_summary_30d": {
+   "endpoint": "/api/reports/ledger-summary?from=2025-03-01&to=2025-03-31",
+   "serial": {
+    "p50_ms": 16.9,
+    "p95_ms": 20.5
+   },
+   "concurrent_8threads_20s": {
+    "requests": 5410,
+    "rps": 270.2,
+    "p95_ms": 41.8
+   }
+  },
+  "C2_ledger_page_offset_250k": {
+   "endpoint": "/api/stock-ledger/keyset?itemId=21&afterId=265686&size=50",
+   "serial": {
+    "p50_ms": 1.1,
+    "p95_ms": 1.5
+   },
+   "concurrent_8threads_20s": {
+    "requests": 71967,
+    "rps": 3598.1,
+    "p95_ms": 3.1
+   }
+  }
+ },
+ "note": "C3 는 질의 문자열이 0건짜리여서 무효. c3a/c3b/c3c 로 다시 측정했다."
+}

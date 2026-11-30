@@ -1,0 +1,16 @@
+CREATE EXTENSION
+Time: 90.569 ms
+CREATE INDEX
+Time: 107.587 ms
+VACUUM
+Time: 156.838 ms
+ANALYZE
+Time: 187.706 ms
+    indexrelname     |  size   
+---------------------+---------
+ ix_ledger_item_id   | 77 MB
+ ix_ledger_move_date | 78 MB
+ ix_item_name_trgm   | 1424 kB
+(3 rows)
+
+Time: 2.103 ms

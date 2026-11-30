@@ -1,0 +1,23 @@
+                                                        QUERY PLAN                                                         
+---------------------------------------------------------------------------------------------------------------------------
+ Limit (actual time=20.948..20.950 rows=20 loops=1)
+   Buffers: shared hit=314
+   ->  Sort (actual time=20.947..20.948 rows=20 loops=1)
+         Sort Key: (count(*)) DESC, item_id
+         Sort Method: top-N heapsort  Memory: 27kB
+         Buffers: shared hit=314
+         ->  HashAggregate (actual time=15.009..18.807 rows=32660 loops=1)
+               Group Key: item_id
+               Batches: 1  Memory Usage: 6417kB
+               Buffers: shared hit=311
+               ->  Index Only Scan using ix_ledger_move_date on stock_ledger (actual time=0.035..5.863 rows=62194 loops=1)
+                     Index Cond: ((move_date >= '2025-03-01'::date) AND (move_date <= '2025-03-31'::date))
+                     Heap Fetches: 0
+                     Buffers: shared hit=311
+ Planning:
+   Buffers: shared hit=159 read=3
+   I/O Timings: shared read=0.051
+ Planning Time: 0.402 ms
+ Execution Time: 21.413 ms
+(19 rows)
+

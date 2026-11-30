@@ -1,0 +1,14 @@
+traceId 6b0dabf80962799c3a283633fd47077e
+   02:01:44.810 WARN SQL Error: 0, SQLState: 08006
+   02:01:44.809 WARN SQL Error: 0, SQLState: 57P01
+   02:01:44.804 WARN HikariPool-1 - Connection org.postgresql.jdbc.PgConnection@4eda497c marked as broken because of SQLSTATE(57P01
+   02:01:44.814 ERROR Application exception overridden by rollback exception
+   02:01:44.810 ERROR 백엔드로 전송하는 동안 I/O 오류가 발생했습니다.
+   02:01:44.810 ERROR FATAL: terminating connection due to administrator command
+traceId 6b0dabf87c623642d68e61280206c383
+   02:01:44.816 WARN SQL Error: 0, SQLState: 08006
+   02:01:44.815 WARN SQL Error: 0, SQLState: 57P01
+   02:01:44.813 WARN HikariPool-1 - Connection org.postgresql.jdbc.PgConnection@328ea0ca marked as broken because of SQLSTATE(57P01
+   02:01:44.816 ERROR Application exception overridden by rollback exception
+   02:01:44.816 ERROR 백엔드로 전송하는 동안 I/O 오류가 발생했습니다.
+   02:01:44.815 ERROR FATAL: terminating connection due to administrator command

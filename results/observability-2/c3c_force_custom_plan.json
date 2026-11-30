@@ -1,0 +1,17 @@
+{
+ "phase": "after",
+ "cases": {
+  "C3_item_search_ilike": {
+   "endpoint": "/api/items/search?q=003217",
+   "serial": {
+    "p50_ms": 2.4,
+    "p95_ms": 2.9
+   },
+   "concurrent_8threads_20s": {
+    "requests": 64681,
+    "rps": 3233.8,
+    "p95_ms": 3.7
+   }
+  }
+ }
+}

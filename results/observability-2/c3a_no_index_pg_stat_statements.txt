@@ -1,0 +1,5 @@
+ total_ms | calls | mean_ms | hit_pct | shared_blks_read |                                    q                                     
+----------+-------+---------+---------+------------------+--------------------------------------------------------------------------
+   138203 |  5445 |   25.38 |   100.0 |                0 | SELECT id, code, name FROM item WHERE name ILIKE $1 ORDER BY id LIMIT $2
+(1 row)
+

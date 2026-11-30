@@ -27,7 +27,7 @@ public class SecurityConfig {
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(a -> a
                 .requestMatchers("/auth/login", "/auth/refresh", "/auth/logout").permitAll()
-                .requestMatchers("/actuator/health/**", "/actuator/prometheus", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
+                .requestMatchers("/actuator/health/**", "/actuator/prometheus", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html", "/error").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/audit-logs").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.POST, "/api/periods/*/close", "/api/journal-entries/*/reverse").hasRole("ADMIN")
                 .requestMatchers("/api/**").hasAnyRole("ADMIN", "CLERK")

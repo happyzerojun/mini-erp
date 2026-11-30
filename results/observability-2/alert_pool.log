@@ -1,0 +1,20 @@
+02:05:22 부하 시작(20스레드, 풀 5, 인덱스 없음)
+02:07:03 부하 종료
+--- 웹훅 수신
+{"t": "02:06:04", "status": "firing", "alert": "ErpHikariPending", "summary": "Hikari 대기 커넥션 16"}
+{"t": "02:06:24", "status": "resolved", "alert": "ErpHighErrorRate", "summary": "mini-erp 5xx 비율 12.97%"}
+{"t": "02:06:24", "status": "firing", "alert": "ErpHikariPending", "summary": "Hikari 대기 커넥션 16"}
+{"t": "02:07:14", "status": "resolved", "alert": "ErpHikariPending", "summary": "Hikari 대기 커넥션 16"}
+--- 부하 결과
+{
+ "requests": 3010,
+ "seconds": 100.7,
+ "rps": 29.9,
+ "status": {
+  "200": 3010
+ },
+ "p50_ms": 663.9,
+ "p95_ms": 737.6,
+ "p99_ms": 789.0,
+ "sample_5xx_traceIds": []
+}

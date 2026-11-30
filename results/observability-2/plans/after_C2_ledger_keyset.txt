@@ -1,0 +1,14 @@
+                                             QUERY PLAN                                              
+-----------------------------------------------------------------------------------------------------
+ Limit (actual time=0.033..0.045 rows=50 loops=1)
+   Buffers: shared hit=9
+   ->  Index Scan using stock_ledger_pkey on stock_ledger (actual time=0.032..0.041 rows=50 loops=1)
+         Index Cond: (id > 265686)
+         Filter: (item_id = 21)
+         Buffers: shared hit=9
+ Planning:
+   Buffers: shared hit=134
+ Planning Time: 0.227 ms
+ Execution Time: 0.068 ms
+(10 rows)
+

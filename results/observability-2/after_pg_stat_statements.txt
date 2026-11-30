@@ -1,0 +1,6 @@
+ total_ms | calls | mean_ms | hit_pct | shared_blks_read |                                                       q                                                        
+----------+-------+---------+---------+------------------+----------------------------------------------------------------------------------------------------------------
+   134667 |  5443 |   24.74 |    99.0 |              310 | SELECT item_id, count(*) AS moves, sum(change_qty) AS net_qty FROM stock_ledger WHERE move_date BETWEEN $1 AND
+     1873 | 72000 |    0.03 |    99.0 |                2 | SELECT id, change_qty, balance_after, ref_type, move_date FROM stock_ledger WHERE item_id = $1 AND id > $2 ORD
+(3 rows)
+

@@ -1,0 +1,21 @@
+                                             QUERY PLAN                                             
+----------------------------------------------------------------------------------------------------
+ Limit (actual time=0.100..0.101 rows=1 loops=1)
+   Buffers: shared hit=13
+   ->  Sort (actual time=0.099..0.100 rows=1 loops=1)
+         Sort Key: id
+         Sort Method: quicksort  Memory: 25kB
+         Buffers: shared hit=13
+         ->  Bitmap Heap Scan on item (actual time=0.063..0.063 rows=1 loops=1)
+               Recheck Cond: ((name)::text ~~* '%003217%'::text)
+               Heap Blocks: exact=1
+               Buffers: shared hit=10
+               ->  Bitmap Index Scan on ix_item_name_trgm (actual time=0.055..0.055 rows=1 loops=1)
+                     Index Cond: ((name)::text ~~* '%003217%'::text)
+                     Buffers: shared hit=9
+ Planning:
+   Buffers: shared hit=128
+ Planning Time: 0.507 ms
+ Execution Time: 0.142 ms
+(17 rows)
+

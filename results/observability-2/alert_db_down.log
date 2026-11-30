@@ -1,0 +1,5 @@
+02:01:44 DB 중단
+02:02:54 DB 재기동
+--- 웹훅 수신
+{"t": "02:02:39", "status": "firing", "alert": "ErpHighErrorRate", "summary": "mini-erp 5xx 비율 87.5%"}
+{"t": "02:03:09", "status": "resolved", "alert": "ErpHighErrorRate", "summary": "mini-erp 5xx 비율 12.97%"}

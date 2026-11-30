@@ -1,0 +1,28 @@
+PREPARE
+SET
+                                     QUERY PLAN                                      
+-------------------------------------------------------------------------------------
+ Limit (actual time=1.141..16.639 rows=1 loops=1)
+   ->  Index Scan using item_pkey on item (actual time=1.140..16.638 rows=1 loops=1)
+         Filter: ((name)::text ~~* $1)
+         Rows Removed by Filter: 50019
+ Planning Time: 0.291 ms
+ Execution Time: 16.667 ms
+(6 rows)
+
+SET
+                                             QUERY PLAN                                             
+----------------------------------------------------------------------------------------------------
+ Limit (actual time=0.049..0.050 rows=1 loops=1)
+   ->  Sort (actual time=0.049..0.049 rows=1 loops=1)
+         Sort Key: id
+         Sort Method: quicksort  Memory: 25kB
+         ->  Bitmap Heap Scan on item (actual time=0.038..0.038 rows=1 loops=1)
+               Recheck Cond: ((name)::text ~~* '%003217%'::text)
+               Heap Blocks: exact=1
+               ->  Bitmap Index Scan on ix_item_name_trgm (actual time=0.034..0.034 rows=1 loops=1)
+                     Index Cond: ((name)::text ~~* '%003217%'::text)
+ Planning Time: 0.278 ms
+ Execution Time: 0.071 ms
+(11 rows)
+

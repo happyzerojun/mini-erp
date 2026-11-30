@@ -1,0 +1,12 @@
+{
+ "requests": 3010,
+ "seconds": 100.7,
+ "rps": 29.9,
+ "status": {
+  "200": 3010
+ },
+ "p50_ms": 663.9,
+ "p95_ms": 737.6,
+ "p99_ms": 789.0,
+ "sample_5xx_traceIds": []
+}

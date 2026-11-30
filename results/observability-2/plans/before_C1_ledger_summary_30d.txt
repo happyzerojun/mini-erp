@@ -1,0 +1,39 @@
+                                                    QUERY PLAN                                                     
+-------------------------------------------------------------------------------------------------------------------
+ Limit (actual time=157.391..157.449 rows=20 loops=1)
+   Buffers: shared hit=13712 read=12224
+   I/O Timings: shared read=98.376
+   ->  Sort (actual time=157.390..157.446 rows=20 loops=1)
+         Sort Key: (count(*)) DESC, item_id
+         Sort Method: top-N heapsort  Memory: 27kB
+         Buffers: shared hit=13712 read=12224
+         I/O Timings: shared read=98.376
+         ->  Finalize HashAggregate (actual time=151.726..155.399 rows=32660 loops=1)
+               Group Key: item_id
+               Batches: 1  Memory Usage: 6417kB
+               Buffers: shared hit=13709 read=12224
+               I/O Timings: shared read=98.376
+               ->  Gather (actual time=129.925..134.616 rows=44404 loops=1)
+                     Workers Planned: 2
+                     Workers Launched: 2
+                     Buffers: shared hit=13709 read=12224
+                     I/O Timings: shared read=98.376
+                     ->  Partial HashAggregate (actual time=126.376..128.624 rows=14801 loops=3)
+                           Group Key: item_id
+                           Batches: 1  Memory Usage: 3089kB
+                           Buffers: shared hit=13709 read=12224
+                           I/O Timings: shared read=98.376
+                           Worker 0:  Batches: 1  Memory Usage: 3089kB
+                           Worker 1:  Batches: 1  Memory Usage: 3089kB
+                           ->  Parallel Seq Scan on stock_ledger (actual time=0.057..117.878 rows=20731 loops=3)
+                                 Filter: ((move_date >= '2025-03-01'::date) AND (move_date <= '2025-03-31'::date))
+                                 Rows Removed by Filter: 651164
+                                 Buffers: shared hit=13709 read=12224
+                                 I/O Timings: shared read=98.376
+ Planning:
+   Buffers: shared hit=116 read=11
+   I/O Timings: shared read=0.182
+ Planning Time: 0.532 ms
+ Execution Time: 159.042 ms
+(35 rows)
+
