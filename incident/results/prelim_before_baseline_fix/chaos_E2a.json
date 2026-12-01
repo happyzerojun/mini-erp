@@ -1,0 +1,18 @@
+{
+ "exp": "E2a",
+ "t0": 1796084297.489732,
+ "mttd_s": 28.8,
+ "remediation_start_s": 60.1,
+ "mttr_s": 71.0,
+ "alert_first_firing_s": {
+  "LatencyBudgetBurnPage": 28.8,
+  "ThresholdLatencyP95": 43.3
+ },
+ "alert_resolved_s": {},
+ "client_requests": 1426,
+ "client_failed": 1,
+ "client_slow_or_failed_over_0.5s": 1194,
+ "note": "지연 2초 주입을 60초 유지한 뒤 제거(의존 서비스 복구를 가정)",
+ "first_alert": "LatencyBudgetBurnPage",
+ "log_sample": []
+}

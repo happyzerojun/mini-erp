@@ -1,0 +1,20 @@
+groups:
+- name: sli
+  interval: 5s
+  rules:
+  - record: sli:client_error_ratio:rate15s
+    expr: sum(rate(client_requests_total{code!="200"}[15s])) / sum(rate(client_requests_total[15s]))
+  - record: sli:client_slow_ratio:rate15s
+    expr: 1 - sum(rate(client_request_duration_seconds_bucket{le="0.5"}[15s])) / sum(rate(client_request_duration_seconds_count[15s]))
+  - record: sli:client_error_ratio:rate30s
+    expr: sum(rate(client_requests_total{code!="200"}[30s])) / sum(rate(client_requests_total[30s]))
+  - record: sli:client_slow_ratio:rate30s
+    expr: 1 - sum(rate(client_request_duration_seconds_bucket{le="0.5"}[30s])) / sum(rate(client_request_duration_seconds_count[30s]))
+  - record: sli:client_error_ratio:rate1m
+    expr: sum(rate(client_requests_total{code!="200"}[1m])) / sum(rate(client_requests_total[1m]))
+  - record: sli:client_slow_ratio:rate1m
+    expr: 1 - sum(rate(client_request_duration_seconds_bucket{le="0.5"}[1m])) / sum(rate(client_request_duration_seconds_count[1m]))
+  - record: sli:client_error_ratio:rate3m
+    expr: sum(rate(client_requests_total{code!="200"}[3m])) / sum(rate(client_requests_total[3m]))
+  - record: sli:client_slow_ratio:rate3m
+    expr: 1 - sum(rate(client_request_duration_seconds_bucket{le="0.5"}[3m])) / sum(rate(client_request_duration_seconds_count[3m]))

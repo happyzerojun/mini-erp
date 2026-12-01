@@ -1,0 +1,52 @@
+{
+ "scenario": "OC2",
+ "first_alert": "LatencyBudgetBurnPage",
+ "mttd_s": 35.2,
+ "diagnosis": {
+  "sli": {
+   "error_ratio_1m": 0.4221153846153846,
+   "slow_ratio_1m": 0.42211538461538467
+  },
+  "error_types": {
+   "ok": 515,
+   "PoolTimeout: couldn't get a connection after 2.00 sec": 628
+  },
+  "db_ms_avg": 80.4,
+  "db_ms_p90_of_requests_that_reached_db": 1.5,
+  "dep_ms_avg": 4.4,
+  "trace_id": "f0e5d65e46f34ad4",
+  "services_in_trace": [
+   "api"
+  ],
+  "cause": "DB 연결 실패"
+ },
+ "steps": [
+  {
+   "step": "1 알림 확인: 어떤 SLO 가 얼마나 타고 있나(Prometheus)",
+   "seconds": 0.01
+  },
+  {
+   "step": "2 로그 요약: 최근 60초 api 오류 유형과 구간별 시간",
+   "seconds": 0.42
+  },
+  {
+   "step": "3 trace_id 로 한 요청 추적(api, pricing 로그 결합)",
+   "seconds": 0.12
+  },
+  {
+   "step": "4 원인 판단(결정 규칙)",
+   "seconds": 0.0
+  },
+  {
+   "step": "5 조치",
+   "seconds": 0.0
+  },
+  {
+   "step": "6 복구 확인(성공률 99% 이상, 지연 초과 5% 미만이 10초 지속)",
+   "seconds": 241.65
+  }
+ ],
+ "diagnosis_to_remediation_s": 0.5,
+ "mttr_s": null,
+ "alert_to_recovery_s": null
+}

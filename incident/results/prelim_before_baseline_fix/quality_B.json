@@ -1,0 +1,25 @@
+{
+ "scenario": "B",
+ "description": "느린 번: 4% 실패가 240초 지속(오류율 5% 임계값 아래, 버짓은 4배로 소모)",
+ "injection_seconds": 240,
+ "client_requests": 4797,
+ "client_failed": 204,
+ "failed_ratio": 0.0425,
+ "alerts": {
+  "ErrorBudgetBurnWarn": {
+   "first_firing_s": 6.5,
+   "firing_notifications": 4,
+   "resolved_notifications": 3,
+   "family": "burn",
+   "severity": "warn"
+  }
+ },
+ "all_alerts_in_window": [
+  "ErrorBudgetBurnPage",
+  "LatencyBudgetBurnPage",
+  "LatencyBudgetBurnWarn",
+  "ThresholdErrorRate",
+  "ThresholdLatencyP95",
+  "TargetDown"
+ ]
+}

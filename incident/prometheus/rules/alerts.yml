@@ -1,0 +1,48 @@
+# SLO: 가용성 99%(오류 버짓 1%), 지연 95%가 0.5초 이내(버짓 5%).
+# 윈도우는 1/60 로 줄였다(1시간→1분, 5분→15초, 6시간→3분, 30분→30초). 실서비스 값이 아니다. 번 레이트 = 오류율 / 버짓.
+groups:
+- name: burn_rate
+  rules:
+  - alert: ErrorBudgetBurnPage
+    expr: sli:client_error_ratio:rate1m > (14.4 * 0.01) and sli:client_error_ratio:rate15s > (14.4 * 0.01)
+    for: 5s
+    labels: { severity: page, family: burn }
+    annotations: { summary: "가용성 오류 버짓 번 레이트 14.4배 이상(1m·15s)", runbook: "docs/runbooks/RB-1-5xx.md" }
+  - alert: ErrorBudgetBurnWarn
+    expr: sli:client_error_ratio:rate3m > (3 * 0.01) and sli:client_error_ratio:rate30s > (3 * 0.01)
+    for: 15s
+    labels: { severity: warn, family: burn }
+    annotations: { summary: "가용성 오류 버짓 번 레이트 3배 이상(3m·30s)", runbook: "docs/runbooks/RB-1-5xx.md" }
+  - alert: LatencyBudgetBurnPage
+    expr: sli:client_slow_ratio:rate1m > (6 * 0.05) and sli:client_slow_ratio:rate15s > (6 * 0.05)
+    for: 5s
+    labels: { severity: page, family: burn }
+    annotations: { summary: "지연 버짓 번 레이트 6배 이상(1m·15s)", runbook: "docs/runbooks/RB-2-latency.md" }
+  - alert: LatencyBudgetBurnWarn
+    expr: sli:client_slow_ratio:rate3m > (2 * 0.05) and sli:client_slow_ratio:rate30s > (2 * 0.05)
+    for: 15s
+    labels: { severity: warn, family: burn }
+    annotations: { summary: "지연 버짓 번 레이트 2배 이상(3m·30s)", runbook: "docs/runbooks/RB-2-latency.md" }
+- name: liveness
+  rules:
+  - alert: TargetDown
+    expr: up{job="api"} == 0
+    for: 10s
+    labels: { severity: page, family: liveness }
+    annotations: { summary: "api 스크레이프 실패" }
+  - alert: Watchdog
+    expr: vector(1)
+    labels: { severity: none, family: meta }
+    annotations: { summary: "알림 경로 생존 확인용. 항상 발화한다" }
+- name: threshold_baseline
+  rules:
+  - alert: ThresholdErrorRate
+    expr: sli:client_error_ratio:rate1m > 0.05
+    for: 30s
+    labels: { severity: page, family: threshold }
+    annotations: { summary: "오류율 5% 초과 30초 지속(고정 임계값 방식, 비교용)" }
+  - alert: ThresholdLatencyP95
+    expr: histogram_quantile(0.95, sum(rate(client_request_duration_seconds_bucket[1m])) by (le)) > 0.5
+    for: 30s
+    labels: { severity: page, family: threshold }
+    annotations: { summary: "p95 0.5초 초과 30초 지속(고정 임계값 방식, 비교용)" }

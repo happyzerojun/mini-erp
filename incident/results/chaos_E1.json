@@ -1,0 +1,23 @@
+{
+ "exp": "E1",
+ "t0": 1796087454.0664802,
+ "mttd_s": 27.2,
+ "remediation_start_s": 27.4,
+ "mttr_s": 41.9,
+ "alert_first_firing_s": {
+  "ErrorBudgetBurnPage": 27.2,
+  "LatencyBudgetBurnPage": 37.2
+ },
+ "alert_resolved_s": {},
+ "client_requests": 844,
+ "client_failed": 584,
+ "client_slow_or_failed_over_0.5s": 617,
+ "note": null,
+ "first_alert": "ErrorBudgetBurnPage",
+ "log_sample": [
+  "{\"ts\": 1796087456.09, \"service\": \"api\", \"level\": \"error\", \"trace_id\": \"e7bb1b003f244c93\", \"route\": \"/items\", \"status\": 500, \"latency_ms\": 2000.5, \"db_ms\": 0.0, \"dep_ms\": 0.0, \"fallback\": null, \"error\": \"PoolTimeout: couldn't get a connection after 2.00 sec\"}",
+  "{\"ts\": 1796087456.153, \"service\": \"api\", \"level\": \"error\", \"trace_id\": \"c40dff9a89aa4d2c\", \"route\": \"/items\", \"status\": 500, \"latency_ms\": 2000.5, \"db_ms\": 0.0, \"dep_ms\": 0.0, \"fallback\": null, \"error\": \"PoolTimeout: couldn't get a connection after 2.00 sec\"}",
+  "{\"ts\": 1796087456.201, \"service\": \"api\", \"level\": \"error\", \"trace_id\": \"f23946dc8a33477a\", \"route\": \"/items\", \"status\": 500, \"latency_ms\": 2002.6, \"db_ms\": 0.0, \"dep_ms\": 0.0, \"fallback\": null, \"error\": \"PoolTimeout: couldn't get a connection after 2.00 sec\"}",
+  "{\"ts\": 1796087456.251, \"service\": \"api\", \"level\": \"error\", \"trace_id\": \"a4fd6d5f37c9439c\", \"route\": \"/items\", \"status\": 500, \"latency_ms\": 2009.0, \"db_ms\": 0.0, \"dep_ms\": 0.0, \"fallback\": null, \"error\": \"PoolTimeout: couldn't get a connection after 2.00 sec\"}"
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "scenario": "OC2",
+ "first_alert": "ErrorBudgetBurnPage",
+ "mttd_s": 30.1,
+ "diagnosis": {
+  "sli": {
+   "error_ratio_1m": 0.3266283524904215,
+   "slow_ratio_1m": 0.32662835249042144
+  },
+  "error_types": {
+   "ok": 55,
+   "PoolTimeout: couldn't get a connection after 2.00 sec": 530
+  },
+  "db_ms_avg": 133.4,
+  "db_probe": "OK 7426",
+  "dep_ms_avg": 1.0,
+  "trace_id": "4528b5ef2e214dbb",
+  "services_in_trace": [
+   "api"
+  ],
+  "cause": "DB 응답 지연(프로브 연결+조회 7426ms)"
+ },
+ "steps": [
+  {
+   "step": "1 알림 확인: 어떤 SLO 가 얼마나 타고 있나(Prometheus)",
+   "seconds": 0.01
+  },
+  {
+   "step": "2 로그 요약: 최근 60초 api 오류 유형과 구간별 시간",
+   "seconds": 0.33
+  },
+  {
+   "step": "3 trace_id 로 한 요청 추적(api, pricing 로그 결합)",
+   "seconds": 0.12
+  },
+  {
+   "step": "3b DB 경로 직접 프로브(api 컨테이너에서 연결 + SELECT 1 시간)",
+   "seconds": 7.63
+  },
+  {
+   "step": "4 원인 판단(결정 규칙)",
+   "seconds": 0.0
+  },
+  {
+   "step": "5 조치",
+   "seconds": 0.0
+  },
+  {
+   "step": "6 복구 확인(성공률 99% 이상, 지연 초과 5% 미만이 10초 지속)",
+   "seconds": 12.11
+  }
+ ],
+ "diagnosis_to_remediation_s": 8.1,
+ "mttr_s": 49.1,
+ "alert_to_recovery_s": 19.0
+}

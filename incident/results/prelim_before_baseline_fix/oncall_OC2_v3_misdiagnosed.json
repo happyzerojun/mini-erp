@@ -1,0 +1,56 @@
+{
+ "scenario": "OC2",
+ "first_alert": "ErrorBudgetBurnPage",
+ "mttd_s": 29.2,
+ "diagnosis": {
+  "sli": {
+   "error_ratio_1m": 0.3096836049856184,
+   "slow_ratio_1m": 0.3096836049856184
+  },
+  "error_types": {
+   "ok": 52,
+   "PoolTimeout: couldn't get a connection after 2.00 sec": 513
+  },
+  "db_ms_avg": 135.9,
+  "db_probe": "FAIL ConnectionTimeout",
+  "dep_ms_avg": 0.9,
+  "trace_id": "2f03a6cf76ba4c8f",
+  "services_in_trace": [
+   "api"
+  ],
+  "cause": "DB 연결 실패(프로브 FAIL ConnectionTimeout)"
+ },
+ "steps": [
+  {
+   "step": "1 알림 확인: 어떤 SLO 가 얼마나 타고 있나(Prometheus)",
+   "seconds": 0.02
+  },
+  {
+   "step": "2 로그 요약: 최근 60초 api 오류 유형과 구간별 시간",
+   "seconds": 0.4
+  },
+  {
+   "step": "3 trace_id 로 한 요청 추적(api, pricing 로그 결합)",
+   "seconds": 0.12
+  },
+  {
+   "step": "3b DB 경로 직접 프로브(api 컨테이너에서 연결 + SELECT 1 시간)",
+   "seconds": 3.23
+  },
+  {
+   "step": "4 원인 판단(결정 규칙)",
+   "seconds": 0.0
+  },
+  {
+   "step": "5 조치",
+   "seconds": 0.0
+  },
+  {
+   "step": "6 복구 확인(성공률 99% 이상, 지연 초과 5% 미만이 10초 지속)",
+   "seconds": 241.99
+  }
+ ],
+ "diagnosis_to_remediation_s": 3.8,
+ "mttr_s": null,
+ "alert_to_recovery_s": null
+}

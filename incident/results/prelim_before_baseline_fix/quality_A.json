@@ -1,0 +1,31 @@
+{
+ "scenario": "A",
+ "description": "순간 장애: 3초 동안 100% 실패(경보가 울리면 안 되는 상황)",
+ "injection_seconds": 30,
+ "client_requests": 602,
+ "client_failed": 61,
+ "failed_ratio": 0.1013,
+ "alerts": {
+  "ErrorBudgetBurnWarn": {
+   "first_firing_s": 30.4,
+   "firing_notifications": 1,
+   "resolved_notifications": 1,
+   "family": "burn",
+   "severity": "warn"
+  },
+  "ThresholdErrorRate": {
+   "first_firing_s": 43.9,
+   "firing_notifications": 1,
+   "resolved_notifications": 1,
+   "family": "threshold",
+   "severity": "page"
+  }
+ },
+ "all_alerts_in_window": [
+  "ErrorBudgetBurnPage",
+  "LatencyBudgetBurnPage",
+  "LatencyBudgetBurnWarn",
+  "ThresholdLatencyP95",
+  "TargetDown"
+ ]
+}

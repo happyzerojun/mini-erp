@@ -1,0 +1,45 @@
+# 장애 대응 실습 환경(시험 환경). 서비스: api, pricing(의존 서비스), postgres, toxiproxy(장애 주입), loadgen, prometheus, alertmanager, sink(웹훅 수신기)
+name: incident
+services:
+  postgres:
+    image: postgres:16
+    environment: { POSTGRES_USER: erp, POSTGRES_PASSWORD: erp, POSTGRES_DB: erp }
+    volumes: ["./initdb.sql:/docker-entrypoint-initdb.d/init.sql:ro"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U erp"], interval: 3s, retries: 20 }
+  pricing:
+    build: ./app
+    command: uvicorn pricing:app --host 0.0.0.0 --port 8000 --log-level warning
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:2.9.0
+    ports: ["127.0.0.1:8474:8474"]
+  api:
+    build: ./app
+    command: uvicorn api:app --host 0.0.0.0 --port 8000 --log-level warning
+    environment:
+      PRICING_TIMEOUT: ${PRICING_TIMEOUT:-5.0}
+      PRICING_FALLBACK: ${PRICING_FALLBACK:-0}
+      LEAK_KB_PER_REQUEST: ${LEAK_KB_PER_REQUEST:-0}
+    mem_limit: 256m
+    restart: unless-stopped
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: { postgres: { condition: service_healthy }, toxiproxy: { condition: service_started } }
+  loadgen:
+    build: ./app
+    command: python loadgen.py
+    environment: { RATE: "20" }
+    volumes: ["./data:/data"]
+    depends_on: [api]
+  sink:
+    build: ./app
+    command: python sink.py
+    volumes: ["./data:/data"]
+    ports: ["127.0.0.1:9199:9199"]
+  alertmanager:
+    image: prom/alertmanager:v0.27.0
+    volumes: ["./alertmanager/${AM_CONFIG:-alertmanager.yml}:/etc/alertmanager/alertmanager.yml:ro"]
+    ports: ["127.0.0.1:9093:9093"]
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    volumes: ["./prometheus:/etc/prometheus:ro"]
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--web.enable-lifecycle", "--storage.tsdb.retention.time=2h"]
+    ports: ["127.0.0.1:9090:9090"]

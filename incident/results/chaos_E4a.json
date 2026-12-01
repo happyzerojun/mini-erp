@@ -1,0 +1,17 @@
+{
+ "exp": "E4a",
+ "t0": 1796089806.346047,
+ "mttd_s": null,
+ "remediation_start_s": 403.2,
+ "mttr_s": 403.5,
+ "alert_first_firing_s": {},
+ "alert_resolved_s": {},
+ "client_requests": 8088,
+ "client_failed": 39,
+ "client_slow_or_failed_over_0.5s": 1,
+ "note": "누수 릴리스 배포 시각을 t0 로 한다. 배포 직후 재시작 약 수 초의 공백 포함",
+ "first_alert": null,
+ "oom_restart_s": 320.5,
+ "leak_alert_lead_before_oom_s": null,
+ "mem_mb_at_detect": null
+}

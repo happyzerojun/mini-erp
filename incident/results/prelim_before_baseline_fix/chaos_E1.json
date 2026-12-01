@@ -1,0 +1,25 @@
+{
+ "exp": "E1",
+ "t0": 1796084201.9787269,
+ "mttd_s": 25.3,
+ "remediation_start_s": 25.4,
+ "mttr_s": 42.0,
+ "alert_first_firing_s": {
+  "ErrorBudgetBurnPage": 25.3,
+  "LatencyBudgetBurnPage": 30.3
+ },
+ "alert_resolved_s": {
+  "ThresholdLatencyP95": 3.8
+ },
+ "client_requests": 863,
+ "client_failed": 580,
+ "client_slow_or_failed_over_0.5s": 613,
+ "note": null,
+ "first_alert": "ErrorBudgetBurnPage",
+ "log_sample": [
+  "{\"ts\": 1796084201.982, \"service\": \"api\", \"level\": \"error\", \"trace_id\": \"8efa3254d1ae4445\", \"route\": \"/items\", \"status\": 500, \"latency_ms\": 1.5, \"db_ms\": 0.0, \"dep_ms\": 0.0, \"fallback\": null, \"error\": \"OperationalError: consuming input failed: server closed the connection unexpectedly\\n\\tThis probably means the server terminated abnormally\\n\"}",
+  "{\"ts\": 1796084204.034, \"service\": \"api\", \"level\": \"error\", \"trace_id\": \"0dc34272f88a4505\", \"route\": \"/items\", \"status\": 500, \"latency_ms\": 2003.5, \"db_ms\": 0.0, \"dep_ms\": 0.0, \"fallback\": null, \"error\": \"PoolTimeout: couldn't get a connection after 2.00 sec\"}",
+  "{\"ts\": 1796084204.083, \"service\": \"api\", \"level\": \"error\", \"trace_id\": \"e2ff553547c449b9\", \"route\": \"/items\", \"status\": 500, \"latency_ms\": 2003.0, \"db_ms\": 0.0, \"dep_ms\": 0.0, \"fallback\": null, \"error\": \"PoolTimeout: couldn't get a connection after 2.00 sec\"}",
+  "{\"ts\": 1796084204.134, \"service\": \"api\", \"level\": \"error\", \"trace_id\": \"424fc2d11af64603\", \"route\": \"/items\", \"status\": 500, \"latency_ms\": 2001.6, \"db_ms\": 0.0, \"dep_ms\": 0.0, \"fallback\": null, \"error\": \"PoolTimeout: couldn't get a connection after 2.00 sec\"}"
+ ]
+}

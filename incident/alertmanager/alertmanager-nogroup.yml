@@ -1,0 +1,10 @@
+# 알림 폭주 실험용: 그룹화 없음, 억제 없음, 짧은 반복 간격
+route:
+  receiver: sink
+  group_by: ['...']
+  group_wait: 0s
+  group_interval: 5s
+  repeat_interval: 10s
+receivers:
+  - name: sink
+    webhook_configs: [{ url: "http://sink:9199/", send_resolved: true }]

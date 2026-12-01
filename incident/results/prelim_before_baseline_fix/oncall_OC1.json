@@ -1,0 +1,51 @@
+{
+ "scenario": "OC1",
+ "first_alert": "ErrorBudgetBurnPage",
+ "mttd_s": 23.2,
+ "diagnosis": {
+  "sli": {
+   "error_ratio_1m": 0.26090909090909087,
+   "slow_ratio_1m": 0.0
+  },
+  "error_types": {
+   "ok": 477,
+   "ConnectError: [Errno 111] Connection refused": 474
+  },
+  "db_ms_avg": 1.4,
+  "dep_ms_avg": 4.8,
+  "trace_id": "ce56580f19fd4b0d",
+  "services_in_trace": [
+   "api"
+  ],
+  "cause": "가격 서비스 연결 실패(요청이 pricing 에 도달하지 않음)"
+ },
+ "steps": [
+  {
+   "step": "1 알림 확인: 어떤 SLO 가 얼마나 타고 있나(Prometheus)",
+   "seconds": 0.01
+  },
+  {
+   "step": "2 로그 요약: 최근 60초 api 오류 유형과 구간별 시간",
+   "seconds": 0.42
+  },
+  {
+   "step": "3 trace_id 로 한 요청 추적(api, pricing 로그 결합)",
+   "seconds": 0.12
+  },
+  {
+   "step": "4 원인 판단(결정 규칙)",
+   "seconds": 0.0
+  },
+  {
+   "step": "5 조치",
+   "seconds": 0.0
+  },
+  {
+   "step": "6 복구 확인(성공률 99% 이상, 지연 초과 5% 미만이 10초 지속)",
+   "seconds": 12.07
+  }
+ ],
+ "diagnosis_to_remediation_s": 0.5,
+ "mttr_s": 34.2,
+ "alert_to_recovery_s": 11.0
+}

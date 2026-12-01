@@ -1,0 +1,9 @@
+# 포스트모템 PM-2 의 액션 아이템: 메모리 증가 추세 경보. 적용하려면 memory.yml 로 이름을 바꾸고 Prometheus 를 리로드한다.
+groups:
+- name: memory
+  rules:
+  - alert: MemoryLeakSuspected
+    expr: predict_linear(process_resident_memory_bytes{job="api"}[1m], 60) > (0.9 * 268435456)
+    for: 10s
+    labels: { severity: warn, family: leak }
+    annotations: { summary: "메모리가 60초 안에 한도(256MiB)의 90%를 넘을 추세", runbook: "docs/runbooks/RB-3-memory.md" }

@@ -1,0 +1,18 @@
+{
+ "config": "alertmanager.yml",
+ "outage_s": 120,
+ "window_s": 160,
+ "webhook_posts": 12,
+ "alert_entries": 12,
+ "firing_entries": 10,
+ "distinct_alertnames": [
+  "ErrorBudgetBurnPage",
+  "ErrorBudgetBurnWarn",
+  "LatencyBudgetBurnPage",
+  "LatencyBudgetBurnWarn",
+  "ThresholdErrorRate",
+  "ThresholdLatencyP95"
+ ],
+ "first_firing_s": 25.4,
+ "id": "B2b"
+}

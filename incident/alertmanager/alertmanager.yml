@@ -1,0 +1,18 @@
+route:
+  receiver: sink
+  group_by: [alertname]
+  group_wait: 1s
+  group_interval: 10s
+  repeat_interval: 1m
+  routes:
+    - matchers: [alertname="Watchdog"]
+      receiver: sink
+      group_wait: 0s
+      repeat_interval: 15s
+receivers:
+  - name: sink
+    webhook_configs: [{ url: "http://sink:9199/", send_resolved: true }]
+inhibit_rules:
+  - source_matchers: [severity="page"]
+    target_matchers: [severity="warn"]
+    equal: [family]

@@ -1,0 +1,9 @@
+{
+ "target": "prometheus",
+ "db_outage_s": 60,
+ "client_failed_during_outage": 1159,
+ "alerts_received_during_outage": 0,
+ "time_from_path_death_to_heartbeat_stale_detection_s": null,
+ "time_from_restart_to_first_heartbeat_s": 3.5,
+ "id": "B1b"
+}

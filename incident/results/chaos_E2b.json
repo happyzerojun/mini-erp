@@ -1,0 +1,20 @@
+{
+ "exp": "E2b",
+ "t0": 1796087721.548495,
+ "mttd_s": null,
+ "remediation_start_s": 60.4,
+ "mttr_s": 60.4,
+ "alert_first_firing_s": {},
+ "alert_resolved_s": {},
+ "client_requests": 1244,
+ "client_failed": 0,
+ "client_slow_or_failed_over_0.5s": 0,
+ "note": "지연 2초 주입을 60초 유지한 뒤 제거(의존 서비스 복구를 가정)",
+ "first_alert": null,
+ "log_sample": [
+  "{\"ts\": 1796087724.008, \"service\": \"api\", \"level\": \"info\", \"trace_id\": \"f1f8f0659cc74aca\", \"route\": \"/items\", \"status\": 200, \"latency_ms\": 310.6, \"db_ms\": 1.5, \"dep_ms\": 309.1, \"fallback\": \"ReadTimeout\", \"error\": null}",
+  "{\"ts\": 1796087724.046, \"service\": \"api\", \"level\": \"info\", \"trace_id\": \"781d43de9c0f4792\", \"route\": \"/items\", \"status\": 200, \"latency_ms\": 309.7, \"db_ms\": 1.2, \"dep_ms\": 308.5, \"fallback\": \"ReadTimeout\", \"error\": null}",
+  "{\"ts\": 1796087724.1, \"service\": \"api\", \"level\": \"info\", \"trace_id\": \"df3e402875504a29\", \"route\": \"/items\", \"status\": 200, \"latency_ms\": 309.5, \"db_ms\": 1.2, \"dep_ms\": 308.2, \"fallback\": \"ReadTimeout\", \"error\": null}",
+  "{\"ts\": 1796087724.148, \"service\": \"api\", \"level\": \"info\", \"trace_id\": \"e1f222c3ba2d4409\", \"route\": \"/items\", \"status\": 200, \"latency_ms\": 310.8, \"db_ms\": 1.2, \"dep_ms\": 309.5, \"fallback\": \"ReadTimeout\", \"error\": null}"
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "scenario": "E",
+ "description": "깜박임: 30% 실패 10초 켜짐, 20초 꺼짐 반복 150초",
+ "injection_seconds": 150,
+ "client_requests": 2991,
+ "client_failed": 304,
+ "failed_ratio": 0.1016,
+ "alerts": {
+  "ErrorBudgetBurnWarn": {
+   "first_firing_s": 64.7,
+   "firing_notifications": 2,
+   "resolved_notifications": 1,
+   "family": "burn",
+   "severity": "warn"
+  },
+  "ThresholdErrorRate": {
+   "first_firing_s": 73.1,
+   "firing_notifications": 2,
+   "resolved_notifications": 1,
+   "family": "threshold",
+   "severity": "page"
+  }
+ },
+ "all_alerts_in_window": [
+  "ErrorBudgetBurnPage",
+  "LatencyBudgetBurnPage",
+  "LatencyBudgetBurnWarn",
+  "ThresholdLatencyP95",
+  "TargetDown"
+ ]
+}

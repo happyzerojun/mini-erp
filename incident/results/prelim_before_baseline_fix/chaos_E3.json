@@ -1,0 +1,21 @@
+{
+ "exp": "E3",
+ "t0": 1796084510.636394,
+ "mttd_s": 12.5,
+ "remediation_start_s": 13.0,
+ "mttr_s": 24.4,
+ "alert_first_firing_s": {
+  "ErrorBudgetBurnWarn": 1.7,
+  "TargetDown": 12.5,
+  "ErrorBudgetBurnPage": 21.7
+ },
+ "alert_resolved_s": {
+  "TargetDown": 22.5
+ },
+ "client_requests": 522,
+ "client_failed": 279,
+ "client_slow_or_failed_over_0.5s": 0,
+ "note": "restart: unless-stopped 가 이미 재시작했는지는 loadgen 타임라인으로 판단",
+ "first_alert": "TargetDown",
+ "seconds_with_failures_after_kill": 15
+}

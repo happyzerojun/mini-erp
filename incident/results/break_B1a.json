@@ -1,0 +1,9 @@
+{
+ "target": "alertmanager",
+ "db_outage_s": 60,
+ "client_failed_during_outage": 1151,
+ "alerts_received_during_outage": 0,
+ "time_from_path_death_to_heartbeat_stale_detection_s": 25.8,
+ "time_from_restart_to_first_heartbeat_s": 33.7,
+ "id": "B1a"
+}

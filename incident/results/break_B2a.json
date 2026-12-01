@@ -1,0 +1,18 @@
+{
+ "config": "alertmanager-nogroup.yml",
+ "outage_s": 120,
+ "window_s": 160,
+ "webhook_posts": 63,
+ "alert_entries": 63,
+ "firing_entries": 61,
+ "distinct_alertnames": [
+  "ErrorBudgetBurnPage",
+  "ErrorBudgetBurnWarn",
+  "LatencyBudgetBurnPage",
+  "LatencyBudgetBurnWarn",
+  "ThresholdErrorRate",
+  "ThresholdLatencyP95"
+ ],
+ "first_firing_s": 21.6,
+ "id": "B2a"
+}

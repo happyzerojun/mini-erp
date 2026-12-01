@@ -1,0 +1,31 @@
+{
+ "scenario": "C",
+ "description": "중간 장애: 8% 실패가 120초 지속",
+ "injection_seconds": 120,
+ "client_requests": 2409,
+ "client_failed": 204,
+ "failed_ratio": 0.0847,
+ "alerts": {
+  "ErrorBudgetBurnWarn": {
+   "first_firing_s": 88.8,
+   "firing_notifications": 1,
+   "resolved_notifications": 1,
+   "family": "burn",
+   "severity": "warn"
+  },
+  "ThresholdErrorRate": {
+   "first_firing_s": 77.3,
+   "firing_notifications": 2,
+   "resolved_notifications": 1,
+   "family": "threshold",
+   "severity": "page"
+  }
+ },
+ "all_alerts_in_window": [
+  "ErrorBudgetBurnPage",
+  "LatencyBudgetBurnPage",
+  "LatencyBudgetBurnWarn",
+  "ThresholdLatencyP95",
+  "TargetDown"
+ ]
+}

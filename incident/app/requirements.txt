@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+psycopg[binary]
+psycopg_pool
+prometheus_client
+httpx
