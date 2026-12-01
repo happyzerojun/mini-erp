@@ -1,0 +1,28 @@
+[project]
+name = "mllab"
+version = "0.1.0"
+description = "재고 수요 예측 학습·서빙 실습 (가상 데이터, AI와 함께 작성)"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "lightgbm",
+    "torch",
+    "onnx",
+    "onnxruntime",
+    "onnxscript",
+    "fastapi",
+    "uvicorn",
+    "httpx",
+    "pydantic>=2",
+    "statsmodels",
+    "scikit-learn>=1.7.2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

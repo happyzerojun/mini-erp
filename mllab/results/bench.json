@@ -1,0 +1,88 @@
+{
+ "version": "2dd71a46cd66",
+ "rows": 3577,
+ "machine": "Apple Silicon Mac, 단일 스레드 설정(torch, onnxruntime)",
+ "onnx_vs_torch": {
+  "max_abs_diff": 0.000457763671875,
+  "mean_abs_diff": 1.9688563043018803e-05,
+  "max_pred": 539.9688110351562
+ },
+ "single_row_model_only": {
+  "lightgbm": {
+   "p50_ms": 0.0274,
+   "p95_ms": 0.0361,
+   "p99_ms": 0.0404
+  },
+  "mlp_torch": {
+   "p50_ms": 0.0334,
+   "p95_ms": 0.0422,
+   "p99_ms": 0.0503
+  },
+  "mlp_onnx": {
+   "p50_ms": 0.0071,
+   "p95_ms": 0.0088,
+   "p99_ms": 0.0155
+  }
+ },
+ "single_row_with_features_prep": {
+  "lightgbm": {
+   "p50_ms": 0.2207,
+   "p95_ms": 0.2343,
+   "p99_ms": 0.2826
+  },
+  "mlp": {
+   "p50_ms": 0.2315,
+   "p95_ms": 0.2422,
+   "p99_ms": 0.3083
+  },
+  "mlp_onnx": {
+   "p50_ms": 0.206,
+   "p95_ms": 0.2192,
+   "p99_ms": 0.2684
+  }
+ },
+ "throughput_rows_per_sec(model_only)": {
+  "lightgbm": {
+   "1": 47170,
+   "32": 78240,
+   "256": 64082,
+   "3000": 65329
+  },
+  "mlp_torch": {
+   "1": 29606,
+   "32": 683133,
+   "256": 4304444,
+   "3000": 14299058
+  },
+  "mlp_onnx": {
+   "1": 142877,
+   "32": 2738206,
+   "256": 5356222,
+   "3000": 6486509
+  }
+ },
+ "http": {
+  "online_lightgbm": {
+   "p50_ms": 1.2738,
+   "p95_ms": 1.347,
+   "p99_ms": 1.5017,
+   "requests_per_sec": 781
+  },
+  "batch1000_lightgbm": {
+   "median_total_ms(7회)": 49.0,
+   "min_ms": 48.4,
+   "rows_per_sec": 20403
+  },
+  "online_mlp_onnx": {
+   "p50_ms": 1.2583,
+   "p95_ms": 1.3098,
+   "p99_ms": 1.48,
+   "requests_per_sec": 793
+  },
+  "batch1000_mlp_onnx": {
+   "median_total_ms(7회)": 45.7,
+   "min_ms": 45.3,
+   "rows_per_sec": 21878
+  }
+ }
+}

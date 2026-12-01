@@ -1,0 +1,134 @@
+{
+ "z=0.0": {
+  "oracle(완벽한 예측, 참고)": {
+   "stockout_item_days": 0,
+   "of_item_days": 3577,
+   "fill_rate": 1.0,
+   "avg_end_inventory_per_item_day": 0.0,
+   "avg_daily_demand": 71.7
+  },
+  "ERP 고전(ma28 + z·std28)": {
+   "stockout_item_days": 1554,
+   "of_item_days": 3577,
+   "fill_rate": 0.8035,
+   "avg_end_inventory_per_item_day": 13.8,
+   "avg_daily_demand": 71.7
+  },
+  "baseline_lag7": {
+   "stockout_item_days": 1695,
+   "of_item_days": 3577,
+   "fill_rate": 0.7924,
+   "avg_end_inventory_per_item_day": 17.8,
+   "avg_daily_demand": 71.7
+  },
+  "ets_weekly": {
+   "stockout_item_days": 1655,
+   "of_item_days": 3577,
+   "fill_rate": 0.8229,
+   "avg_end_inventory_per_item_day": 13.3,
+   "avg_daily_demand": 71.7
+  },
+  "lightgbm": {
+   "stockout_item_days": 1820,
+   "of_item_days": 3577,
+   "fill_rate": 0.8285,
+   "avg_end_inventory_per_item_day": 7.7,
+   "avg_daily_demand": 71.7
+  },
+  "mlp": {
+   "stockout_item_days": 1930,
+   "of_item_days": 3577,
+   "fill_rate": 0.8221,
+   "avg_end_inventory_per_item_day": 7.1,
+   "avg_daily_demand": 71.7
+  }
+ },
+ "z=1.28": {
+  "oracle(완벽한 예측, 참고)": {
+   "stockout_item_days": 0,
+   "of_item_days": 3577,
+   "fill_rate": 1.0,
+   "avg_end_inventory_per_item_day": 0.0,
+   "avg_daily_demand": 71.7
+  },
+  "ERP 고전(ma28 + z·std28)": {
+   "stockout_item_days": 431,
+   "of_item_days": 3577,
+   "fill_rate": 0.9393,
+   "avg_end_inventory_per_item_day": 49.5,
+   "avg_daily_demand": 71.7
+  },
+  "baseline_lag7": {
+   "stockout_item_days": 354,
+   "of_item_days": 3577,
+   "fill_rate": 0.9483,
+   "avg_end_inventory_per_item_day": 54.3,
+   "avg_daily_demand": 71.7
+  },
+  "ets_weekly": {
+   "stockout_item_days": 351,
+   "of_item_days": 3577,
+   "fill_rate": 0.9453,
+   "avg_end_inventory_per_item_day": 44.0,
+   "avg_daily_demand": 71.7
+  },
+  "lightgbm": {
+   "stockout_item_days": 491,
+   "of_item_days": 3577,
+   "fill_rate": 0.9517,
+   "avg_end_inventory_per_item_day": 28.9,
+   "avg_daily_demand": 71.7
+  },
+  "mlp": {
+   "stockout_item_days": 496,
+   "of_item_days": 3577,
+   "fill_rate": 0.9513,
+   "avg_end_inventory_per_item_day": 28.4,
+   "avg_daily_demand": 71.7
+  }
+ },
+ "z=1.65": {
+  "oracle(완벽한 예측, 참고)": {
+   "stockout_item_days": 0,
+   "of_item_days": 3577,
+   "fill_rate": 1.0,
+   "avg_end_inventory_per_item_day": 0.0,
+   "avg_daily_demand": 71.7
+  },
+  "ERP 고전(ma28 + z·std28)": {
+   "stockout_item_days": 288,
+   "of_item_days": 3577,
+   "fill_rate": 0.9543,
+   "avg_end_inventory_per_item_day": 61.5,
+   "avg_daily_demand": 71.7
+  },
+  "baseline_lag7": {
+   "stockout_item_days": 225,
+   "of_item_days": 3577,
+   "fill_rate": 0.962,
+   "avg_end_inventory_per_item_day": 67.1,
+   "avg_daily_demand": 71.7
+  },
+  "ets_weekly": {
+   "stockout_item_days": 261,
+   "of_item_days": 3577,
+   "fill_rate": 0.9571,
+   "avg_end_inventory_per_item_day": 54.6,
+   "avg_daily_demand": 71.7
+  },
+  "lightgbm": {
+   "stockout_item_days": 342,
+   "of_item_days": 3577,
+   "fill_rate": 0.9656,
+   "avg_end_inventory_per_item_day": 36.6,
+   "avg_daily_demand": 71.7
+  },
+  "mlp": {
+   "stockout_item_days": 335,
+   "of_item_days": 3577,
+   "fill_rate": 0.965,
+   "avg_end_inventory_per_item_day": 36.3,
+   "avg_daily_demand": 71.7
+  }
+ }
+}

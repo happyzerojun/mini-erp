@@ -1,0 +1,76 @@
+{
+ "rows": {
+  "train": 20029,
+  "valid": 3606,
+  "test": 3577
+ },
+ "seed": 42,
+ "metrics": {
+  "valid": {
+   "baseline_lag7": {
+    "mae": 29.758,
+    "wape": 0.4272,
+    "bias": -0.0022
+   },
+   "baseline_ma7": {
+    "mae": 29.009,
+    "wape": 0.4165,
+    "bias": -0.0069
+   },
+   "ets_weekly": {
+    "mae": 24.644,
+    "wape": 0.3538,
+    "bias": -0.0039
+   },
+   "lightgbm": {
+    "mae": 18.77,
+    "wape": 0.2695,
+    "bias": -0.0427
+   },
+   "mlp": {
+    "mae": 19.072,
+    "wape": 0.2738,
+    "bias": -0.0762
+   }
+  },
+  "test": {
+   "baseline_lag7": {
+    "mae": 30.946,
+    "wape": 0.4318,
+    "bias": 0.0047
+   },
+   "baseline_ma7": {
+    "mae": 30.324,
+    "wape": 0.4231,
+    "bias": 0.0045
+   },
+   "ets_weekly": {
+    "mae": 25.739,
+    "wape": 0.3591,
+    "bias": 0.0042
+   },
+   "lightgbm": {
+    "mae": 19.957,
+    "wape": 0.2785,
+    "bias": -0.0649
+   },
+   "mlp": {
+    "mae": 19.878,
+    "wape": 0.2773,
+    "bias": -0.0792
+   }
+  }
+ },
+ "lgbm": {
+  "num_leaves": 63,
+  "best_iteration": 249,
+  "valid_mae": 18.770214285705816
+ },
+ "mlp": {
+  "valid_mae": 19.07181684784405,
+  "best_epoch": 15,
+  "hidden": 64
+ },
+ "seconds": 65.1,
+ "model_version": "2dd71a46cd66"
+}

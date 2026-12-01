@@ -1,0 +1,227 @@
+{
+ "eval_window": "2025-11-01~2025-12-30",
+ "scenarios": {
+  "none": {
+   "baseline_lag7": {
+    "wape": 0.4349,
+    "bias": 0.005
+   },
+   "lightgbm": {
+    "wape": 0.2817,
+    "bias": -0.065
+   },
+   "mlp": {
+    "wape": 0.2789,
+    "bias": -0.0796
+   },
+   "drift": {
+    "lag_7": {
+     "psi": 0.0119,
+     "ks_stat": 0.0295,
+     "ks_p": 0.27502947111736264,
+     "alert": false
+    },
+    "ma7": {
+     "psi": 0.0604,
+     "ks_stat": 0.0764,
+     "ks_p": 6.072170561553916e-06,
+     "alert": true
+    },
+    "ma28": {
+     "psi": 0.1246,
+     "ks_stat": 0.072,
+     "ks_p": 2.450830735831144e-05,
+     "alert": true
+    },
+    "std28": {
+     "psi": 0.0348,
+     "ks_stat": 0.059,
+     "ks_p": 0.001004698540619609,
+     "alert": false
+    }
+   },
+   "alert_psi": false,
+   "alert_ks": true
+  },
+  "level_x1.5": {
+   "baseline_lag7": {
+    "wape": 0.4349,
+    "bias": 0.005
+   },
+   "lightgbm": {
+    "wape": 0.3022,
+    "bias": -0.13
+   },
+   "mlp": {
+    "wape": 0.2818,
+    "bias": -0.0926
+   },
+   "drift": {
+    "lag_7": {
+     "psi": 0.295,
+     "ks_stat": 0.2202,
+     "ks_p": 3.524423552721693e-48,
+     "alert": true
+    },
+    "ma7": {
+     "psi": 0.6479,
+     "ks_stat": 0.271,
+     "ks_p": 1.810729386720427e-70,
+     "alert": true
+    },
+    "ma28": {
+     "psi": 0.7707,
+     "ks_stat": 0.2767,
+     "ks_p": 1.668338081494267e-73,
+     "alert": true
+    },
+    "std28": {
+     "psi": 0.5992,
+     "ks_stat": 0.3002,
+     "ks_p": 1.2088580076899277e-86,
+     "alert": true
+    }
+   },
+   "alert_psi": true,
+   "alert_ks": true
+  },
+  "level_x3": {
+   "baseline_lag7": {
+    "wape": 0.4349,
+    "bias": 0.005
+   },
+   "lightgbm": {
+    "wape": 0.4328,
+    "bias": -0.349
+   },
+   "mlp": {
+    "wape": 0.2889,
+    "bias": -0.0619
+   },
+   "drift": {
+    "lag_7": {
+     "psi": 1.8221,
+     "ks_stat": 0.543,
+     "ks_p": 2.748115522049737e-304,
+     "alert": true
+    },
+    "ma7": {
+     "psi": 3.1646,
+     "ks_stat": 0.6469,
+     "ks_p": 0.0,
+     "alert": true
+    },
+    "ma28": {
+     "psi": 3.6971,
+     "ks_stat": 0.6741,
+     "ks_p": 0.0,
+     "alert": true
+    },
+    "std28": {
+     "psi": 3.4123,
+     "ks_stat": 0.6271,
+     "ks_p": 0.0,
+     "alert": true
+    }
+   },
+   "alert_psi": true,
+   "alert_ks": true
+  },
+  "weekend_x2.5": {
+   "baseline_lag7": {
+    "wape": 0.4393,
+    "bias": 0.0069
+   },
+   "lightgbm": {
+    "wape": 0.352,
+    "bias": -0.1054
+   },
+   "mlp": {
+    "wape": 0.3681,
+    "bias": -0.0818
+   },
+   "drift": {
+    "lag_7": {
+     "psi": 0.1804,
+     "ks_stat": 0.1544,
+     "ks_p": 7.766136482678981e-24,
+     "alert": true
+    },
+    "ma7": {
+     "psi": 0.3112,
+     "ks_stat": 0.1841,
+     "ks_p": 1.4868442423413524e-32,
+     "alert": true
+    },
+    "ma28": {
+     "psi": 0.3604,
+     "ks_stat": 0.1977,
+     "ks_p": 1.7275948132306463e-37,
+     "alert": true
+    },
+    "std28": {
+     "psi": 0.1849,
+     "ks_stat": 0.14,
+     "ks_p": 5.591755747058709e-19,
+     "alert": true
+    }
+   },
+   "alert_psi": true,
+   "alert_ks": true
+  },
+  "promo_x3": {
+   "baseline_lag7": {
+    "wape": 0.5026,
+    "bias": 0.0055
+   },
+   "lightgbm": {
+    "wape": 0.2927,
+    "bias": -0.0133
+   },
+   "mlp": {
+    "wape": 0.2845,
+    "bias": -0.0363
+   },
+   "drift": {
+    "lag_7": {
+     "psi": 0.0229,
+     "ks_stat": 0.0645,
+     "ks_p": 0.00016513883919105741,
+     "alert": true
+    },
+    "ma7": {
+     "psi": 0.1188,
+     "ks_stat": 0.1175,
+     "ks_p": 1.7388390653141803e-13,
+     "alert": true
+    },
+    "ma28": {
+     "psi": 0.223,
+     "ks_stat": 0.1256,
+     "ks_p": 2.3501790369948616e-15,
+     "alert": true
+    },
+    "std28": {
+     "psi": 0.3209,
+     "ks_stat": 0.2219,
+     "ks_p": 3.1669574141448592e-47,
+     "alert": true
+    }
+   },
+   "alert_psi": true,
+   "alert_ks": true
+  }
+ },
+ "false_alarm": {
+  "7일 창(변화 없음, 7일씩 이동)": {
+   "windows": 13,
+   "psi_rule_alerts": 8,
+   "ks_rule_alerts": 2
+  },
+  "28일 창(변화 없음, 7일씩 이동)": {
+   "windows": 10,
+   "psi_rule_alerts": 0,
+   "ks_rule_alerts": 10
+  }
+ }
+}
