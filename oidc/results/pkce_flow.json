@@ -1,0 +1,6 @@
+{
+ "code_challenge_method": "S256",
+ "token_request_has_code_verifier": true,
+ "claims_shown": "{\n \"iss\": \"http://localhost:8180/realms/erp\",\n \"aud\": \"erp-api\",\n \"roles\": [\n  \"ADMIN\"\n ],\n \"expires_in\": 60\n}",
+ "gateway_response": "{\"me\":{\"sub\":\"07f83cca-6e9a-4077-868c-e456e7ec6a98\",\"roles\":[\"ROLE_ADMIN\"]},\"delete_status\":200}"
+}

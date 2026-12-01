@@ -1,0 +1,98 @@
+{
+ "before_logout": {
+  "gateway": 200,
+  "userinfo": 200
+ },
+ "logout_status": 204,
+ "after_logout_immediately": {
+  "gateway(로컬 JWT 검증)": 200,
+  "userinfo(IdP 조회)": 401,
+  "refresh_with_old_refresh_token": 400
+ },
+ "logout 뒤 게이트웨이가 액세스 토큰을 거부하기까지(초). 액세스 토큰 수명 60초": {
+  "first_401_after_logout_s": 65.3,
+  "token_age_at_first_401_s": 65.3,
+  "samples": [
+   [
+    0.1,
+    200
+   ],
+   [
+    6.2,
+    200
+   ],
+   [
+    12.3,
+    200
+   ],
+   [
+    18.5,
+    200
+   ],
+   [
+    24.6,
+    200
+   ],
+   [
+    30.7,
+    200
+   ],
+   [
+    36.8,
+    200
+   ],
+   [
+    42.9,
+    200
+   ],
+   [
+    49.0,
+    200
+   ],
+   [
+    55.1,
+    200
+   ],
+   [
+    61.2,
+    200
+   ],
+   [
+    65.3,
+    401
+   ]
+  ]
+ },
+ "refresh_reuse_default(Revoke Refresh Token=off)": {
+  "first_use": 200,
+  "reuse_old_token": 200
+ },
+ "refresh_reuse_rotation(Revoke Refresh Token=on)": {
+  "first_use": 200,
+  "reuse_old_token": 400,
+  "error": "Maximum allowed refresh token reuse exceeded"
+ },
+ "refresh_call_ms": {
+  "n": 60,
+  "p50": 6.0,
+  "p95": 8.5
+ },
+ "수명별 노출 창과 갱신 횟수(사용자 1명, 활동 중 1시간)": {
+  "60초": {
+   "로그아웃 뒤 최대 유효 시간(초)": 60,
+   "시간당 갱신 호출": 60.0
+  },
+  "300초": {
+   "로그아웃 뒤 최대 유효 시간(초)": 300,
+   "시간당 갱신 호출": 12.0
+  },
+  "900초": {
+   "로그아웃 뒤 최대 유효 시간(초)": 900,
+   "시간당 갱신 호출": 4.0
+  },
+  "1800초": {
+   "로그아웃 뒤 최대 유효 시간(초)": 1800,
+   "시간당 갱신 호출": 2.0
+  }
+ }
+}

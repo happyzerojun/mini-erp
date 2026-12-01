@@ -1,0 +1,132 @@
+{
+ "cases": [
+  {
+   "case": "토큰 없음",
+   "expected": 401,
+   "gateway": 401,
+   "resource_direct": 401,
+   "pass": true
+  },
+  {
+   "case": "정상 VIEWER 조회",
+   "expected": 200,
+   "gateway": 200,
+   "resource_direct": 200,
+   "pass": true
+  },
+  {
+   "case": "VIEWER 가 재고 조정(역할 부족)",
+   "expected": 403,
+   "gateway": 403,
+   "resource_direct": 403,
+   "pass": true
+  },
+  {
+   "case": "STOCK_MANAGER 재고 조정",
+   "expected": 200,
+   "gateway": 200,
+   "resource_direct": 200,
+   "pass": true
+  },
+  {
+   "case": "STOCK_MANAGER 가 삭제(역할 부족)",
+   "expected": 403,
+   "gateway": 403,
+   "resource_direct": 403,
+   "pass": true
+  },
+  {
+   "case": "ADMIN 삭제",
+   "expected": 200,
+   "gateway": 200,
+   "resource_direct": 200,
+   "pass": true
+  },
+  {
+   "case": "서명 변조(마지막 글자 수정)",
+   "expected": 401,
+   "gateway": 401,
+   "resource_direct": 401,
+   "pass": true
+  },
+  {
+   "case": "페이로드 변조(VIEWER→ADMIN, 서명 유지)",
+   "expected": 401,
+   "gateway": 401,
+   "resource_direct": 401,
+   "pass": true
+  },
+  {
+   "case": "alg none",
+   "expected": 401,
+   "gateway": 401,
+   "resource_direct": 401,
+   "pass": true
+  },
+  {
+   "case": "HS256 알고리즘 혼동(공개키 자료를 비밀로)",
+   "expected": 401,
+   "gateway": 401,
+   "resource_direct": 401,
+   "pass": true
+  },
+  {
+   "case": "다른 audience(other-app 토큰)",
+   "expected": 401,
+   "gateway": 401,
+   "resource_direct": 401,
+   "pass": true
+  },
+  {
+   "case": "다른 issuer(공격자 키, issuer 위조)",
+   "expected": 401,
+   "gateway": 401,
+   "resource_direct": 401,
+   "pass": true
+  },
+  {
+   "case": "올바른 issuer + 공격자 키 + 같은 kid",
+   "expected": 401,
+   "gateway": 401,
+   "resource_direct": 401,
+   "pass": true
+  },
+  {
+   "case": "올바른 issuer + 공격자 키 + 모르는 kid",
+   "expected": 401,
+   "gateway": 401,
+   "resource_direct": 401,
+   "pass": true
+  },
+  {
+   "case": "Bearer 문자열이 JWT 아님",
+   "expected": 401,
+   "gateway": 401,
+   "resource_direct": 401,
+   "pass": true
+  },
+  {
+   "case": "만료된 토큰(발급 후 70초)",
+   "expected": 401,
+   "gateway": 401,
+   "resource_direct": 401,
+   "pass": true
+  }
+ ],
+ "all_pass": true,
+ "auth_failure_cases": 13,
+ "auth_failure_passed_through": 0,
+ "header_forgery_via_gateway_strip_on": {
+  "status": 200,
+  "body": {
+   "sub": "1588441c-931e-4bbb-b814-37658a912cf0",
+   "userHeaders": {
+    "x-user-id": "1588441c-931e-4bbb-b814-37658a912cf0",
+    "x-user-roles": "VIEWER"
+   },
+   "roles": [
+    "ROLE_VIEWER"
+   ]
+  }
+ }
+}

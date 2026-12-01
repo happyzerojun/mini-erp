@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>OIDC PKCE 실습</title></head>
+<body>
+<!-- AI와 함께 작성한 코드다. Authorization Code + PKCE(S256) 흐름을 브라우저에서 직접 수행하는 실습 페이지. 로컬 Keycloak 전용. -->
+<h1>OIDC Authorization Code + PKCE</h1>
+<button id="login">로그인</button> <button id="logout" hidden>로그아웃</button>
+<p id="status" role="status"></p>
+<pre id="claims"></pre>
+<pre id="out"></pre>
+<script>
+const KC = 'http://localhost:8180/realms/erp/protocol/openid-connect', GW = 'http://localhost:8080', CLIENT = 'erp-web', REDIRECT = 'http://localhost:3000/';
+const b64url = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+let tokens = null;
+document.getElementById('login').onclick = async () => {
+  const verifier = b64url(crypto.getRandomValues(new Uint8Array(48)));
+  const challenge = b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)));
+  const state = b64url(crypto.getRandomValues(new Uint8Array(16)));
+  sessionStorage.setItem('pkce', JSON.stringify({ verifier, state }));
+  location.href = `${KC}/auth?client_id=${CLIENT}&redirect_uri=${encodeURIComponent(REDIRECT)}&response_type=code&scope=openid&state=${state}&code_challenge=${challenge}&code_challenge_method=S256`;
+};
+document.getElementById('logout').onclick = async () => {
+  await fetch(`${KC}/logout`, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ client_id: CLIENT, refresh_token: tokens.refresh_token }) });
+  tokens = null; document.getElementById('status').textContent = '로그아웃됨'; document.getElementById('claims').textContent = ''; document.getElementById('out').textContent = '';
+};
+(async () => {
+  const q = new URLSearchParams(location.search);
+  if (!q.get('code')) return;
+  const saved = JSON.parse(sessionStorage.getItem('pkce') || '{}');
+  if (q.get('state') !== saved.state) { document.getElementById('status').textContent = 'state 불일치'; return; }
+  const r = await fetch(`${KC}/token`, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ grant_type: 'authorization_code', client_id: CLIENT, code: q.get('code'), redirect_uri: REDIRECT, code_verifier: saved.verifier }) });
+  tokens = await r.json();
+  if (!r.ok) { document.getElementById('status').textContent = '토큰 교환 실패: ' + JSON.stringify(tokens); return; }
+  history.replaceState({}, '', '/');
+  const claims = JSON.parse(atob(tokens.access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+  document.getElementById('status').textContent = '로그인됨: ' + claims.preferred_username;
+  document.getElementById('claims').textContent = JSON.stringify({ iss: claims.iss, aud: claims.aud, roles: claims.realm_access.roles, expires_in: tokens.expires_in }, null, 1);
+  document.getElementById('logout').hidden = false;
+  const me = await fetch(`${GW}/api/me`, { headers: { authorization: 'Bearer ' + tokens.access_token } });
+  const del = await fetch(`${GW}/api/stocks/ITM-NONE`, { method: 'DELETE', headers: { authorization: 'Bearer ' + tokens.access_token } });
+  document.getElementById('out').textContent = JSON.stringify({ me: await me.json(), delete_status: del.status });
+})();
+</script>
+</body></html>

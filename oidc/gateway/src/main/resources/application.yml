@@ -1,0 +1,26 @@
+server: { port: 8080 }
+oidc:
+  issuer: ${OIDC_ISSUER:http://localhost:8180/realms/erp}
+  jwks-uri: ${OIDC_JWKS_URI:http://localhost:8180/realms/erp/protocol/openid-connect/certs}
+  audience: erp-api
+  jwks-ttl-ms: ${JWKS_TTL_MS:300000}
+  jwks-stale-ms: ${JWKS_STALE_MS:0}
+  jwks-min-refetch-ms: ${JWKS_MIN_REFETCH_MS:10000}
+gateway:
+  strip-inbound-user-headers: ${STRIP_USER_HEADERS:true}
+  rate-capacity: ${RATE_CAPACITY:30}
+  rate-per-second: ${RATE_PER_SECOND:30}
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: erp-api
+          uri: ${DOWNSTREAM_URL:http://localhost:8081}
+          predicates: [Path=/api/**]
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: ["http://localhost:3000"]
+            allowedMethods: [GET, POST, DELETE, OPTIONS]
+            allowedHeaders: ["*"]
+management: { endpoints: { web: { exposure: { include: health } } } }

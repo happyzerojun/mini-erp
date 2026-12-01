@@ -1,0 +1,63 @@
+{
+ "requests_each": 1500,
+ "resource_health_no_auth": {
+  "n": 1500,
+  "p50_ms": 1.76,
+  "p95_ms": 2.72,
+  "p99_ms": 3.38
+ },
+ "resource_api_me_jwks_hit": {
+  "n": 1500,
+  "p50_ms": 1.82,
+  "p95_ms": 2.65,
+  "p99_ms": 3.24
+ },
+ "gateway_api_me_jwks_hit": {
+  "n": 1500,
+  "p50_ms": 3.2,
+  "p95_ms": 4.61,
+  "p99_ms": 6.08
+ },
+ "token_validation_overhead_p50_ms": 0.06,
+ "gateway_added_p50_ms": 1.38,
+ "gateway_added_p95_ms": 1.96,
+ "resource_jwks_miss": {
+  "n": 40,
+  "p50_ms": 4.86,
+  "p95_ms": 6.52,
+  "p99_ms": 14.57
+ },
+ "gateway_jwks_miss": {
+  "n": 40,
+  "p50_ms": 6.57,
+  "p95_ms": 8.71,
+  "p99_ms": 10.03
+ },
+ "jwks_fetch_only_ms_resource": {
+  "n": 40,
+  "p50_ms": 2,
+  "p95_ms": 3,
+  "p99_ms": 8
+ },
+ "jwks_fetch_only_ms_gateway": {
+  "n": 40,
+  "p50_ms": 2,
+  "p95_ms": 2,
+  "p99_ms": 3
+ },
+ "idp_userinfo_call": {
+  "n": 200,
+  "p50_ms": 2.52,
+  "p95_ms": 3.42,
+  "p99_ms": 4.03
+ },
+ "rate_limit": {
+  "capacity": 30,
+  "refill_per_s": 30,
+  "requests": 200,
+  "elapsed_s": 1.24,
+  "ok_200": 62,
+  "too_many_429": 138,
+  "offered_rps": 162
+ }
+}

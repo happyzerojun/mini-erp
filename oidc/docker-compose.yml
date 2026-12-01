@@ -1,0 +1,41 @@
+# 로컬 실습용. backend 네트워크는 internal 이라 호스트에서 resource 에 직접 닿을 수 없다(게이트웨이 우회 차단).
+name: oidc
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    command: ["start-dev", "--import-realm"]
+    env_file: .env
+    environment:
+      KC_HOSTNAME: http://localhost:8180
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_HTTP_ENABLED: "true"
+    volumes: ["./keycloak/realm-erp.json:/opt/keycloak/data/import/realm-erp.json:ro"]
+    ports: ["127.0.0.1:8180:8080"]
+    networks: [frontend, backend]
+  resource:
+    build: { context: ., args: { JAR: resource-server/target/resource-server-0.1.0.jar } }
+    environment:
+      OIDC_ISSUER: http://localhost:8180/realms/erp
+      OIDC_JWKS_URI: http://keycloak:8080/realms/erp/protocol/openid-connect/certs
+      AUTH_MODE: ${AUTH_MODE:-jwt}
+      JWKS_TTL_MS: ${JWKS_TTL_MS:-300000}
+      JWKS_STALE_MS: ${JWKS_STALE_MS:-0}
+      JWKS_MIN_REFETCH_MS: ${JWKS_MIN_REFETCH_MS:-10000}
+    networks: [backend]
+  gateway:
+    build: { context: ., args: { JAR: gateway/target/gateway-0.1.0.jar } }
+    environment:
+      OIDC_ISSUER: http://localhost:8180/realms/erp
+      OIDC_JWKS_URI: http://keycloak:8080/realms/erp/protocol/openid-connect/certs
+      DOWNSTREAM_URL: http://resource:8081
+      JWKS_TTL_MS: ${JWKS_TTL_MS:-300000}
+      JWKS_STALE_MS: ${JWKS_STALE_MS:-0}
+      STRIP_USER_HEADERS: ${STRIP_USER_HEADERS:-true}
+      RATE_CAPACITY: ${RATE_CAPACITY:-30}
+      RATE_PER_SECOND: ${RATE_PER_SECOND:-30}
+      JWKS_MIN_REFETCH_MS: ${JWKS_MIN_REFETCH_MS:-10000}
+    ports: ["127.0.0.1:8080:8080"]
+    networks: [frontend, backend]
+networks:
+  frontend: {}
+  backend: { internal: true }

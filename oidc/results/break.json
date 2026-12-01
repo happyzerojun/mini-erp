@@ -1,0 +1,111 @@
+{
+ "JWKS 장애 70초(Keycloak 중지), JWKS 캐시 TTL 20초, stale_if_error 끔": {
+  "first_non_200_s": 22.5,
+  "ok_count": 10,
+  "total": 32,
+  "max_latency_ms": 2065.8,
+  "statuses": [
+   200,
+   500
+  ],
+  "samples": [
+   {
+    "t": 0.0,
+    "status": 200,
+    "ms": 31.7
+   },
+   {
+    "t": 10.2,
+    "status": 200,
+    "ms": 35.9
+   },
+   {
+    "t": 22.5,
+    "status": 500,
+    "ms": 2065.8
+   },
+   {
+    "t": 36.7,
+    "status": 500,
+    "ms": 26.2
+   },
+   {
+    "t": 46.8,
+    "status": 500,
+    "ms": 22.9
+   },
+   {
+    "t": 57.0,
+    "status": 500,
+    "ms": 23.1
+   },
+   {
+    "t": 67.2,
+    "status": 500,
+    "ms": 21.0
+   }
+  ],
+  "after_start_first_200_s": 4.2
+ },
+ "JWKS 장애 70초(Keycloak 중지), JWKS 캐시 TTL 20초, stale_if_error 120초": {
+  "first_non_200_s": null,
+  "ok_count": 31,
+  "total": 31,
+  "max_latency_ms": 4070.7,
+  "statuses": [
+   200
+  ],
+  "samples": [
+   {
+    "t": 0.0,
+    "status": 200,
+    "ms": 30.8
+   },
+   {
+    "t": 10.2,
+    "status": 200,
+    "ms": 34.6
+   },
+   {
+    "t": 24.5,
+    "status": 200,
+    "ms": 4069.2
+   },
+   {
+    "t": 38.7,
+    "status": 200,
+    "ms": 40.0
+   },
+   {
+    "t": 48.9,
+    "status": 200,
+    "ms": 34.4
+   },
+   {
+    "t": 59.1,
+    "status": 200,
+    "ms": 31.8
+   },
+   {
+    "t": 69.3,
+    "status": 200,
+    "ms": 34.5
+   }
+  ],
+  "after_start_first_200_s": 0.0
+ },
+ "가짜 kid 토큰 200개 폭주 시 JWKS 재조회 횟수": {
+  "minRefetch=10000ms": {
+   "requests": 200,
+   "all_401": true,
+   "jwks_refetches_triggered": 0,
+   "elapsed_s": 7.85
+  },
+  "minRefetch=0ms": {
+   "requests": 200,
+   "all_401": true,
+   "jwks_refetches_triggered": 200,
+   "elapsed_s": 8.33
+  }
+ }
+}

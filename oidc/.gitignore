@@ -1,0 +1,5 @@
+.env
+target/
+node_modules/
+results/*.out
+__pycache__/

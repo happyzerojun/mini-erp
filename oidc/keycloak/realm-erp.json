@@ -1,0 +1,27 @@
+{
+  "realm": "erp",
+  "enabled": true,
+  "sslRequired": "none",
+  "accessTokenLifespan": 60,
+  "ssoSessionIdleTimeout": 1800,
+  "roles": { "realm": [ { "name": "ADMIN" }, { "name": "STOCK_MANAGER" }, { "name": "VIEWER" } ] },
+  "groups": [
+    { "name": "admins", "realmRoles": [ "ADMIN" ] },
+    { "name": "stock-team", "realmRoles": [ "STOCK_MANAGER" ] },
+    { "name": "viewers", "realmRoles": [ "VIEWER" ] }
+  ],
+  "users": [
+    { "username": "alice", "enabled": true, "email": "alice@example.test", "emailVerified": true, "firstName": "Alice", "lastName": "Lab", "groups": [ "/admins" ], "credentials": [ { "type": "password", "value": "${LAB_USER_PASSWORD}", "temporary": false } ] },
+    { "username": "bob", "enabled": true, "email": "bob@example.test", "emailVerified": true, "firstName": "Bob", "lastName": "Lab", "groups": [ "/stock-team" ], "credentials": [ { "type": "password", "value": "${LAB_USER_PASSWORD}", "temporary": false } ] },
+    { "username": "carol", "enabled": true, "email": "carol@example.test", "emailVerified": true, "firstName": "Carol", "lastName": "Lab", "groups": [ "/viewers" ], "credentials": [ { "type": "password", "value": "${LAB_USER_PASSWORD}", "temporary": false } ] }
+  ],
+  "clients": [
+    {
+      "clientId": "erp-web", "enabled": true, "publicClient": true, "standardFlowEnabled": true, "directAccessGrantsEnabled": true,
+      "redirectUris": [ "http://localhost:3000/*" ], "webOrigins": [ "http://localhost:3000" ],
+      "attributes": { "pkce.code.challenge.method": "S256", "post.logout.redirect.uris": "http://localhost:3000/*" },
+      "protocolMappers": [ { "name": "audience-erp-api", "protocol": "openid-connect", "protocolMapper": "oidc-audience-mapper", "config": { "included.custom.audience": "erp-api", "access.token.claim": "true", "id.token.claim": "false" } } ]
+    },
+    { "clientId": "other-app", "enabled": true, "publicClient": true, "standardFlowEnabled": false, "directAccessGrantsEnabled": true }
+  ]
+}

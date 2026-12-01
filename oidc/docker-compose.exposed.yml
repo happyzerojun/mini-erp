@@ -1,0 +1,5 @@
+# 우회 실험용: resource 를 호스트에 직접 연다(네트워크 격리 없음).
+services:
+  resource:
+    ports: ["127.0.0.1:8081:8081"]
+    networks: [frontend, backend]

@@ -1,0 +1,20 @@
+{
+ "격리 배치, header-trust: 호스트에서 8081 직접 호출(위조 헤더)": "연결 거부(포트가 열려 있지 않음)",
+ "격리 배치, header-trust: 게이트웨이 경유, VIEWER 토큰 + 위조 헤더(ADMIN) 삭제": 403,
+ "격리 배치, header-trust: 게이트웨이 경유, ADMIN 토큰 삭제": 200,
+ "격리 배치, header-trust: 게이트웨이 경유, 토큰 없이 위조 헤더만": 401,
+ "격리 없음, header-trust: 8081 직접, 위조 헤더로 삭제": 200,
+ "격리 없음, header-trust: 8081 직접, 헤더 없음": 403,
+ "격리 없음, jwt 검증: 8081 직접, 위조 헤더만": 401,
+ "격리 없음, jwt 검증: 8081 직접, VIEWER 토큰으로 삭제(역할 부족)": 403,
+ "외부 X-User-* 제거 켬: 하위 서비스가 받은 X-User-* 헤더": {
+  "x-user-id": "1588441c-931e-4bbb-b814-37658a912cf0",
+  "x-user-roles": "VIEWER"
+ },
+ "외부 X-User-* 제거 끔: 하위 서비스가 받은 X-User-* 헤더": {
+  "x-user-dept": "finance",
+  "x-user-id": "1588441c-931e-4bbb-b814-37658a912cf0",
+  "x-user-role-override": "ADMIN",
+  "x-user-roles": "VIEWER"
+ }
+}
