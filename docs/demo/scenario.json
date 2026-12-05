@@ -1,0 +1,40 @@
+{
+ "title": "mini-erp · 재고 동시성·전표·월 마감 (Spring Boot + H2)",
+ "steps": [
+  {
+   "note": "품목 등록 (표준원가 1,000원)",
+   "cmd": "curl -s -XPOST localhost:18480/api/items -H 'Content-Type: application/json' -H 'X-Actor: demo' -d '{\"code\":\"BOLT-01\",\"name\":\"볼트\",\"standardCost\":1000}'",
+   "show": "curl -XPOST :18480/api/items -d '{\"code\":\"BOLT-01\",\"name\":\"볼트\",\"standardCost\":1000}'"
+  },
+  {
+   "note": "입고 10개 → 재고·수불·입고 전표·감사 로그가 한 트랜잭션",
+   "cmd": "curl -s -XPOST localhost:18480/api/stock/receipts -H 'Content-Type: application/json' -H 'X-Actor: demo' -d '{\"itemId\":1,\"qty\":10,\"unitCost\":1000,\"date\":\"2026-11-10\"}'",
+   "show": "curl -XPOST :18480/api/stock/receipts -d '{\"itemId\":1,\"qty\":10,\"unitCost\":1000,\"date\":\"2026-11-10\"}'"
+  },
+  {
+   "note": "재고(10)보다 많은 50개 출고 → 409, 아무것도 남지 않음",
+   "cmd": "curl -s -w '  [HTTP %{http_code}]' -XPOST localhost:18480/api/stock/shipments -H 'Content-Type: application/json' -H 'X-Actor: demo' -d '{\"itemId\":1,\"qty\":50,\"unitPrice\":1500,\"date\":\"2026-11-12\"}'",
+   "show": "curl -XPOST :18480/api/stock/shipments -d '{\"itemId\":1,\"qty\":50,\"unitPrice\":1500,\"date\":\"2026-11-12\"}'"
+  },
+  {
+   "note": "품목 2를 만들고 재고 10개에 1개짜리 출고 100건을 32개 동시에 (조건부 UPDATE)",
+   "cmd": "curl -s -o /dev/null -XPOST localhost:18480/api/items -H 'Content-Type: application/json' -d '{\"code\":\"NUT-01\",\"name\":\"너트\",\"standardCost\":100}' && curl -s -o /dev/null -XPOST localhost:18480/api/stock/receipts -H 'Content-Type: application/json' -d '{\"itemId\":2,\"qty\":10,\"unitCost\":100,\"date\":\"2026-12-03\"}' && seq 100 | xargs -P 32 -I{} curl -s -o /dev/null -w '%{http_code}\\n' -XPOST localhost:18480/api/stock/shipments -H 'Content-Type: application/json' -d '{\"itemId\":2,\"qty\":1,\"unitPrice\":150,\"date\":\"2026-12-03\"}' | sort | uniq -c",
+   "show": "seq 100 | xargs -P 32 -I{} curl -XPOST :18480/api/stock/shipments -d '{\"itemId\":2,\"qty\":1}' -w '%{http_code}\\n' | sort | uniq -c"
+  },
+  {
+   "note": "현재고 0, 수불 합계도 0 (초과 출고 없음)",
+   "cmd": "curl -s localhost:18480/api/stocks/2",
+   "show": "curl :18480/api/stocks/2"
+  },
+  {
+   "note": "11월 마감 후 11월 날짜 출고 → 423",
+   "cmd": "curl -s -XPOST localhost:18480/api/periods/2026-11/close && echo && curl -s -w '  [HTTP %{http_code}]' -XPOST localhost:18480/api/stock/shipments -H 'Content-Type: application/json' -d '{\"itemId\":1,\"qty\":1,\"unitPrice\":1500,\"date\":\"2026-11-20\"}'",
+   "show": "curl -XPOST :18480/api/periods/2026-11/close; curl -XPOST :18480/api/stock/shipments -d '{\"itemId\":1,\"qty\":1,\"date\":\"2026-11-20\"}'"
+  },
+  {
+   "note": "정합성 점검: 재고≠수불합 품목, 차대 불일치 전표",
+   "cmd": "curl -s localhost:18480/api/reports/integrity",
+   "show": "curl :18480/api/reports/integrity"
+  }
+ ]
+}
