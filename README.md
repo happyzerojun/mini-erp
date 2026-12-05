@@ -1,8 +1,10 @@
 <div align="center">
   <img width="160" height="160" alt="미니 ERP 계산기 캐릭터" src="images/logo.png" />
+  <h1>미니 ERP: 재고 동시성·복식부기 전표·월 마감·감사 로그</h1>
+  <p><a href="https://github.com/happyzerojun/mini-erp/actions/workflows/ci.yml"><img src="https://github.com/happyzerojun/mini-erp/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a></p>
+  <p><strong>동시에 들어온 출고 요청에도 재고가 음수가 되지 않고, 마감한 달의 숫자는 바뀌지 않는 ERP 핵심 업무 백엔드</strong></p>
+  <p>🧪 <b>테스트</b> 14개 (H2 · PostgreSQL 16 · Oracle Free 23 모두 통과) &nbsp;·&nbsp; ⚠️ 모든 품목·거래처·금액은 <b>가상 데이터</b></p>
 </div>
-
-# 미니 ERP: 재고 동시성·복식부기 전표·월 마감·감사 로그
 
 > **가상 데이터로 만든 개인 학습 프로젝트입니다.** 품목·거래처·금액은 모두 테스트용 가상 값이고, 실제 회사 데이터나 상용 ERP(더존 등)의 소스·화면·모듈을 사용하거나 재현하지 않았습니다. 상용 ERP를 써 본 경험이 아니라, ERP의 핵심 업무(재고 정합성, 전표 정합성, 마감 통제)를 직접 설계하고 구현해 본 기록입니다. 아래 수치는 한 대의 개발 머신(H2 인메모리, 같은 머신의 로컬 PostgreSQL 16)에서 잰 값이라 운영 환경 성능을 뜻하지 않습니다.
 
@@ -11,6 +13,20 @@
 - **문제**: 두 요청이 동시에 재고를 읽고 각자 차감하면 재고가 음수가 되거나 초과 출고가 나간다. 입출고와 전표가 따로 저장되면 한쪽만 남고, 마감한 달의 숫자가 사후에 바뀌면 결산이 어긋난다.
 - **해결**: 재고 차감을 조건부 UPDATE, `@Version` 낙관적 락, `SELECT ... FOR UPDATE` 세 방식으로 구현해 같은 시나리오로 비교했다. 입출고 한 건은 기간 검사, 재고 변경, 수불 이력, 복식부기 전표, 감사 로그를 한 트랜잭션으로 묶어 어느 단계가 실패해도 전부 롤백한다. 전표와 수불·감사 로그는 INSERT 전용이고, 마감한 달은 입고·출고·전표·역분개가 모두 423으로 막히며 정정은 열린 달의 역분개 전표로만 한다.
 - **결과**: H2와 PostgreSQL 16 양쪽에서 테스트 14개 통과. 재고 10개에 요청 100건(스레드 32)을 동시에 보내면 세 방식 모두 정확히 10건만 성공하고 최종 재고가 0이다. 락 없이 읽고 덮어쓰는 비교용 방식은 PostgreSQL에서 100건이 전부 성공(90개 초과 출고), H2에서는 70건 성공(60개 초과)했다. 이 방식의 값은 실행마다 달라진다(아래 "락 없음 결과의 변동" 참고). Swagger UI, Docker Compose 구성, 장애 점검·롤백 runbook, 정합성 점검 API를 갖췄다.
+
+## 💻 Tech Stack
+
+| 구분 | 기술 |
+|---|---|
+| **Backend** | ![Java 21](https://img.shields.io/badge/Java_21-007396?style=flat&logo=openjdk&logoColor=white) ![Spring Boot 3.4](https://img.shields.io/badge/Spring_Boot_3.4-6DB33F?style=flat&logo=springboot&logoColor=white) ![Spring Data JPA](https://img.shields.io/badge/Spring_Data_JPA-6DB33F?style=flat&logo=spring&logoColor=white) ![Maven](https://img.shields.io/badge/Maven-C71A36?style=flat&logo=apachemaven&logoColor=white) ![springdoc](https://img.shields.io/badge/Swagger_UI-85EA2D?style=flat&logo=swagger&logoColor=black) |
+| **Database** | ![H2](https://img.shields.io/badge/H2-09476B?style=flat&logo=h2database&logoColor=white) ![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL_16-4169E1?style=flat&logo=postgresql&logoColor=white) ![Oracle Free 23](https://img.shields.io/badge/Oracle_Free_23-F80000?style=flat&logo=oracle&logoColor=white) |
+| **Test / Infra** | ![JUnit5](https://img.shields.io/badge/JUnit5-25A162?style=flat&logo=junit5&logoColor=white) ![Docker Compose](https://img.shields.io/badge/Docker_Compose-2496ED?style=flat&logo=docker&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat&logo=githubactions&logoColor=white) |
+
+## ✨ 화면
+
+`mvn spring-boot:run`(H2)으로 띄운 앱에 curl을 보낸 실제 실행 결과예요. 재고 10개에 1개짜리 출고 100건을 32개씩 동시에 보내도 정확히 10건만 성공하고, 마감한 달의 출고는 423으로 막혀요. 명령 목록은 [docs/demo/scenario.json](docs/demo/scenario.json), 영상은 [docs/demo/demo.mp4](docs/demo/demo.mp4)예요.
+
+<img src="docs/demo/demo.gif" width="760" alt="재고 동시성·마감 시연"/>
 
 ## 구조
 
