@@ -24,9 +24,11 @@
 
 ## ✨ 화면
 
-**▶ 내레이션 시연 영상 (61초, 목소리·배경음 포함)** 이미지를 누르면 영상이 열려요.
+**▶ 내레이션 시연 영상 (61초, 목소리·배경음 포함)**
 
-[<img src="docs/demo/narrated-poster.jpg" width="640" alt="mini-erp 내레이션 시연 영상 (클릭하면 재생)"/>](docs/demo/narrated.mp4)
+https://github.com/user-attachments/assets/40e30d86-f9a6-4282-b08e-066babccec97
+
+<sub>재생이 안 되면 [영상 파일](docs/demo/narrated.mp4)을 열어 주세요.</sub>
 
 **GIF**
 
