@@ -24,6 +24,14 @@
 
 ## ✨ 화면
 
+**▶ 내레이션 시연 영상 (61초, 목소리·배경음 포함)**
+
+https://github.com/user-attachments/assets/40e30d86-f9a6-4282-b08e-066babccec97
+
+<sub>재생이 안 되면 [영상 파일](docs/demo/narrated.mp4)을 열어 주세요.</sub>
+
+**GIF**
+
 `mvn spring-boot:run`(H2)으로 띄운 앱에 curl을 보낸 실제 실행 결과예요. 재고 10개에 1개짜리 출고 100건을 32개씩 동시에 보내도 정확히 10건만 성공하고, 마감한 달의 출고는 423으로 막혀요. 명령 목록은 [docs/demo/scenario.json](docs/demo/scenario.json), 영상은 [docs/demo/demo.mp4](docs/demo/demo.mp4)예요.
 
 <img src="docs/demo/demo.gif" width="760" alt="재고 동시성·마감 시연"/>
