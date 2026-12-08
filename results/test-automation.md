@@ -10,8 +10,9 @@
 |---|---|---|---|
 | 단위(스프링·DB 없음) | 10 | Mockito | 약 1초 |
 | 계약 | 3 | H2, OpenAPI 기준 비교 + 응답 모양 | 약 2초 |
-| 통합 전체 | 27(위 포함) | H2 인메모리 | 28초(`mvn verify`) |
-| 통합 전체 | 27 | PostgreSQL 16 컨테이너(Testcontainers) | 80초(이미지가 로컬에 있을 때) |
+| 통합(DB 사용) | 14 | H2 인메모리 또는 PostgreSQL 16 컨테이너(Testcontainers) | 아래 전체 실행에 포함 |
+| 전체 실행, H2 | 27 | H2 인메모리 | 28초(`mvn verify`) |
+| 전체 실행, `-Derp.db=pg` | 27 | 통합 14개는 PostgreSQL 컨테이너, 계약 3개는 H2, 단위 10개는 DB 없음 | 80초(`mvn test`, 이미지가 로컬에 있을 때) |
 - 명령 줄 커버리지(JaCoCo, H2 실행): 91.7%, 분기 83.6%.
 
 ## 부하(mixed, 3회 반복)
@@ -45,7 +46,7 @@
 | unit | 1분 미만 | 10개 통과 |
 | contract | 1분 미만 | 3개 통과 |
 | integration-h2 | 1분 42초 | 27개 통과, 커버리지 91.6% |
-| integration-postgres (dind + Testcontainers) | 2분 28초 | 27개 통과 |
+| integration-postgres (dind + Testcontainers) | 2분 28초 | 27개 통과(PostgreSQL을 쓰는 것은 통합 14개) |
 | load-smoke | 2분 미만 | mixed 가상 사용자 20, 30초 |
 - load-smoke mixed: 294 req/s, 조회 p95 58ms, 쓰기 p95 266ms, 실패 0건, 불변식 위반 0건. 같은 러너 한 대에 PostgreSQL·앱·k6가 함께 돌아 맥 실측(1,980 req/s)보다 처리량이 낮다. 사양 차이와 한 대 공유의 영향을 분리해 측정하지 않았다.
 - CI 임계값 기본값은 조회 400ms, 쓰기 800ms로 느슨하게 두었다(실측의 1.5~3배). 회귀 감지용으로는 러너 편차를 더 모은 뒤 조여야 한다.

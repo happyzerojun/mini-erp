@@ -51,7 +51,7 @@ HTTP 상태: 재고 부족 409, 마감 기간 423, 차대 불일치 422, 대상 
 |---|---|---|
 | 단위 10개 | 스프링·DB 없이 전표 검증, 마감, 역분개 중복 방지(Mockito) | `mvn test -Dtest='*UnitTest'` |
 | 계약 3개 | 커밋된 OpenAPI 기준과 현재 코드 비교(깨지는 변경만 실패), Map 응답·오류 본문의 필드와 타입 고정 | `mvn test -Dtest='OpenApiContractTest,ResponseShapeContractTest'` |
-| 통합 27개 | H2 인메모리 28초 / 실제 PostgreSQL 16 컨테이너(Testcontainers) 80초 | `mvn verify` / `mvn test -Derp.db=pg` |
+| 통합 14개 | H2와 실제 PostgreSQL 16 컨테이너(Testcontainers)에서 같은 코드로 실행. 전체 27개 실행 시간은 H2 28초, PostgreSQL 사용 80초 | `mvn verify` / `mvn test -Derp.db=pg` |
 | 부하 | k6 임계값 게이트 + 업무 불변식 검사(재고 음수 없음, 현재고=수불 합) | `loadtest/run-local.sh mixed 30 60s` |
 
 GitLab CI는 build, unit, contract, integration(H2·PostgreSQL), load 순서로 돈다. 실측과 한계는 [results/test-automation.md](results/test-automation.md).
@@ -60,7 +60,7 @@ GitLab CI는 build, unit, contract, integration(H2·PostgreSQL), load 순서로 
 ## 실행법
 
 ```bash
-mvn test                                  # H2, 테스트 14개(약 2분). 비교표는 target/ 아래에 생성
+mvn test                                  # H2, 테스트 27개. 비교표는 target/ 아래에 생성
 mvn spring-boot:run                       # http://localhost:18480 , H2 인메모리
 
 # PostgreSQL 16 로컬 DB에 대해 실행
