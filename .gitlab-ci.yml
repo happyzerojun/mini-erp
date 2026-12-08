@@ -50,10 +50,10 @@ dependency-scan:
   stage: security
   image: {name: "aquasec/trivy:latest", entrypoint: [""]}
   needs: [test]
-  variables:
-    HOME: $CI_PROJECT_DIR
   script:
-    - trivy fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --ignorefile .trivyignore --format json -o gl-deps.json pom.xml
+    # Trivy는 ~/.m2에서 의존성 POM을 읽으므로 이 명령에서만 HOME을 바꾼다.
+    # 잡 변수로 HOME을 바꾸면 저장소를 받기 전의 git 설정 쓰기가 실패해 잡이 시작도 못 한다.
+    - HOME=$CI_PROJECT_DIR trivy fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --ignorefile .trivyignore --format json -o gl-deps.json pom.xml
   artifacts:
     when: always
     paths: [gl-deps.json]
